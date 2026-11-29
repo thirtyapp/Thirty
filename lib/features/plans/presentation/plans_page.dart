@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/branding/thirty_wordmark_view.dart';
+import '../../../core/l10n/thirty_locales.dart';
 import '../../../core/premium/premium_access.dart';
 import '../../../core/providers/clock_provider.dart';
 import '../../../core/theme/design_tokens.dart';
@@ -107,7 +108,7 @@ class PlansPage extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const YoursNote(PlanCopy.intro),
+                  YoursNote(PlanCopy.intro),
                   const SizedBox(height: AppSpacing.l),
                   if (featured != null) ...[
                     YoursSection(
@@ -149,7 +150,7 @@ class PlansPage extends ConsumerWidget {
                     ),
                   if (!premium) ...[
                     const SizedBox(height: AppSpacing.l),
-                    const YoursNote(PlanCopy.free),
+                    YoursNote(PlanCopy.free),
                     ThirtyTextAction(
                       label: PlanCopy.startWithPremium,
                       onPressed: () => context.push('/premium'),
@@ -171,7 +172,7 @@ class PlansPage extends ConsumerWidget {
     PlanStatusView status,
   ) => switch (plans.lifecycleOf(plan.id)) {
     PlanLifecycle.paused || PlanLifecycle.ended => status.lines.first,
-    _ => '${intentionLabel(plan.need)} · ${PlanCopy.card[plan.id]}',
+    _ => PlanCopy.otherPlanLine(plan),
   };
 }
 
@@ -206,7 +207,7 @@ class _PlansTopBar extends StatelessWidget {
         child: Align(
           alignment: AlignmentDirectional.centerStart,
           child: Semantics(
-            label: 'THIRTY',
+            label: context.l10n.brandName,
             child: const ExcludeSemantics(
               child: SizedBox(width: 96, child: ThirtyWordmarkView()),
             ),
@@ -236,10 +237,7 @@ class PlanCatalogueCard extends StatelessWidget {
     return Semantics(
       container: true,
       button: true,
-      label:
-          '${plan.name}. ${intentionLabel(plan.need)}. '
-          '${PlanCopy.card[plan.id]} Stages: '
-          '${plan.stages.map((s) => s.name).join(', ')}.',
+      label: PlanCopy.catalogueCardLabel(plan),
       excludeSemantics: true,
       child: ThirtyCard(
         onTap: () => context.push(planLocation(plan.id)),

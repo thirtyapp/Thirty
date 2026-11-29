@@ -1,0 +1,140 @@
+# G-02 Batch 9: every Plans record of the hard-coded copy baseline at deae56a0 (kind, file, count and text exactly as the baseline lists them), and what now carries it.
+# Columns: kind <TAB> file <TAB> count <TAB> baseline text <TAB> carried by (catalogue key, or keys and mechanism)
+a11y	lib/features/plans/presentation/plans_page.dart	1	${plan.name}. ${intentionLabel(plan.need)}. ${PlanCopy.card[plan.id]} Stages: ${plan.stages.map((s) => s.name).join(	plansCatalogueCardSemanticsLabel (with planListComma)
+a11y	lib/features/plans/presentation/plans_page.dart	1	THIRTY	brandName (the existing Batch 1 key, reused)
+copy	lib/features/plans/domain/circle_plan.dart	1	Down to one	planMakingRoomStage3Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Ease the body	planSlowingDownStage2Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Fresh air	planGettingGoingStage4Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Getting going	planGettingGoingName
+copy	lib/features/plans/domain/circle_plan.dart	1	Less coming in	planMakingRoomStage4Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Loosen up	planGettingGoingStage1Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Making room	planMakingRoomName
+copy	lib/features/plans/domain/circle_plan.dart	1	On your feet	planGettingGoingStage2Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Out of your head	planMakingRoomStage1Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Room around you	planMakingRoomStage2Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Slow hands	planSlowingDownStage1Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Slowing down	planSlowingDownName
+copy	lib/features/plans/domain/circle_plan.dart	1	Something quiet	planSlowingDownStage3Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Somewhere slower	planSlowingDownStage4Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Two together	planGettingGoingStage3Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Your mix	planGettingGoingStage5Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Your pace	planSlowingDownStage5Name
+copy	lib/features/plans/domain/circle_plan.dart	1	Your way	planMakingRoomStage5Name
+copy	lib/features/plans/domain/plan_copy.dart	1	$day ${_shortMonths[month - 1]}	planShortDate (DateTime placeholder, explicit format d MMM); planShortDateIrregular
+copy	lib/features/plans/domain/plan_copy.dart	1	$n stages	planReachedEndLine; planLeftLine (ICU plural other)
+copy	lib/features/plans/domain/plan_copy.dart	1	$stage again next time.	planRevisitPendingLine
+copy	lib/features/plans/domain/plan_copy.dart	1	$stage · ${PlanCopy.answer(answer)} both times.	planReviewBothTimesLine (ICU select over the answer id)
+copy	lib/features/plans/domain/plan_copy.dart	1	$stage · ${PlanCopy.answer(last)} last time, ${PlanCopy.answer(now).toLowerCase()} this time.	planReviewLastTimeThisTimeLine (ICU select over the answer ids)
+copy	lib/features/plans/domain/plan_copy.dart	1	${circlePlanById[stage.planId]!.name} · Stage ${stage.stageNumber} of 5	planTodayStageLabel
+copy	lib/features/plans/domain/plan_copy.dart	1	${circlePlanById[stage.planId]!.name}, stage ${stage.stageNumber} of 5	planTodayStageSpokenLabel
+copy	lib/features/plans/domain/plan_copy.dart	1	)} and $last	planListTwo; planListEnd (with planListComma)
+copy	lib/features/plans/domain/plan_copy.dart	1	1 stage	planReachedEndLine; planLeftLine (ICU plural one)
+copy	lib/features/plans/domain/plan_copy.dart	1	A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.	plansPageIntro
+copy	lib/features/plans/domain/plan_copy.dart	1	A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.	planMakingRoomPurpose
+copy	lib/features/plans/domain/plan_copy.dart	1	A few Circles that try different ways of getting moving, at home and outside, and end with a mix of what suited you.	planGettingGoingPurpose
+copy	lib/features/plans/domain/plan_copy.dart	1	A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.	planSlowingDownPurpose
+copy	lib/features/plans/domain/plan_copy.dart	1	A mix of this Plan’s earlier stages.	planStageFiveMixLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Again next time	planStageAgainNextStatus
+copy	lib/features/plans/domain/plan_copy.dart	1	An easy stretch, only as far as is comfortable.	planSlowingDownStage2TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Apr	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Aug	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Built around $stage, which you said was useful.	planStageFiveLedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Carry on	planCarryOnAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Carry on with Premium	planCarryOnWithPremiumAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Choose another Plan	planChooseAnotherAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Circles in this cycle are being kept gentler.	planGentlerNote
+copy	lib/features/plans/domain/plan_copy.dart	1	Clear one space around you.	planMakingRoomStage2TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Compared with last time	planComparedHeading
+copy	lib/features/plans/domain/plan_copy.dart	1	Dec	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.	planAllSetAsideLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Everything on your mind onto paper. No sorting yet.	planMakingRoomStage1TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Feb	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Five Circles on days you choose ${intentionLabel(need)}. It waits on other days.	planReadyLine
+copy	lib/features/plans/domain/plan_copy.dart	1	From a stretch at home to time outside, in five Circles.	planGettingGoingCard
+copy	lib/features/plans/domain/plan_copy.dart	1	Go through it again	planGoThroughAgainAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Go to Today	planGoToTodayAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Guided $date	planStageGuidedOnStatus
+copy	lib/features/plans/domain/plan_copy.dart	1	Hands, body, quiet, then a slower place — in five Circles.	planSlowingDownCard
+copy	lib/features/plans/domain/plan_copy.dart	1	In Yours	planInYoursStatus
+copy	lib/features/plans/domain/plan_copy.dart	1	Its Circles stay in your history. You can start it again from stage 1.	planLeaveDialogBody
+copy	lib/features/plans/domain/plan_copy.dart	1	Jan	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Jul	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Jun	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.	planKeepNote
+copy	lib/features/plans/domain/plan_copy.dart	1	Leave this Plan	planLeaveAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Leave this Plan?	planLeaveDialogTitle
+copy	lib/features/plans/domain/plan_copy.dart	1	Mar	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	May	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Narrow it down to one thing.	planMakingRoomStage3TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Next	planStageNextStatus
+copy	lib/features/plans/domain/plan_copy.dart	1	Next time you choose ${intentionLabel(need)}, your Circle follows this stage.	planNextLine
+copy	lib/features/plans/domain/plan_copy.dart	1	No answer	planAnswerNone
+copy	lib/features/plans/domain/plan_copy.dart	1	Not now	planSwitchDialogNotNowAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Not useful	planAnswerNotUseful
+copy	lib/features/plans/domain/plan_copy.dart	1	Nov	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Oct	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	One part that keeps you on your feet for a while.	planGettingGoingStage2TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	One quiet thing to listen to or read.	planSlowingDownStage3TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Open today’s Circle	planOpenTodayAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Other Plans	plansOtherPlansSectionTitle
+copy	lib/features/plans/domain/plan_copy.dart	1	Paper, then a space, then one thing — in five Circles.	planMakingRoomCard
+copy	lib/features/plans/domain/plan_copy.dart	1	Pause	planPauseAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Paused at stage $stage. It stays here until you carry on.	planPausedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Plans run with Premium. Each one is five Circles with a direction, on the days you choose its need.	plansFreeNote
+copy	lib/features/plans/domain/plan_copy.dart	1	Review in Plans	planReviewInPlansAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Saved at stage $stage. It carries on with Premium.	planLapsedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Screens down, and just one thing coming in.	planMakingRoomStage4TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	See what you told THIRTY	planSeeReviewAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Sep	planShortDate (DateTime placeholder: the month from DateFormat d MMM); planShortDateIrregular (DateFormat.MMM)
+copy	lib/features/plans/domain/plan_copy.dart	1	Set aside	planStageSetAsideStatus
+copy	lib/features/plans/domain/plan_copy.dart	1	Set aside this time: it’s built around $part, which is resting after you said it wasn’t useful on $since.	planSetAsideRestingSinceLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Set aside this time: it’s built around $part, which is resting after you said it wasn’t useful.	planSetAsideRestingLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Set aside this time: it’s built around $part, which you asked THIRTY not to suggest.	planSetAsideNotSuggestedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Set aside this time: it’s built around $part, which you’ve asked THIRTY to leave out.	planSetAsideLeftOutLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Skipped: ${parts.join(	planSkippedLine (with planListComma)
+copy	lib/features/plans/domain/plan_copy.dart	1	Some stages didn’t feel useful, and THIRTY set the others aside. It hasn’t made a last Circle from them.	planReviewSomeNotUsefulLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Something warm, or one small thing to look after.	planSlowingDownStage1TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Somewhat useful	planAnswerSomewhatUseful
+copy	lib/features/plans/domain/plan_copy.dart	1	Somewhere slower: outside, or by an open door.	planSlowingDownStage4TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Stage $number of 5 · $stage	planStageHeading
+copy	lib/features/plans/domain/plan_copy.dart	1	Start another Plan?	planSwitchDialogTitle
+copy	lib/features/plans/domain/plan_copy.dart	1	Start small: a stretch at home.	planGettingGoingStage1TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Start this Plan	planStartAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Start with Premium	planStartWithPremiumAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Starting $starting will pause $pausing at stage $stage. You can come back to it later.	planSwitchDialogBody
+copy	lib/features/plans/domain/plan_copy.dart	1	Stay	planLeaveDialogStayAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Take it outside: a walk, or air at an open door.	planGettingGoingStage4TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	That’s enough for now	planEnoughAction
+copy	lib/features/plans/domain/plan_copy.dart	1	The five stages	planStagesSectionTitle
+copy	lib/features/plans/domain/plan_copy.dart	1	The stages you said were useful, together.	planStageFiveTogetherLine
+copy	lib/features/plans/domain/plan_copy.dart	1	This Plan has reached its end.	planEndedWithoutRecordLine
+copy	lib/features/plans/domain/plan_copy.dart	1	This Plan has reached its end. All five stages guided.	planReachedEndAllGuidedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	This Plan has reached its end: ${_stages(guided)} guided, ${_stages(setAside)} set aside.	planReachedEndLine (ICU plural, twice)
+copy	lib/features/plans/domain/plan_copy.dart	1	This stage again next time	planRevisitAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Today’s Circle couldn’t follow this stage honestly, so it waits.	planWaitingFitLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Today’s Circle follows this stage.	planTodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Two kinds of moving, one after the other.	planGettingGoingStage3TodayLine
+copy	lib/features/plans/domain/plan_copy.dart	1	Use usual pacing	planUsualPacingAction
+copy	lib/features/plans/domain/plan_copy.dart	1	Very useful	planAnswerVeryUseful
+copy	lib/features/plans/domain/plan_copy.dart	1	Waiting for your next ${intentionLabel(need)} day.	planWaitingOtherNeedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	What you told THIRTY	planReviewHeading
+copy	lib/features/plans/domain/plan_copy.dart	1	What you told THIRTY · cycle $cycle	planEarlierReviewHeading
+copy	lib/features/plans/domain/plan_copy.dart	1	Where your next few Circles are going.	plansPageSubtitle
+copy	lib/features/plans/domain/plan_copy.dart	1	You didn’t answer after the others.	planReviewOthersUnansweredLine
+copy	lib/features/plans/domain/plan_copy.dart	1	You didn’t answer after these Circles, so THIRTY can’t say which stages suited you.	planReviewNoAnswersLine
+copy	lib/features/plans/domain/plan_copy.dart	1	You left this Plan: ${_stages(guided)} guided, ${_stages(setAside)} set aside.	planLeftLine (ICU plural, twice)
+copy	lib/features/plans/domain/plan_copy.dart	1	You said $stage was useful.	planReviewOnePositiveLine
+copy	lib/features/plans/domain/plan_copy.dart	1	You said $stage wasn’t.	planReviewWasNotLine
+copy	lib/features/plans/domain/plan_copy.dart	1	You said ${PlanCopy.answer(answer).toLowerCase()}	planReviewYouSaid (ICU select over the answer id)
+copy	lib/features/plans/domain/plan_copy.dart	1	You said none of these stages was useful, so THIRTY hasn’t made a last Circle from them.	planReviewAllRejectedLine
+copy	lib/features/plans/domain/plan_copy.dart	1	You said these stages were useful: ${_list(stages)}.	planReviewSeveralPositiveLine (with planListTwo, planListEnd, planListComma)
+copy	lib/features/plans/domain/plan_copy.dart	1	Your Plan	plansYourPlanSectionTitle
+copy	lib/features/plans/domain/plan_copy.dart	1	Your Plan has reached its end.	planEndedTodayLine
+copy	lib/features/plans/domain/plan_copy.dart	2	Keep one of these Circles	planKeepOneAction; planKeepSheetTitle
+copy	lib/features/plans/domain/plan_copy.dart	2	Plans	plansPageTitle; plansAllPlansSectionTitle
+copy	lib/features/plans/presentation/plan_actions.dart	1	Leave	planLeaveDialogConfirmAction
+copy	lib/features/plans/presentation/plan_detail_page.dart	1	${row.stage.number} · ${row.stage.name}	planDetailStageRowTitle
+copy	lib/features/plans/presentation/plan_detail_page.dart	1	Close	planKeepSheetDismissLabel
+copy	lib/features/plans/presentation/plan_detail_page.dart	1	Plan	planDetailAppBarTitle
+copy	lib/features/plans/presentation/plan_view.dart	1	Stage ${stage.number}, ${stage.name}	planStageRowSpokenTitle
+copy	lib/features/plans/presentation/plans_page.dart	1	${intentionLabel(plan.need)} · ${PlanCopy.card[plan.id]}	plansOtherPlanLine

@@ -1,0 +1,184 @@
+{
+  "identity": {
+    "storageKey": "circle_plans_v2",
+    "plans": [
+      {
+        "id": "getting_going",
+        "need": "moreEnergy",
+        "stages": [
+          {
+            "number": 1,
+            "id": "getting_going.1",
+            "role": "begin",
+            "briefId": "getting_going.1"
+          },
+          {
+            "number": 2,
+            "id": "getting_going.2",
+            "role": "develop",
+            "briefId": "getting_going.2"
+          },
+          {
+            "number": 3,
+            "id": "getting_going.3",
+            "role": "apply",
+            "briefId": "getting_going.3"
+          },
+          {
+            "number": 4,
+            "id": "getting_going.4",
+            "role": "applyInNewSetting",
+            "briefId": "getting_going.4"
+          },
+          {
+            "number": 5,
+            "id": "getting_going.5",
+            "role": "consolidate",
+            "briefId": null
+          }
+        ]
+      },
+      {
+        "id": "making_room",
+        "need": "clearerHead",
+        "stages": [
+          {
+            "number": 1,
+            "id": "making_room.1",
+            "role": "begin",
+            "briefId": "making_room.1"
+          },
+          {
+            "number": 2,
+            "id": "making_room.2",
+            "role": "develop",
+            "briefId": "making_room.2"
+          },
+          {
+            "number": 3,
+            "id": "making_room.3",
+            "role": "apply",
+            "briefId": "making_room.3"
+          },
+          {
+            "number": 4,
+            "id": "making_room.4",
+            "role": "protect",
+            "briefId": "making_room.4"
+          },
+          {
+            "number": 5,
+            "id": "making_room.5",
+            "role": "consolidate",
+            "briefId": null
+          }
+        ]
+      },
+      {
+        "id": "slowing_down",
+        "need": "gentlerPace",
+        "stages": [
+          {
+            "number": 1,
+            "id": "slowing_down.1",
+            "role": "begin",
+            "briefId": "slowing_down.1"
+          },
+          {
+            "number": 2,
+            "id": "slowing_down.2",
+            "role": "develop",
+            "briefId": "slowing_down.2"
+          },
+          {
+            "number": 3,
+            "id": "slowing_down.3",
+            "role": "apply",
+            "briefId": "slowing_down.3"
+          },
+          {
+            "number": 4,
+            "id": "slowing_down.4",
+            "role": "applyInNewSetting",
+            "briefId": "slowing_down.4"
+          },
+          {
+            "number": 5,
+            "id": "slowing_down.5",
+            "role": "consolidate",
+            "briefId": null
+          }
+        ]
+      }
+    ],
+    "circlePlanById": [
+      "getting_going",
+      "making_room",
+      "slowing_down"
+    ],
+    "stageBriefIds": [
+      "getting_going.1",
+      "getting_going.2",
+      "getting_going.3",
+      "getting_going.4",
+      "making_room.1",
+      "making_room.2",
+      "making_room.3",
+      "making_room.4",
+      "slowing_down.1",
+      "slowing_down.2",
+      "slowing_down.3",
+      "slowing_down.4"
+    ]
+  },
+  "persistence": {
+    "empty": {
+      "stored": "{\"schemaVersion\":1,\"plans\":{}}",
+      "readBack": "{\"schemaVersion\":1,\"plans\":{}}"
+    },
+    "started": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"getting_going\",\"plans\":{\"getting_going\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"getting_going#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":1,\"records\":[]}]}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"getting_going\",\"plans\":{\"getting_going\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"getting_going#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":1,\"records\":[]}]}}}"
+    },
+    "guided2": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}"
+    },
+    "paused": {
+      "stored": "{\"schemaVersion\":1,\"plans\":{\"making_room\":{\"lifecycle\":\"paused\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"plans\":{\"making_room\":{\"lifecycle\":\"paused\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}"
+    },
+    "resumed": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}"
+    },
+    "switched": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"getting_going\":{\"lifecycle\":\"paused\",\"cycles\":[{\"id\":\"getting_going#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"},\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-05\",\"cursor\":1,\"records\":[]}]}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"getting_going\":{\"lifecycle\":\"paused\",\"cycles\":[{\"id\":\"getting_going#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}]}],\"lastAdvancedCircleId\":\"2026-10-02\"},\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-05\",\"cursor\":1,\"records\":[]}]}}}"
+    },
+    "left": {
+      "stored": "{\"schemaVersion\":1,\"plans\":{\"making_room\":{\"lifecycle\":\"left\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"left\"}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"plans\":{\"making_room\":{\"lifecycle\":\"left\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":3,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"left\"}],\"lastAdvancedCircleId\":\"2026-10-02\"}}}"
+    },
+    "ended": {
+      "stored": "{\"schemaVersion\":1,\"plans\":{\"slowing_down\":{\"lifecycle\":\"ended\",\"cycles\":[{\"id\":\"slowing_down#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":5,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":4,\"outcome\":\"guided\",\"localDate\":\"2026-10-04\",\"circleId\":\"2026-10-04\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":5,\"outcome\":\"guided\",\"localDate\":\"2026-10-05\",\"circleId\":\"2026-10-05\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"reachedEnd\"}],\"lastAdvancedCircleId\":\"2026-10-05\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"plans\":{\"slowing_down\":{\"lifecycle\":\"ended\",\"cycles\":[{\"id\":\"slowing_down#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":5,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":4,\"outcome\":\"guided\",\"localDate\":\"2026-10-04\",\"circleId\":\"2026-10-04\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":5,\"outcome\":\"guided\",\"localDate\":\"2026-10-05\",\"circleId\":\"2026-10-05\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"reachedEnd\"}],\"lastAdvancedCircleId\":\"2026-10-05\"}}}"
+    },
+    "again": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"slowing_down\",\"plans\":{\"slowing_down\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"slowing_down#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":5,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":4,\"outcome\":\"guided\",\"localDate\":\"2026-10-04\",\"circleId\":\"2026-10-04\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":5,\"outcome\":\"guided\",\"localDate\":\"2026-10-05\",\"circleId\":\"2026-10-05\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"reachedEnd\"},{\"id\":\"slowing_down#2\",\"number\":2,\"startedOn\":\"2026-10-09\",\"cursor\":1,\"records\":[]}],\"lastAdvancedCircleId\":\"2026-10-05\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"slowing_down\",\"plans\":{\"slowing_down\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"slowing_down#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":5,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":4,\"outcome\":\"guided\",\"localDate\":\"2026-10-04\",\"circleId\":\"2026-10-04\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":5,\"outcome\":\"guided\",\"localDate\":\"2026-10-05\",\"circleId\":\"2026-10-05\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"endedOn\":\"2026-10-05\",\"end\":\"reachedEnd\"},{\"id\":\"slowing_down#2\",\"number\":2,\"startedOn\":\"2026-10-09\",\"cursor\":1,\"records\":[]}],\"lastAdvancedCircleId\":\"2026-10-05\"}}}"
+    },
+    "revisit": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"pendingRevisit\":2,\"revisitsUsed\":[2],\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}]}],\"lastAdvancedCircleId\":\"2026-10-03\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"pendingRevisit\":2,\"revisitsUsed\":[2],\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}]}],\"lastAdvancedCircleId\":\"2026-10-03\"}}}"
+    },
+    "gentler": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"gentlerSince\":\"2026-10-04\"}],\"lastAdvancedCircleId\":\"2026-10-03\"}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"records\":[{\"stageNumber\":1,\"outcome\":\"guided\",\"localDate\":\"2026-10-01\",\"circleId\":\"2026-10-01\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]},{\"stageNumber\":2,\"outcome\":\"guided\",\"localDate\":\"2026-10-02\",\"circleId\":\"2026-10-02\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"],\"skipped\":[\"chooseOne\"]},{\"stageNumber\":3,\"outcome\":\"guided\",\"localDate\":\"2026-10-03\",\"circleId\":\"2026-10-03\",\"parts\":[\"getItOut:6\",\"chooseOne:1\",\"clearCorner:8\"]}],\"gentlerSince\":\"2026-10-04\"}],\"lastAdvancedCircleId\":\"2026-10-03\"}}}"
+    },
+    "evidenceDeleted": {
+      "stored": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"records\":[]}]}}}",
+      "readBack": "{\"schemaVersion\":1,\"activePlanId\":\"making_room\",\"plans\":{\"making_room\":{\"lifecycle\":\"active\",\"cycles\":[{\"id\":\"making_room#1\",\"number\":1,\"startedOn\":\"2026-10-01\",\"cursor\":4,\"records\":[]}]}}}"
+    }
+  }
+}

@@ -19,6 +19,8 @@ import 'package:thirty/features/settings/presentation/settings_page.dart';
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 2 (You page chrome): the page heading, its
 /// subtitle and the Personal, Preferences and Data & privacy headings come
 /// from THIRTY's English catalogue and say exactly what they said before.
@@ -67,7 +69,8 @@ void main() {
       // 5's two (you_name_row_extraction_test.dart), then Batch 6's two
       // (you_first_name_editor_extraction_test.dart), then Batch 7's two,
       // then Batch 8's two (both in
-      // you_first_name_editor_actions_extraction_test.dart), may follow.
+      // you_first_name_editor_actions_extraction_test.dart), then Batch 9's
+      // Plans keys (plans_extraction_test.dart), may follow.
       expect(keys.take(8).toList(), [
         'brandName',
         'youAboutSectionTitle',
@@ -91,6 +94,7 @@ void main() {
         'firstNameEditorSaveAction',
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
+        ...plansBatch9Keys,
       ]);
       final c = arb();
       expect(c['brandName'], 'THIRTY');

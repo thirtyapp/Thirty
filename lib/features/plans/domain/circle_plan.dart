@@ -17,6 +17,7 @@ import '../../personal_circle/domain/circle_composer.dart';
 import '../../personal_circle/domain/circle_elements.dart';
 import '../../personal_circle/domain/composer_policy.dart';
 import '../../personal_circle/domain/stage_brief.dart';
+import 'plan_copy.dart' show planWords;
 import 'plan_stage_provenance.dart';
 
 // ---------------------------------------------------------------------------
@@ -34,23 +35,29 @@ enum StageRole {
 
 /// One of a Plan's five stages.
 class PlanStage {
-  const PlanStage(this.number, this.id, this.name, this.role);
+  const PlanStage(this.number, this.id, this.role);
 
   /// 1–5.
   final int number;
 
   /// Its StageBrief id, e.g. `getting_going.1`.
   final String id;
-  final String name;
+
+  /// Its name, as shown (G-02 Batch 9: from the catalogue, by [id]). Never
+  /// an identity: THIRTY keys stages by [id] and stores no name.
+  String get name => _stageName(id);
   final StageRole role;
 }
 
 /// One launch Plan.
 class CirclePlanDefinition {
-  const CirclePlanDefinition(this.id, this.name, this.need, this.stages);
+  const CirclePlanDefinition(this.id, this.need, this.stages);
 
   final String id;
-  final String name;
+
+  /// Its name, as shown (G-02 Batch 9: from the catalogue, by [id]). Never
+  /// an identity: THIRTY keys Plans by [id] and stores no name.
+  String get name => _planName(id);
   final Intention need;
   final List<PlanStage> stages;
 
@@ -62,33 +69,62 @@ class CirclePlanDefinition {
 }
 
 const List<CirclePlanDefinition> launchCirclePlans = [
-  CirclePlanDefinition('getting_going', 'Getting going', Intention.moreEnergy, [
-    PlanStage(1, 'getting_going.1', 'Loosen up', StageRole.begin),
-    PlanStage(2, 'getting_going.2', 'On your feet', StageRole.develop),
-    PlanStage(3, 'getting_going.3', 'Two together', StageRole.apply),
-    PlanStage(4, 'getting_going.4', 'Fresh air', StageRole.applyInNewSetting),
-    PlanStage(5, 'getting_going.5', 'Your mix', StageRole.consolidate),
+  CirclePlanDefinition('getting_going', Intention.moreEnergy, [
+    PlanStage(1, 'getting_going.1', StageRole.begin),
+    PlanStage(2, 'getting_going.2', StageRole.develop),
+    PlanStage(3, 'getting_going.3', StageRole.apply),
+    PlanStage(4, 'getting_going.4', StageRole.applyInNewSetting),
+    PlanStage(5, 'getting_going.5', StageRole.consolidate),
   ]),
-  CirclePlanDefinition('making_room', 'Making room', Intention.clearerHead, [
-    PlanStage(1, 'making_room.1', 'Out of your head', StageRole.begin),
-    PlanStage(2, 'making_room.2', 'Room around you', StageRole.develop),
-    PlanStage(3, 'making_room.3', 'Down to one', StageRole.apply),
-    PlanStage(4, 'making_room.4', 'Less coming in', StageRole.protect),
-    PlanStage(5, 'making_room.5', 'Your way', StageRole.consolidate),
+  CirclePlanDefinition('making_room', Intention.clearerHead, [
+    PlanStage(1, 'making_room.1', StageRole.begin),
+    PlanStage(2, 'making_room.2', StageRole.develop),
+    PlanStage(3, 'making_room.3', StageRole.apply),
+    PlanStage(4, 'making_room.4', StageRole.protect),
+    PlanStage(5, 'making_room.5', StageRole.consolidate),
   ]),
-  CirclePlanDefinition('slowing_down', 'Slowing down', Intention.gentlerPace, [
-    PlanStage(1, 'slowing_down.1', 'Slow hands', StageRole.begin),
-    PlanStage(2, 'slowing_down.2', 'Ease the body', StageRole.develop),
-    PlanStage(3, 'slowing_down.3', 'Something quiet', StageRole.apply),
-    PlanStage(
-      4,
-      'slowing_down.4',
-      'Somewhere slower',
-      StageRole.applyInNewSetting,
-    ),
-    PlanStage(5, 'slowing_down.5', 'Your pace', StageRole.consolidate),
+  CirclePlanDefinition('slowing_down', Intention.gentlerPace, [
+    PlanStage(1, 'slowing_down.1', StageRole.begin),
+    PlanStage(2, 'slowing_down.2', StageRole.develop),
+    PlanStage(3, 'slowing_down.3', StageRole.apply),
+    PlanStage(4, 'slowing_down.4', StageRole.applyInNewSetting),
+    PlanStage(5, 'slowing_down.5', StageRole.consolidate),
   ]),
 ];
+
+/// A launch Plan's name, by its id.
+String _planName(String planId) {
+  final w = planWords;
+  return switch (planId) {
+    'getting_going' => w.planGettingGoingName,
+    'making_room' => w.planMakingRoomName,
+    'slowing_down' => w.planSlowingDownName,
+    _ => throw ArgumentError.value(planId, 'planId', 'not a launch Plan'),
+  };
+}
+
+/// A launch stage's name, by its id.
+String _stageName(String stageId) {
+  final w = planWords;
+  return switch (stageId) {
+    'getting_going.1' => w.planGettingGoingStage1Name,
+    'getting_going.2' => w.planGettingGoingStage2Name,
+    'getting_going.3' => w.planGettingGoingStage3Name,
+    'getting_going.4' => w.planGettingGoingStage4Name,
+    'getting_going.5' => w.planGettingGoingStage5Name,
+    'making_room.1' => w.planMakingRoomStage1Name,
+    'making_room.2' => w.planMakingRoomStage2Name,
+    'making_room.3' => w.planMakingRoomStage3Name,
+    'making_room.4' => w.planMakingRoomStage4Name,
+    'making_room.5' => w.planMakingRoomStage5Name,
+    'slowing_down.1' => w.planSlowingDownStage1Name,
+    'slowing_down.2' => w.planSlowingDownStage2Name,
+    'slowing_down.3' => w.planSlowingDownStage3Name,
+    'slowing_down.4' => w.planSlowingDownStage4Name,
+    'slowing_down.5' => w.planSlowingDownStage5Name,
+    _ => throw ArgumentError.value(stageId, 'stageId', 'not a launch stage'),
+  };
+}
 
 final Map<String, CirclePlanDefinition> circlePlanById = {
   for (final plan in launchCirclePlans) plan.id: plan,
@@ -1307,8 +1343,7 @@ extension CirclePlanActions on CirclePlansState {
     return _with(
       moved.copyWith(lastAdvancedCircleId: circleId),
       activePlanId:
-          moved.lifecycle == PlanLifecycle.active ||
-              activePlanId != plan.planId
+          moved.lifecycle == PlanLifecycle.active || activePlanId != plan.planId
           ? activePlanId
           : null,
     );

@@ -229,7 +229,7 @@ class StageRowView {
 
   /// What TalkBack reads: the same words, never "complete".
   String get semantics => [
-    'Stage ${stage.number}, ${stage.name}',
+    PlanCopy.stageRowSpoken(stage.number, stage.name),
     ...status,
     line,
     ?reason,

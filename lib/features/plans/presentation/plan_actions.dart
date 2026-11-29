@@ -80,11 +80,11 @@ Future<void> confirmLeave(
   final confirmed = await showDialog<bool>(
     context: context,
     barrierLabel: PlanCopy.leaveCancel,
-    builder: (_) => const ThirtyConfirmDialog(
+    builder: (_) => ThirtyConfirmDialog(
       title: PlanCopy.leaveTitle,
       body: PlanCopy.leaveBody,
       cancelLabel: PlanCopy.leaveCancel,
-      confirmLabel: 'Leave',
+      confirmLabel: PlanCopy.leaveConfirm,
     ),
   );
   if (confirmed == true) ref.read(circlePlansProvider.notifier).leave(plan.id);

@@ -11,7 +11,32 @@ import 'b8_review_pack_test.dart'
         englishCatalogue,
         fnv64,
         surfaces;
+import '../../l10n/support/plans_batch9_keys.dart';
 import 'support/live_copy.dart';
+
+/// Batch 9's catalogue messages that use ’ (each was Plans copy with its ’
+/// in Dart, so H's count of ’ is unchanged by the move).
+const plansBatch9CurlyKeys = [
+  'planStageFiveMixLine',
+  'planTodayLine',
+  'planWaitingFitLine',
+  'planAllSetAsideLine',
+  'planSetAsideLeftOutLine',
+  'planSetAsideRestingLine',
+  'planSetAsideRestingSinceLine',
+  'planSetAsideNotSuggestedLine',
+  'planOpenTodayAction',
+  'planReviewNoAnswersLine',
+  'planReviewOthersUnansweredLine',
+  'planReviewWasNotLine',
+  'planReviewAllRejectedLine',
+  'planReviewSomeNotUsefulLine',
+  'planEnoughAction',
+  'planKeepNote',
+];
+
+/// Batch 9's catalogue messages that F (lapse and cancellation) lists.
+const plansBatch9LapseKeys = ['planLapsedLine', 'planKeepNote'];
 
 /// G-02 Batch 1 review-coverage correction: copy that moves from Dart into
 /// THIRTY's English catalogue stays in the founder's B8 review pack
@@ -147,14 +172,14 @@ void main() {
       // Batch 3 ends the accepted twelve; only Batch 4's four, then Batch
       // 5's two, then Batch 6's two, then Batch 7's two, then Batch 8's
       // two, follow (next tests).
-      expect(real.messages, hasLength(24));
+      expect(real.messages, hasLength(24 + plansBatch9Keys.length));
       // The one catalogue message that adds to H's curly-apostrophe count.
       expect(
         [
           for (final m in real.messages)
             if (m.text.contains('’')) m.key,
         ],
-        ['youPersonalMemoryDetail'],
+        ['youPersonalMemoryDetail', ...plansBatch9CurlyKeys],
       );
       final manifest =
           jsonDecode(
@@ -167,7 +192,7 @@ void main() {
         manifest['catalogueKeys'],
         containsAllInOrder(['youDataPrivacySectionTitle', ...batch3.keys]),
       );
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       // Only the card's own Dart copy left the review; the same words in
       // other files are still listed where they live.
       final d = realBody.substring(
@@ -279,6 +304,7 @@ void main() {
           ...batch6,
           ...batch7,
           ...batch8,
+          ...plansBatch9Keys,
         ],
       );
       // Batch 4 adds no apostrophe of either kind, so H is unchanged.
@@ -300,8 +326,9 @@ void main() {
         ...batch6,
         ...batch7,
         ...batch8,
+        ...plansBatch9Keys,
       ]);
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       expect(manifest['founderFlags'], 4);
       // Only the four words left the Dart-derived review; the theme
       // selector's group label and the card's other copy stay listed.
@@ -404,10 +431,17 @@ void main() {
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
       ];
-      expect(real.messages, hasLength(24));
+      expect(real.messages, hasLength(24 + plansBatch9Keys.length));
       expect(
         [for (final m in real.messages) m.key],
-        [...accepted, ...batch5.keys, ...batch6, ...batch7, ...batch8],
+        [
+          ...accepted,
+          ...batch5.keys,
+          ...batch6,
+          ...batch7,
+          ...batch8,
+          ...plansBatch9Keys,
+        ],
       );
       // Batch 5 adds no apostrophe of either kind, so H is unchanged.
       for (final value in batch5.values) {
@@ -427,8 +461,9 @@ void main() {
         ...batch6,
         ...batch7,
         ...batch8,
+        ...plansBatch9Keys,
       ]);
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       expect(manifest['founderFlags'], 4);
       // Only the card's two words left the Dart-derived review: its Yours
       // copy stays listed. The first-name editor's own title and supporting
@@ -534,10 +569,10 @@ void main() {
         byKey['firstNameEditorSupporting']!.description,
         contains('firstNameEditorTitle'),
       );
-      expect(real.messages, hasLength(24));
+      expect(real.messages, hasLength(24 + plansBatch9Keys.length));
       expect(
         [for (final m in real.messages) m.key],
-        [...accepted, ...batch6.keys, ...batch7, ...batch8],
+        [...accepted, ...batch6.keys, ...batch7, ...batch8, ...plansBatch9Keys],
       );
       // Batch 6 adds no apostrophe of either kind, so H is unchanged.
       for (final value in batch6.values) {
@@ -556,8 +591,9 @@ void main() {
         ...batch6.keys,
         ...batch7,
         ...batch8,
+        ...plansBatch9Keys,
       ]);
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       expect(manifest['founderFlags'], 4);
       // Only the editor's two words left the Dart-derived review; its field
       // label and its length message stay listed ("Remove name" left with
@@ -681,10 +717,10 @@ void main() {
       expect(save, contains('disabled when the entered value is blank'));
       expect(save, contains('separately labelled Continue'));
       expect(save, contains('not a status message'));
-      expect(real.messages, hasLength(24));
+      expect(real.messages, hasLength(24 + plansBatch9Keys.length));
       expect(
         [for (final m in real.messages) m.key],
-        [...accepted, ...batch7.keys, ...batch8],
+        [...accepted, ...batch7.keys, ...batch8, ...plansBatch9Keys],
       );
       // Batch 7 adds no apostrophe of either kind, so H is unchanged.
       for (final value in batch7.values) {
@@ -702,8 +738,9 @@ void main() {
         ...accepted,
         ...batch7.keys,
         ...batch8,
+        ...plansBatch9Keys,
       ]);
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       expect(manifest['founderFlags'], 4);
       final d = realBody.substring(
         realBody.indexOf('## D. You'),
@@ -812,11 +849,12 @@ void main() {
         expect(byKey[key]!.placeholders, isEmpty, reason: key);
         expect(entry, isNot(contains('Placeholders:')), reason: key);
       }
-      // The barrier label is the catalogue's last entry.
+      // The barrier label is Batch 8's last entry; only Batch 9's Plans
+      // keys follow it, the first of them next.
       expect(
         section.indexOf('\n- **`', previous + 1),
-        -1,
-        reason: 'nothing follows Batch 8',
+        section.indexOf('\n- **`${plansBatch9Keys.first}`**: '),
+        reason: 'only Batch 9 follows Batch 8',
       );
       // Each names the other, and says which one it is: the visible button,
       // or the barrier's accessibility label that dismisses.
@@ -830,10 +868,10 @@ void main() {
       expect(barrier, contains('not an additional visible button'));
       expect(barrier, contains('without saving any edits'));
       expect(barrier, contains('firstNameEditorCancelAction'));
-      expect(real.messages, hasLength(24));
+      expect(real.messages, hasLength(24 + plansBatch9Keys.length));
       expect(
         [for (final m in real.messages) m.key],
-        [...accepted, ...batch8.keys],
+        [...accepted, ...batch8.keys, ...plansBatch9Keys],
       );
       // Batch 8 adds no apostrophe of either kind, so H is unchanged.
       for (final value in batch8.values) {
@@ -847,8 +885,12 @@ void main() {
                 ).readAsStringSync(),
               )
               as Map<String, Object?>;
-      expect(manifest['catalogueKeys'], [...accepted, ...batch8.keys]);
-      expect(manifest['catalogueMessagesListed'], 24);
+      expect(manifest['catalogueKeys'], [
+        ...accepted,
+        ...batch8.keys,
+        ...plansBatch9Keys,
+      ]);
+      expect(manifest['catalogueMessagesListed'], 24 + plansBatch9Keys.length);
       expect(manifest['founderFlags'], 4);
       final d = realBody.substring(
         realBody.indexOf('## D. You'),
@@ -905,8 +947,83 @@ void main() {
       }
     });
 
+    test('Batch 9 is visible: the whole Plans feature, 128 keys after Batch '
+        '8, each with its text, source, description and typed placeholders; '
+        'the Plans words leave B1, B\'s per-Plan lines are unchanged, and F '
+        'reads the lapse lines from the catalogue', () {
+      final section = sectionI(realBody);
+      final byKey = {for (final m in real.messages) m.key: m};
+      var previous = section.indexOf(
+        '- **`firstNameEditorDismissBarrierLabel`**: ',
+      );
+      expect(previous, isNonNegative, reason: 'Batch 8 still listed');
+      for (final key in plansBatch9Keys) {
+        final m = byKey[key]!;
+        final at = section.indexOf('- **`$key`**: ${m.text}\n');
+        expect(at, greaterThan(previous), reason: '$key, in catalogue order');
+        previous = at;
+        final next = section.indexOf('\n- **`', at + 1);
+        final entry = section.substring(at, next < 0 ? null : next);
+        expect(entry, contains('  - Source: `$englishCatalogue`'));
+        expect(entry, contains('  - Description: ${m.description}'));
+        for (final name in m.placeholders.keys) {
+          expect(entry, contains('`{$name}` ('), reason: '$key {$name}');
+        }
+      }
+      expect(
+        section.indexOf('\n- **`', previous + 1),
+        -1,
+        reason: 'Batch 9 ends the catalogue',
+      );
+      final manifest =
+          jsonDecode(
+                File(
+                  'artifacts/v2_phase_d2/b8/MANIFEST.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, Object?>;
+      expect(
+        (manifest['catalogueKeys']! as List).skip(24).toList(),
+        plansBatch9Keys,
+      );
+      expect(manifest['founderFlags'], 4);
+      expect(
+        (manifest['sourceFilesInPack']! as List).where(
+          (f) => '$f'.startsWith('lib/features/plans/'),
+        ),
+        isEmpty,
+        reason: 'no Plans file holds copy any more',
+      );
+      // B: each Plan's purpose, card and stage lines are still listed (read
+      // through PlanCopy, now from the catalogue); B1, the Plans words read
+      // from Dart, is empty.
+      final b = realBody.substring(
+        realBody.indexOf('## B. Plans'),
+        realBody.indexOf('## C. Insights'),
+      );
+      for (final key in [
+        'planGettingGoingPurpose',
+        'planMakingRoomCard',
+        'planSlowingDownStage4TodayLine',
+        'planStageFiveMixLine',
+      ]) {
+        expect(b, contains(byKey[key]!.text), reason: key);
+      }
+      final b1 = b.substring(b.indexOf('### B1. '));
+      expect(b1.split('\n').where((l) => l.startsWith('- ')), isEmpty);
+      // F: the two lapse lines now come from the catalogue.
+      final f = realBody.substring(
+        realBody.indexOf('## F. Lapse'),
+        realBody.indexOf('## G. Accessibility'),
+      );
+      expect(f, contains('- ${byKey['planLapsedLine']!.text}\n'));
+      expect(f, contains('- ${byKey['planKeepNote']!.text}\n'));
+      expect(f, isNot(contains('Saved at stage \$stage')));
+    });
+
     test('the Dart-derived review is unchanged: every surface string is '
-        'still listed, and the catalogue adds only section I', () {
+        'still listed, and the catalogue adds only section I, its lapse lines '
+        'to F and its ’ to H\'s count', () {
       for (final s in real.strings) {
         if (!surfaces.any((x) => x.$3.any(s.file.startsWith))) continue;
         expect(realBody, contains(s.text), reason: '${s.file}: ${s.text}');
@@ -931,9 +1048,27 @@ void main() {
         return flags.single;
       }
 
-      String normalized(String body) => beforeI(
-        body,
-      ).replaceFirstMapped(curlyFlag, (m) => '${m[1]}<count>${m[3]}');
+      String sectionF(String body) => body.substring(
+        body.indexOf('## F. Lapse'),
+        body.indexOf('## G. Accessibility'),
+      );
+      // F lists lapse lines from every surface, the catalogue's included:
+      // with the catalogue, F is the Dart-derived lines unchanged and in
+      // order, then exactly the catalogue's own lapse lines.
+      final catalogueLapse = [
+        for (final key in plansBatch9LapseKeys)
+          '- ${real.messages.firstWhere((m) => m.key == key).text}',
+      ];
+      final realF = sectionF(realBody).split('\n');
+      final withoutF = sectionF(without).split('\n');
+      expect(
+        realF.where((l) => !catalogueLapse.contains(l)).toList(),
+        withoutF,
+      );
+      expect(realF.where(catalogueLapse.contains).toList(), catalogueLapse);
+      String normalized(String body) => beforeI(body)
+          .replaceFirst(sectionF(body), '<F>')
+          .replaceFirstMapped(curlyFlag, (m) => '${m[1]}<count>${m[3]}');
       final curlyInCatalogue = real.messages
           .where((m) => m.text.contains('’'))
           .length;

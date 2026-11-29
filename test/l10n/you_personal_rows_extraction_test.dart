@@ -17,6 +17,8 @@ import 'package:thirty/features/settings/presentation/widgets/you_personal_card.
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 3 (You → Personal: the Memory and History rows):
 /// the two rows' titles and supporting lines come from THIRTY's English
 /// catalogue, say exactly what they said before, and keep their order,
@@ -86,7 +88,7 @@ void main() {
 
     test('starts with exactly twelve messages: Batch 1 and 2 unchanged and '
         'first, then the four in row order; only Batch 4, then Batch 5, '
-        'then Batch 6, then Batch 7, then Batch 8, follow', () {
+        'then Batch 6, then Batch 7, then Batch 8, then Batch 9, follow', () {
       final c = arb();
       final keys = [
         for (final k in c.keys)
@@ -113,12 +115,14 @@ void main() {
         'firstNameEditorSaveAction',
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
+        ...plansBatch9Keys,
       ]);
       expect(keys.take(16).toList(), hasLength(16));
       expect(keys.take(18).toList(), hasLength(18));
       expect(keys.take(20).toList(), hasLength(20));
       expect(keys.take(22).toList(), hasLength(22));
-      expect(keys, hasLength(24));
+      expect(keys.take(24).toList(), hasLength(24));
+      expect(keys, hasLength(24 + plansBatch9Keys.length));
       for (final MapEntry(:key, :value) in earlier.entries) {
         expect(c[key], value, reason: key);
       }

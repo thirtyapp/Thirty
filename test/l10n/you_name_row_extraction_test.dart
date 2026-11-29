@@ -20,6 +20,8 @@ import 'package:thirty/features/settings/presentation/widgets/you_personal_card.
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 5 (You → Personal: the first-name row): the
 /// row's title and its add-name prompt come from THIRTY's English
 /// catalogue, say exactly what they said before, and keep the row's one
@@ -99,7 +101,7 @@ void main() {
 
     test('starts with exactly eighteen messages: the accepted sixteen '
         'unchanged and first, then the two in row order; only Batch 6, '
-        'then Batch 7, then Batch 8, follow', () {
+        'then Batch 7, then Batch 8, then Batch 9, follow', () {
       final c = arb();
       final keys = [
         for (final k in c.keys)
@@ -110,7 +112,8 @@ void main() {
       // Only Batch 6's two authorized keys, the first-name editor's own
       // (you_first_name_editor_extraction_test.dart), then Batch 7's two
       // and Batch 8's two, also the editor's own
-      // (you_first_name_editor_actions_extraction_test.dart), follow.
+      // (you_first_name_editor_actions_extraction_test.dart), then Batch
+      // 9's Plans keys (plans_extraction_test.dart), follow.
       expect(keys.skip(18).toList(), [
         'firstNameEditorTitle',
         'firstNameEditorSupporting',
@@ -118,8 +121,9 @@ void main() {
         'firstNameEditorSaveAction',
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
+        ...plansBatch9Keys,
       ]);
-      expect(keys, hasLength(24));
+      expect(keys, hasLength(24 + plansBatch9Keys.length));
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }

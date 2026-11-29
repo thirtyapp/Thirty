@@ -20,6 +20,7 @@ import 'package:thirty/features/settings/presentation/widgets/you_personal_card.
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
 import '../features/b8/b8_review_pack_test.dart' show fnv64;
 
 /// G-02 / L-CNT-EN / Batch 6 (the first-name editor's header): the dialog's
@@ -100,7 +101,7 @@ void main() {
 
     test('is exactly twenty-four messages: the accepted eighteen unchanged '
         'and first, then the two in dialog order; only Batch 7, then Batch '
-        '8, follow', () {
+        '8, then Batch 9, follow', () {
       final c = arb();
       final keys = [
         for (final k in c.keys)
@@ -110,14 +111,16 @@ void main() {
       expect(keys.skip(18).take(2).toList(), batch6.keys.toList());
       // Only Batch 7's two authorized keys, the editor's Remove name and
       // Save labels, then Batch 8's two, its Cancel button and its barrier
-      // label, follow (you_first_name_editor_actions_extraction_test).
+      // label (you_first_name_editor_actions_extraction_test), then Batch
+      // 9's Plans keys (plans_extraction_test.dart), follow.
       expect(keys.skip(20).toList(), [
         'firstNameEditorRemoveNameAction',
         'firstNameEditorSaveAction',
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
+        ...plansBatch9Keys,
       ]);
-      expect(keys, hasLength(24));
+      expect(keys, hasLength(24 + plansBatch9Keys.length));
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }

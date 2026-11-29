@@ -72,7 +72,7 @@ class PlanEndCard extends ConsumerWidget {
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(48, 48)),
                   onPressed: () => context.go(planLocation(ended.planId)),
-                  child: const Text(PlanCopy.reviewInPlans),
+                  child: Text(PlanCopy.reviewInPlans),
                 ),
               ],
             ),

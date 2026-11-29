@@ -20,6 +20,7 @@ import 'package:thirty/features/settings/presentation/widgets/you_personal_card.
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
 import '../features/b8/b8_review_pack_test.dart' show fnv64;
 
 /// G-02 / L-CNT-EN / Batch 7 (the first-name editor's actions): the
@@ -147,9 +148,9 @@ void main() {
       ], batch8.keys.toList());
     });
 
-    test('is exactly twenty-four messages: the accepted twenty unchanged and '
-        'first, then Remove name, then Save, then Batch 8’s Cancel button, '
-        'then its barrier label', () {
+    test('starts with exactly twenty-four messages: the accepted twenty '
+        'unchanged and first, then Remove name, then Save, then Batch 8’s '
+        'Cancel button, then its barrier label; only Batch 9 follows', () {
       final c = arb();
       final keys = [
         for (final k in c.keys)
@@ -157,8 +158,10 @@ void main() {
       ];
       expect(keys.take(20).toList(), accepted.keys.toList());
       expect(keys.skip(20).take(2).toList(), batch7.keys.toList());
-      expect(keys.skip(22).toList(), batch8.keys.toList());
-      expect(keys, hasLength(24));
+      expect(keys.skip(22).take(2).toList(), batch8.keys.toList());
+      // Only Batch 9's Plans keys (plans_extraction_test.dart) follow.
+      expect(keys.skip(24).toList(), plansBatch9Keys);
+      expect(keys, hasLength(24 + plansBatch9Keys.length));
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }
@@ -181,6 +184,10 @@ void main() {
       expect(
         raw.indexOf('"firstNameEditorCancelAction"'),
         lessThan(raw.indexOf('"firstNameEditorDismissBarrierLabel"')),
+      );
+      expect(
+        raw.indexOf('"firstNameEditorDismissBarrierLabel"'),
+        lessThan(raw.indexOf('"${plansBatch9Keys.first}"')),
       );
     });
 

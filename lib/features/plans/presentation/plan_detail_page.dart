@@ -85,7 +85,7 @@ class PlanDetailPage extends ConsumerWidget {
     final primary = status.primary;
 
     return Scaffold(
-      appBar: const ThirtyAppBar(title: Text('Plan')),
+      appBar: ThirtyAppBar(title: Text(PlanCopy.detailTitle)),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(
@@ -136,7 +136,7 @@ class PlanDetailPage extends ConsumerWidget {
                   // plainly, and theirs to undo — never gated.
                   if (gentler) ...[
                     const SizedBox(height: AppSpacing.m),
-                    const YoursNote(PlanCopy.gentlerNote),
+                    YoursNote(PlanCopy.gentlerNote),
                     ThirtyTextAction(
                       label: PlanCopy.usualPacing,
                       onPressed: () => ref
@@ -170,7 +170,7 @@ class PlanDetailPage extends ConsumerWidget {
                 plans.lifecycleOf(plan.id) != PlanLifecycle.active &&
                 plans.lifecycleOf(plan.id) != PlanLifecycle.paused) ...[
               const SizedBox(height: AppSpacing.m),
-              const YoursNote(PlanCopy.free),
+              YoursNote(PlanCopy.free),
             ],
             if (earlier != null && earlierReview != null) ...[
               const SizedBox(height: AppSpacing.section),
@@ -249,7 +249,7 @@ class _StageRow extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  '${row.stage.number} · ${row.stage.name}',
+                  PlanCopy.stageRowTitle(row.stage.number, row.stage.name),
                   style: textTheme.bodyLarge?.copyWith(
                     color: colors.textPrimary,
                   ),
@@ -396,7 +396,7 @@ class _Review extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     final picked = await showModalBottomSheet<StageRecord>(
       context: context,
-      barrierLabel: 'Close',
+      barrierLabel: PlanCopy.keepDismiss,
       // Over the whole app, the floating nav included.
       useRootNavigator: true,
       showDragHandle: true,
@@ -422,7 +422,7 @@ class _Review extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: AppSpacing.s),
-                const YoursNote(PlanCopy.keepNote),
+                YoursNote(PlanCopy.keepNote),
                 const SizedBox(height: AppSpacing.m),
                 YoursRows(
                   rows: [

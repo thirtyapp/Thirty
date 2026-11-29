@@ -1,215 +1,251 @@
 /// The words Circle Plans use, in one place (ADR-024 §4 — founder-approved
 /// launch copy). Plans are counted in Circles on days the user chooses
 /// their need: never days, streaks, scores or "completed".
+///
+/// G-02 Batch 9: the words themselves live in THIRTY's catalogue
+/// (`lib/l10n/arb/app_en.arb`); this class keeps its names and types, so
+/// every caller reads them exactly as before.
 library;
 
+import 'dart:async';
+import 'dart:ui' show PlatformDispatcher;
+
+import 'package:intl/date_symbol_data_local.dart';
+
+import '../../../core/l10n/thirty_locales.dart';
+import '../../../l10n/gen/app_localizations.dart';
 import '../../home/application/activity_catalog.dart';
 import '../../home/domain/recommendation_engine.dart';
 import 'circle_plan.dart';
 import 'plan_stage_provenance.dart';
 
+/// The Plans words in the language THIRTY runs in, resolved from the
+/// device's languages exactly as the app resolves them
+/// ([resolveThirtyLocale], `thirty_locales.dart`) — English on every
+/// device today (ADR-026 G-5C). Domain code has no `BuildContext`, so it
+/// reads them here instead of through `context.l10n`.
+AppLocalizations get planWords => lookupAppLocalizations(
+  resolveThirtyLocale(PlatformDispatcher.instance.locales),
+);
+
 abstract final class PlanCopy {
   // The Plans page.
-  static const title = 'Plans';
-  static const subtitle = 'Where your next few Circles are going.';
-  static const intro =
-      'A Plan gives your next few Circles for one need a direction. On days '
-      'you choose something else, it waits.';
-  static const yourPlan = 'Your Plan';
-  static const otherPlans = 'Other Plans';
-  static const allPlans = 'Plans';
-  static const stagesHeading = 'The five stages';
+  static String get title => planWords.plansPageTitle;
+  static String get subtitle => planWords.plansPageSubtitle;
+  static String get intro => planWords.plansPageIntro;
+  static String get yourPlan => planWords.plansYourPlanSectionTitle;
+  static String get otherPlans => planWords.plansOtherPlansSectionTitle;
+  static String get allPlans => planWords.plansAllPlansSectionTitle;
+  static String get stagesHeading => planWords.planStagesSectionTitle;
 
   /// Free (ADR-024 §4).
-  static const free =
-      'Plans run with Premium. Each one is five Circles with a direction, on '
-      'the days you choose its need.';
+  static String get free => planWords.plansFreeNote;
 
   /// Each Plan's purpose and card line (ADR-024 §4).
-  static const purpose = {
-    'getting_going':
-        'A few Circles that try different ways of getting moving, at home and '
-        'outside, and end with a mix of what suited you.',
-    'making_room':
-        'A few Circles that make a little room — on paper, around you and in '
-        'what comes in — and end with a mix of what suited you.',
-    'slowing_down':
-        'A few unhurried Circles — something in your hands, an easy stretch, '
-        'something quiet, a slower place — that end with a mix of what '
-        'suited you.',
-  };
-  static const card = {
-    'getting_going': 'From a stretch at home to time outside, in five Circles.',
-    'making_room': 'Paper, then a space, then one thing — in five Circles.',
-    'slowing_down':
-        'Hands, body, quiet, then a slower place — in five Circles.',
-  };
+  static Map<String, String> get purpose {
+    final w = planWords;
+    return {
+      'getting_going': w.planGettingGoingPurpose,
+      'making_room': w.planMakingRoomPurpose,
+      'slowing_down': w.planSlowingDownPurpose,
+    };
+  }
+
+  static Map<String, String> get card {
+    final w = planWords;
+    return {
+      'getting_going': w.planGettingGoingCard,
+      'making_room': w.planMakingRoomCard,
+      'slowing_down': w.planSlowingDownCard,
+    };
+  }
 
   /// Each stage's Today line (ADR-024 §4) — stage 5's is [stageFiveLine].
-  static const todayLine = {
-    'getting_going.1': 'Start small: a stretch at home.',
-    'getting_going.2': 'One part that keeps you on your feet for a while.',
-    'getting_going.3': 'Two kinds of moving, one after the other.',
-    'getting_going.4': 'Take it outside: a walk, or air at an open door.',
-    'making_room.1': 'Everything on your mind onto paper. No sorting yet.',
-    'making_room.2': 'Clear one space around you.',
-    'making_room.3': 'Narrow it down to one thing.',
-    'making_room.4': 'Screens down, and just one thing coming in.',
-    'slowing_down.1': 'Something warm, or one small thing to look after.',
-    'slowing_down.2': 'An easy stretch, only as far as is comfortable.',
-    'slowing_down.3': 'One quiet thing to listen to or read.',
-    'slowing_down.4': 'Somewhere slower: outside, or by an open door.',
-  };
+  static Map<String, String> get todayLine {
+    final w = planWords;
+    return {
+      'getting_going.1': w.planGettingGoingStage1TodayLine,
+      'getting_going.2': w.planGettingGoingStage2TodayLine,
+      'getting_going.3': w.planGettingGoingStage3TodayLine,
+      'getting_going.4': w.planGettingGoingStage4TodayLine,
+      'making_room.1': w.planMakingRoomStage1TodayLine,
+      'making_room.2': w.planMakingRoomStage2TodayLine,
+      'making_room.3': w.planMakingRoomStage3TodayLine,
+      'making_room.4': w.planMakingRoomStage4TodayLine,
+      'slowing_down.1': w.planSlowingDownStage1TodayLine,
+      'slowing_down.2': w.planSlowingDownStage2TodayLine,
+      'slowing_down.3': w.planSlowingDownStage3TodayLine,
+      'slowing_down.4': w.planSlowingDownStage4TodayLine,
+    };
+  }
 
   /// The stage-5 lines (ADR-024 §4, §7).
-  static const stageFiveMix = 'A mix of this Plan’s earlier stages.';
+  static String get stageFiveMix => planWords.planStageFiveMixLine;
   static String stageFiveLed(String stage) =>
-      'Built around $stage, which you said was useful.';
-  static const stageFiveTogether = 'The stages you said were useful, together.';
+      planWords.planStageFiveLedLine(stage);
+  static String get stageFiveTogether => planWords.planStageFiveTogetherLine;
 
   // Plan-page copy (ADR-024 §4).
   static String ready(Intention need) =>
-      'Five Circles on days you choose ${intentionLabel(need)}. It waits on '
-      'other days.';
+      planWords.planReadyLine(intentionLabel(need));
   static String stageHeading(int number, String stage) =>
-      'Stage $number of 5 · $stage';
+      planWords.planStageHeading(number, stage);
   static String next(Intention need) =>
-      'Next time you choose ${intentionLabel(need)}, your Circle follows this '
-      'stage.';
-  static const today = 'Today’s Circle follows this stage.';
+      planWords.planNextLine(intentionLabel(need));
+  static String get today => planWords.planTodayLine;
   static String waitingOtherNeed(Intention need) =>
-      'Waiting for your next ${intentionLabel(need)} day.';
-  static const waitingFit =
-      'Today’s Circle couldn’t follow this stage honestly, so it waits.';
-  static String paused(int stage) =>
-      'Paused at stage $stage. It stays here until you carry on.';
-  static String lapsed(int stage) =>
-      'Saved at stage $stage. It carries on with Premium.';
+      planWords.planWaitingOtherNeedLine(intentionLabel(need));
+  static String get waitingFit => planWords.planWaitingFitLine;
+  static String paused(int stage) => planWords.planPausedLine(stage);
+  static String lapsed(int stage) => planWords.planLapsedLine(stage);
   static String reachedEnd(int guided, int setAside) => guided == 5
-      ? 'This Plan has reached its end. All five stages guided.'
-      : 'This Plan has reached its end: ${_stages(guided)} guided, '
-            '${_stages(setAside)} set aside.';
-  static const endedWithoutRecord = 'This Plan has reached its end.';
+      ? planWords.planReachedEndAllGuidedLine
+      : planWords.planReachedEndLine(guided, setAside);
+  static String get endedWithoutRecord => planWords.planEndedWithoutRecordLine;
   static String left(int guided, int setAside) =>
-      'You left this Plan: ${_stages(guided)} guided, ${_stages(setAside)} '
-      'set aside.';
+      planWords.planLeftLine(guided, setAside);
 
   /// Every stage set aside (audit remediation R6c, founder direction
   /// 2026-11-03): THIRTY sets a stage aside for a part left out, asked not
   /// to be suggested, or resting after a Not useful — all three named.
-  static const allSetAside =
-      'Every stage of this Plan uses parts you’ve left out, asked THIRTY not '
-      'to suggest, or that are resting for now.';
-  static String revisitPending(String stage) => '$stage again next time.';
+  static String get allSetAside => planWords.planAllSetAsideLine;
+  static String revisitPending(String stage) =>
+      planWords.planRevisitPendingLine(stage);
 
   /// Set aside, and why — the user's own control, never blamed (ADR-024 §4).
   static String setAsideLeftOut(String part) =>
-      'Set aside this time: it’s built around $part, which you’ve asked '
-      'THIRTY to leave out.';
+      planWords.planSetAsideLeftOutLine(part);
   static String setAsideResting(String part, String? since) => since == null
-      ? 'Set aside this time: it’s built around $part, which is resting after '
-            'you said it wasn’t useful.'
-      : 'Set aside this time: it’s built around $part, which is resting after '
-            'you said it wasn’t useful on $since.';
+      ? planWords.planSetAsideRestingLine(part)
+      : planWords.planSetAsideRestingSinceLine(part, since);
   static String setAsideNotSuggested(String part) =>
-      'Set aside this time: it’s built around $part, which you asked THIRTY '
-      'not to suggest.';
+      planWords.planSetAsideNotSuggestedLine(part);
 
   // Actions.
-  static const start = 'Start this Plan';
-  static const startWithPremium = 'Start with Premium';
-  static const continueWithPremium = 'Carry on with Premium';
-  static const carryOn = 'Carry on';
-  static const pause = 'Pause';
-  static const leave = 'Leave this Plan';
-  static const goToToday = 'Go to Today';
-  static const openToday = 'Open today’s Circle';
-  static const revisit = 'This stage again next time';
-  static const seeReview = 'See what you told THIRTY';
-  static const leaveTitle = 'Leave this Plan?';
-  static const leaveBody =
-      'Its Circles stay in your history. You can start it again from stage 1.';
-  static const leaveCancel = 'Stay';
+  static String get start => planWords.planStartAction;
+  static String get startWithPremium => planWords.planStartWithPremiumAction;
+  static String get continueWithPremium =>
+      planWords.planCarryOnWithPremiumAction;
+  static String get carryOn => planWords.planCarryOnAction;
+  static String get pause => planWords.planPauseAction;
+  static String get leave => planWords.planLeaveAction;
+  static String get goToToday => planWords.planGoToTodayAction;
+  static String get openToday => planWords.planOpenTodayAction;
+  static String get revisit => planWords.planRevisitAction;
+  static String get seeReview => planWords.planSeeReviewAction;
+  static String get leaveTitle => planWords.planLeaveDialogTitle;
+  static String get leaveBody => planWords.planLeaveDialogBody;
+  static String get leaveCancel => planWords.planLeaveDialogStayAction;
+
+  /// The leave dialog's confirming action.
+  static String get leaveConfirm => planWords.planLeaveDialogConfirmAction;
   static String switchBody(String starting, String pausing, int stage) =>
-      'Starting $starting will pause $pausing at stage $stage. You can come '
-      'back to it later.';
-  static const switchTitle = 'Start another Plan?';
-  static const switchCancel = 'Not now';
+      planWords.planSwitchDialogBody(starting, pausing, stage);
+  static String get switchTitle => planWords.planSwitchDialogTitle;
+  static String get switchCancel => planWords.planSwitchDialogNotNowAction;
 
   // Stage status in the arc — never "done" or "completed".
-  static String guidedOn(String date) => 'Guided $date';
-  static const setAside = 'Set aside';
-  static const nextStage = 'Next';
-  static const againNext = 'Again next time';
+  static String guidedOn(String date) =>
+      planWords.planStageGuidedOnStatus(date);
+  static String get setAside => planWords.planStageSetAsideStatus;
+  static String get nextStage => planWords.planStageNextStatus;
+  static String get againNext => planWords.planStageAgainNextStatus;
 
   // The review (ADR-024 §6–§7, C7).
-  static const reviewHeading = 'What you told THIRTY';
+  static String get reviewHeading => planWords.planReviewHeading;
   static String earlierReviewHeading(int cycle) =>
-      'What you told THIRTY · cycle $cycle';
+      planWords.planEarlierReviewHeading(cycle);
 
   // I2's setting (B6): a fact, and the way back.
-  static const gentlerNote = 'Circles in this cycle are being kept gentler.';
-  static const usualPacing = 'Use usual pacing';
-  static const noAnswers =
-      'You didn’t answer after these Circles, so THIRTY can’t say which '
-      'stages suited you.';
-  static String onePositive(String stage) => 'You said $stage was useful.';
-  static const othersUnanswered = 'You didn’t answer after the others.';
-  static String wasNot(String stage) => 'You said $stage wasn’t.';
+  static String get gentlerNote => planWords.planGentlerNote;
+  static String get usualPacing => planWords.planUsualPacingAction;
+  static String get noAnswers => planWords.planReviewNoAnswersLine;
+  static String onePositive(String stage) =>
+      planWords.planReviewOnePositiveLine(stage);
+  static String get othersUnanswered =>
+      planWords.planReviewOthersUnansweredLine;
+  static String wasNot(String stage) => planWords.planReviewWasNotLine(stage);
   static String severalPositive(List<String> stages) =>
-      'You said these stages were useful: ${_list(stages)}.';
-  static const allRejected =
-      'You said none of these stages was useful, so THIRTY hasn’t made a last '
-      'Circle from them.';
+      planWords.planReviewSeveralPositiveLine(_list(stages));
+  static String get allRejected => planWords.planReviewAllRejectedLine;
 
   /// No last Circle when some stages were answered Not useful and THIRTY
   /// set the others aside (audit remediation R6, Audit #1 m1; founder
   /// direction 2026-11-03, worded for what set aside means: THIRTY set them
   /// aside, for parts left out, resting or not to be suggested).
-  static const someNotUsefulOthersSetAside =
-      'Some stages didn’t feel useful, and THIRTY set the others aside. It '
-      'hasn’t made a last Circle from them.';
+  static String get someNotUsefulOthersSetAside =>
+      planWords.planReviewSomeNotUsefulLine;
   static String answer(PastUsefulness? answer) => switch (answer) {
-    PastUsefulness.veryUseful => 'Very useful',
-    PastUsefulness.somewhatUseful => 'Somewhat useful',
-    PastUsefulness.notUseful => 'Not useful',
-    null => 'No answer',
+    PastUsefulness.veryUseful => planWords.planAnswerVeryUseful,
+    PastUsefulness.somewhatUseful => planWords.planAnswerSomewhatUseful,
+    PastUsefulness.notUseful => planWords.planAnswerNotUseful,
+    null => planWords.planAnswerNone,
   };
   static String youSaid(PastUsefulness answer) =>
-      'You said ${PlanCopy.answer(answer).toLowerCase()}';
-  static const comparedHeading = 'Compared with last time';
+      planWords.planReviewYouSaid(answer.name);
+  static String get comparedHeading => planWords.planComparedHeading;
   static String bothTimes(String stage, PastUsefulness answer) =>
-      '$stage · ${PlanCopy.answer(answer)} both times.';
+      planWords.planReviewBothTimesLine(stage, answer.name);
   static String lastTimeThisTime(
     String stage,
     PastUsefulness last,
     PastUsefulness now,
-  ) =>
-      '$stage · ${PlanCopy.answer(last)} last time, '
-      '${PlanCopy.answer(now).toLowerCase()} this time.';
-  static String skipped(List<String> parts) => 'Skipped: ${parts.join(', ')}';
+  ) => planWords.planReviewLastTimeThisTimeLine(stage, last.name, now.name);
+  static String skipped(List<String> parts) =>
+      planWords.planSkippedLine(_commaList(parts));
 
   // Review actions (ADR-024 §4).
-  static const keepOne = 'Keep one of these Circles';
-  static const goThroughAgain = 'Go through it again';
-  static const chooseAnother = 'Choose another Plan';
-  static const enough = 'That’s enough for now';
-  static const keepTitle = 'Keep one of these Circles';
-  static const keepNote =
-      'Kept Circles stay yours, with or without Premium. You’ll find it in '
-      'Yours, under You.';
-  static const inYours = 'In Yours';
+  static String get keepOne => planWords.planKeepOneAction;
+  static String get goThroughAgain => planWords.planGoThroughAgainAction;
+  static String get chooseAnother => planWords.planChooseAnotherAction;
+  static String get enough => planWords.planEnoughAction;
+  static String get keepTitle => planWords.planKeepSheetTitle;
+  static String get keepNote => planWords.planKeepNote;
+  static String get inYours => planWords.planInYoursStatus;
+
+  /// The spoken label of the Keep list's background.
+  static String get keepDismiss => planWords.planKeepSheetDismissLabel;
 
   // Today, after a Plan reached its end (no force-navigation).
-  static const endedToday = 'Your Plan has reached its end.';
-  static const reviewInPlans = 'Review in Plans';
+  static String get endedToday => planWords.planEndedTodayLine;
+  static String get reviewInPlans => planWords.planReviewInPlansAction;
 
   /// The Today card's label for a stage Circle: "Getting going · Stage 2 of
   /// 5", read as "Getting going, stage 2 of 5".
   static String todayLabel(PlanStageProvenance stage) =>
-      '${circlePlanById[stage.planId]!.name} · Stage ${stage.stageNumber} of 5';
+      planWords.planTodayStageLabel(
+        circlePlanById[stage.planId]!.name,
+        stage.stageNumber,
+      );
   static String todaySpokenLabel(PlanStageProvenance stage) =>
-      '${circlePlanById[stage.planId]!.name}, stage ${stage.stageNumber} of 5';
+      planWords.planTodayStageSpokenLabel(
+        circlePlanById[stage.planId]!.name,
+        stage.stageNumber,
+      );
+
+  // The Plans page and a Plan's page (presentation).
+
+  /// Another Plan's line on the Plans page: its need and its card line.
+  static String otherPlanLine(CirclePlanDefinition plan) =>
+      planWords.plansOtherPlanLine(intentionLabel(plan.need), card[plan.id]!);
+
+  /// What TalkBack reads for a Plan's card on the Plans page.
+  static String catalogueCardLabel(CirclePlanDefinition plan) =>
+      planWords.plansCatalogueCardSemanticsLabel(
+        plan.name,
+        intentionLabel(plan.need),
+        card[plan.id]!,
+        _commaList([for (final s in plan.stages) s.name]),
+      );
+
+  /// The start of what TalkBack reads for a stage in a Plan's arc.
+  static String stageRowSpoken(int number, String stage) =>
+      planWords.planStageRowSpokenTitle(number, stage);
+
+  /// A Plan's page: its top bar's title, and a stage's title in its arc.
+  static String get detailTitle => planWords.planDetailAppBarTitle;
+  static String stageRowTitle(int number, String stage) =>
+      planWords.planDetailStageRowTitle(number, stage);
 
   /// The Today card's line for a stage Circle: the stage's own line, or
   /// stage 5's — chosen from what this Circle combines and what the user
@@ -247,31 +283,45 @@ abstract final class PlanCopy {
         facts.answer == PastUsefulness.somewhatUseful;
   }
 
-  static String _stages(int n) => n == 1 ? '1 stage' : '$n stages';
-
+  /// "a", "a and b", "a, b and c" — the catalogue's list patterns.
   static String _list(List<String> items) => switch (items) {
+    [] => '',
     [final one] => one,
-    [...final rest, final last] => '${rest.join(', ')} and $last',
-    _ => '',
+    [final first, final second] => planWords.planListTwo(first, second),
+    [...final rest, final last] => planWords.planListEnd(
+      _commaList(rest),
+      last,
+    ),
+  };
+
+  /// "a", "a, b", "a, b, c" — the catalogue's list separator.
+  static String _commaList(List<String> items) => switch (items) {
+    [] => '',
+    [final one] => one,
+    [final first, ...final rest] => planWords.planListComma(
+      first,
+      _commaList(rest),
+    ),
   };
 }
 
-const _shortMonths = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+var _dateDataReady = false;
 
-/// A `YYYY-MM-DD` local date as "12 Oct"; anything else as stored.
+/// `DateFormat` needs the date data of the locale it formats in. The app's
+/// Material localizations load it on start; domain code (and its tests)
+/// may run before that, so this loads intl's own copy once. It is
+/// synchronous in effect, and once data exists it changes nothing.
+void _ensureDateData() {
+  if (_dateDataReady) return;
+  unawaited(initializeDateFormatting());
+  _dateDataReady = true;
+}
+
+/// A `YYYY-MM-DD` local date as "12 Oct" (ADR-025 §5: `DateFormat` in the
+/// resolved locale, with the explicit pattern of the catalogue's
+/// `planShortDate`); anything else as stored. A stored day that does not
+/// exist in its month (an irregular or legacy record) keeps its stored
+/// number with the month's short name, as it always has.
 String planShortDate(String localDate) {
   final parts = localDate.split('-');
   if (parts.length != 3) return localDate;
@@ -280,5 +330,11 @@ String planShortDate(String localDate) {
   if (month == null || day == null || month < 1 || month > 12) {
     return localDate;
   }
-  return '$day ${_shortMonths[month - 1]}';
+  _ensureDateData();
+  // A leap year, so 29 February is a real date whatever year was stored.
+  final daysInMonth = DateTime(2000, month + 1, 0).day;
+  if (day >= 1 && day <= daysInMonth) {
+    return planWords.planShortDate(DateTime(2000, month, day));
+  }
+  return planWords.planShortDateIrregular(day, DateTime(2000, month));
 }

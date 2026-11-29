@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-11-24T06:16:45.124825Z from the working tree at HEAD `b1dea377c88b69991af714073eaaef936f885a22` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-11-29T14:52:44.749968Z from the working tree at HEAD `deae56a041bbb32e27052ca1f63811a16a35fb72` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -532,146 +532,6 @@
 
 ### B1. Plans’ words
 
-**`features/plans/domain/circle_plan.dart`**
-
-- Getting going
-- Loosen up
-- On your feet
-- Two together
-- Fresh air
-- Your mix
-- Making room
-- Out of your head
-- Room around you
-- Down to one
-- Less coming in
-- Your way
-- Slowing down
-- Slow hands
-- Ease the body
-- Something quiet
-- Somewhere slower
-- Your pace
-
-**`features/plans/domain/plan_copy.dart`**
-
-- Plans *(×2)*
-- Where your next few Circles are going.
-- A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.
-- Your Plan
-- Other Plans
-- The five stages
-- Plans run with Premium. Each one is five Circles with a direction, on the days you choose its need.
-- A few Circles that try different ways of getting moving, at home and outside, and end with a mix of what suited you.
-- A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.
-- A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.
-- From a stretch at home to time outside, in five Circles.
-- Paper, then a space, then one thing — in five Circles.
-- Hands, body, quiet, then a slower place — in five Circles.
-- Start small: a stretch at home.
-- One part that keeps you on your feet for a while.
-- Two kinds of moving, one after the other.
-- Take it outside: a walk, or air at an open door.
-- Everything on your mind onto paper. No sorting yet.
-- Clear one space around you.
-- Narrow it down to one thing.
-- Screens down, and just one thing coming in.
-- Something warm, or one small thing to look after.
-- An easy stretch, only as far as is comfortable.
-- One quiet thing to listen to or read.
-- Somewhere slower: outside, or by an open door.
-- A mix of this Plan’s earlier stages.
-- Built around $stage, which you said was useful.
-- The stages you said were useful, together.
-- Five Circles on days you choose ${intentionLabel(need)}. It waits on other days.
-- Stage $number of 5 · $stage
-- Next time you choose ${intentionLabel(need)}, your Circle follows this stage.
-- Today’s Circle follows this stage.
-- Waiting for your next ${intentionLabel(need)} day.
-- Today’s Circle couldn’t follow this stage honestly, so it waits.
-- Paused at stage $stage. It stays here until you carry on.
-- Saved at stage $stage. It carries on with Premium.
-- This Plan has reached its end. All five stages guided.
-- This Plan has reached its end: ${_stages(guided)} guided, ${_stages(setAside)} set aside.
-- This Plan has reached its end.
-- You left this Plan: ${_stages(guided)} guided, ${_stages(setAside)} set aside.
-- Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.
-- $stage again next time.
-- Set aside this time: it’s built around $part, which you’ve asked THIRTY to leave out.
-- Set aside this time: it’s built around $part, which is resting after you said it wasn’t useful.
-- Set aside this time: it’s built around $part, which is resting after you said it wasn’t useful on $since.
-- Set aside this time: it’s built around $part, which you asked THIRTY not to suggest.
-- Start this Plan
-- Start with Premium
-- Carry on with Premium
-- Carry on
-- Pause
-- Leave this Plan
-- Go to Today
-- Open today’s Circle
-- This stage again next time
-- See what you told THIRTY
-- Leave this Plan?
-- Its Circles stay in your history. You can start it again from stage 1.
-- Stay
-- Starting $starting will pause $pausing at stage $stage. You can come back to it later.
-- Start another Plan?
-- Not now
-- Set aside
-- Next
-- Again next time
-- What you told THIRTY
-- What you told THIRTY · cycle $cycle
-- Circles in this cycle are being kept gentler.
-- Use usual pacing
-- You didn’t answer after these Circles, so THIRTY can’t say which stages suited you.
-- You said $stage was useful.
-- You didn’t answer after the others.
-- You said $stage wasn’t.
-- You said these stages were useful: ${_list(stages)}.
-- You said none of these stages was useful, so THIRTY hasn’t made a last Circle from them.
-- Some stages didn’t feel useful, and THIRTY set the others aside. It hasn’t made a last Circle from them.
-- Very useful
-- Somewhat useful
-- Not useful
-- No answer
-- You said ${PlanCopy.answer(answer).toLowerCase()}
-- Compared with last time
-- $stage · ${PlanCopy.answer(answer)} both times.
-- $stage · ${PlanCopy.answer(last)} last time, ${PlanCopy.answer(now).toLowerCase()} this time.
-- Keep one of these Circles *(×2)*
-- Go through it again
-- Choose another Plan
-- That’s enough for now
-- Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.
-- In Yours
-- Your Plan has reached its end.
-- Review in Plans
-- ${circlePlanById[stage.planId]!.name} · Stage ${stage.stageNumber} of 5
-- ${circlePlanById[stage.planId]!.name}, stage ${stage.stageNumber} of 5
-- 1 stage
-- Jan
-- Feb
-- Mar
-- Apr
-- May
-- Jun
-- Jul
-- Aug
-- Sep
-- Oct
-- Nov
-- Dec
-
-**`features/plans/presentation/plan_actions.dart`**
-
-- Leave
-
-**`features/plans/presentation/plan_detail_page.dart`**
-
-- Plan
-- Close
-
 ## C. Insights
 
 **`features/home/presentation/circle_history_page.dart`**
@@ -1016,14 +876,14 @@ Voices: Locke, Heather, Milo, Brittney
 - THIRTY never offers a kept Circle unasked. It stays yours, with or without Premium.
 - Cancel
 - The Circles you kept. Each one is yours to use, rename or remove, with or without Premium.
-- Saved at stage $stage. It carries on with Premium.
-- Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.
 - You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours.
 - You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours — kept Circles with their parts and timing on screen, without THIRTY’s voice.
 - Premium status is temporarily unavailable
 - Billed monthly. Renews automatically until you cancel.
 - What you keep stays yours, with or without Premium.
 - Manage or cancel this subscription from the Google Play Store app.
+- Saved at stage {stage}. It carries on with Premium.
+- Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.
 
 ## G. Accessibility (spoken labels with product meaning)
 
@@ -1156,3 +1016,422 @@ Every user-facing message in `lib/l10n/arb/app_en.arb`, in catalogue order — i
 - **`firstNameEditorDismissBarrierLabel`**: Cancel
   - Source: `lib/l10n/arb/app_en.arb`
   - Description: First-name editor (the dialog that opens from the Your name row on You): the accessibility label of the modal dialog barrier, the dimmed background outside the visible content of the dialog. It is an accessibility label, not an additional visible button, and it is never shown as text. It describes the action of dismissing the modal dialog: tapping or activating the barrier closes the editor without saving any edits. It must not suggest deleting, removing or clearing the stored name. A screen reader encounters it as a separate dismissal target, after the content and actions of the dialog. It is separate from the visible Cancel button, which uses firstNameEditorCancelAction. The translation should describe the dismiss function of the barrier, even if a future language uses different wording from the visible button.
+- **`planGettingGoingName`**: Getting going
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of the launch Plan for More Energy (Plan id getting_going). Shown as the Plan's title on the Plans page and its own page, in Today's stage label and in Insights. A short proper name. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomName`**: Making room
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of the launch Plan for Clearer Head (Plan id making_room). Shown as the Plan's title on the Plans page and its own page, in Today's stage label and in Insights. A short proper name. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownName`**: Slowing down
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of the launch Plan for Gentler Pace (Plan id slowing_down). Shown as the Plan's title on the Plans page and its own page, in Today's stage label and in Insights. A short proper name. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage1Name`**: Loosen up
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 1 of 5 of the Getting going Plan (stage id getting_going.1; its role in the arc: begin). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage2Name`**: On your feet
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 2 of 5 of the Getting going Plan (stage id getting_going.2; its role in the arc: develop). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage3Name`**: Two together
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 3 of 5 of the Getting going Plan (stage id getting_going.3; its role in the arc: apply). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage4Name`**: Fresh air
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 4 of 5 of the Getting going Plan (stage id getting_going.4; its role in the arc: apply in a new setting). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage5Name`**: Your mix
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 5 of 5 of the Getting going Plan (stage id getting_going.5; its role in the arc: consolidate). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage1Name`**: Out of your head
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 1 of 5 of the Making room Plan (stage id making_room.1; its role in the arc: begin). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage2Name`**: Room around you
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 2 of 5 of the Making room Plan (stage id making_room.2; its role in the arc: develop). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage3Name`**: Down to one
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 3 of 5 of the Making room Plan (stage id making_room.3; its role in the arc: apply). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage4Name`**: Less coming in
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 4 of 5 of the Making room Plan (stage id making_room.4; its role in the arc: protect). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage5Name`**: Your way
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 5 of 5 of the Making room Plan (stage id making_room.5; its role in the arc: consolidate). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage1Name`**: Slow hands
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 1 of 5 of the Slowing down Plan (stage id slowing_down.1; its role in the arc: begin). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage2Name`**: Ease the body
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 2 of 5 of the Slowing down Plan (stage id slowing_down.2; its role in the arc: develop). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage3Name`**: Something quiet
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 3 of 5 of the Slowing down Plan (stage id slowing_down.3; its role in the arc: apply). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage4Name`**: Somewhere slower
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 4 of 5 of the Slowing down Plan (stage id slowing_down.4; its role in the arc: apply in a new setting). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage5Name`**: Your pace
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the name of stage 5 of 5 of the Slowing down Plan (stage id slowing_down.5; its role in the arc: consolidate). Shown in the Plan's stage list and headings, its review, the Plans card and Today's line; a short name, never a sentence. A display name only: THIRTY identifies it by its id, never by this text, so translating it changes no stored record. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`plansPageTitle`**: Plans
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the page's main heading, in the editorial serif at the top of the page and announced as a heading. It names the tab (the same word as the tab's name in the bottom navigation). Not the heading of the list of all Plans, which has its own key (plansAllPlansSectionTitle).
+- **`plansPageSubtitle`**: Where your next few Circles are going.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the one-line subtitle under the page heading. A calm description of what Plans are for. Ends with a full stop.
+- **`plansPageIntro`**: A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the short note at the top of the page explaining a Plan: it steers the next few Circles for one need and waits on other days. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`plansYourPlanSectionTitle`**: Your Plan
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the heading of the section with the person's own Plan (the active one, else a paused one, else the latest one that reached its end). A short section heading.
+- **`plansOtherPlansSectionTitle`**: Other Plans
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the heading of the list of the other launch Plans, shown under Your Plan. A short section heading.
+- **`plansAllPlansSectionTitle`**: Plans
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the heading of the list of all three launch Plans, shown when the person has no Plan of their own yet. In English the same word as the page heading (plansPageTitle), but a separate key with its own owner: translate it as a section heading.
+- **`planStagesSectionTitle`**: The five stages
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the heading above the Plan's five stages (its arc). A short section heading.
+- **`plansFreeNote`**: Plans run with Premium. Each one is five Circles with a direction, on the days you choose its need.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab and a Plan's page, without Premium: the calm note that Plans run with Premium, above the action to start with Premium. A fact, never pressure or urgency. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingPurpose`**: A few Circles that try different ways of getting moving, at home and outside, and end with a mix of what suited you.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the purpose of the Getting going Plan (Plan id getting_going), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingCard`**: From a stretch at home to time outside, in five Circles.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the Getting going Plan's one-line card text (Plan id getting_going), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomPurpose`**: A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the purpose of the Making room Plan (Plan id making_room), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomCard`**: Paper, then a space, then one thing — in five Circles.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the Making room Plan's one-line card text (Plan id making_room), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownPurpose`**: A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the purpose of the Slowing down Plan (Plan id slowing_down), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownCard`**: Hands, body, quiet, then a slower place — in five Circles.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: the Slowing down Plan's one-line card text (Plan id slowing_down), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage1TodayLine`**: Start small: a stretch at home.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 1 of the Getting going Plan (stage id getting_going.1, "Loosen up"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage2TodayLine`**: One part that keeps you on your feet for a while.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 2 of the Getting going Plan (stage id getting_going.2, "On your feet"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage3TodayLine`**: Two kinds of moving, one after the other.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 3 of the Getting going Plan (stage id getting_going.3, "Two together"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planGettingGoingStage4TodayLine`**: Take it outside: a walk, or air at an open door.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 4 of the Getting going Plan (stage id getting_going.4, "Fresh air"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage1TodayLine`**: Everything on your mind onto paper. No sorting yet.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 1 of the Making room Plan (stage id making_room.1, "Out of your head"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage2TodayLine`**: Clear one space around you.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 2 of the Making room Plan (stage id making_room.2, "Room around you"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage3TodayLine`**: Narrow it down to one thing.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 3 of the Making room Plan (stage id making_room.3, "Down to one"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planMakingRoomStage4TodayLine`**: Screens down, and just one thing coming in.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 4 of the Making room Plan (stage id making_room.4, "Less coming in"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage1TodayLine`**: Something warm, or one small thing to look after.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 1 of the Slowing down Plan (stage id slowing_down.1, "Slow hands"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage2TodayLine`**: An easy stretch, only as far as is comfortable.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 2 of the Slowing down Plan (stage id slowing_down.2, "Ease the body"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage3TodayLine`**: One quiet thing to listen to or read.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 3 of the Slowing down Plan (stage id slowing_down.3, "Something quiet"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planSlowingDownStage4TodayLine`**: Somewhere slower: outside, or by an open door.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: the line for stage 4 of the Slowing down Plan (stage id slowing_down.4, "Somewhere slower"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planStageFiveMixLine`**: A mix of this Plan’s earlier stages.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: stage 5's line when the person said no earlier stage was useful (or did not answer): the last Circle mixes the Plan's earlier stages. Uses a typographic apostrophe (’). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planStageFiveLedLine`**: Built around {stage}, which you said was useful.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: stage 5's line when the person said exactly one earlier stage was useful. {stage} is that stage's name (e.g. Fresh air), inserted as shown in the stage list. Never claims the stage worked or helped: only what the person said. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: String)
+- **`planStageFiveTogetherLine`**: The stages you said were useful, together.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today and a Plan's page: stage 5's line when the person said two or more earlier stages were useful: the last Circle combines them. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planReadyLine`**: Five Circles on days you choose {need}. It waits on other days.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, before it starts: what the Plan does. {need} is the need's display name (More Energy, Clearer Head or Gentler Pace), inserted as shown elsewhere in the app. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{need}` (type: String)
+- **`planStageHeading`**: Stage {number} of 5 · {stage}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and Insights: the heading of the stage the Plan is at. {number} is the stage number (1–5) as digits; {stage} is its name. The middle dot separates number and name. Never "completed".
+  - Placeholders: `{number}` (type: int); `{stage}` (type: String)
+- **`planNextLine`**: Next time you choose {need}, your Circle follows this stage.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: what happens next when today's Circle is not yet in this stage. {need} is the need's display name (More Energy, Clearer Head or Gentler Pace), inserted as shown elsewhere in the app. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{need}` (type: String)
+- **`planTodayLine`**: Today’s Circle follows this stage.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: today's Circle is in this stage. Uses a typographic apostrophe (’). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planWaitingOtherNeedLine`**: Waiting for your next {need} day.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: today the person chose another need, so the Plan waits. {need} is the need's display name (More Energy, Clearer Head or Gentler Pace), inserted as shown elsewhere in the app. Calm, never a reminder or pressure. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{need}` (type: String)
+- **`planWaitingFitLine`**: Today’s Circle couldn’t follow this stage honestly, so it waits.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: today's Circle could not be built from this stage within today's time and the person's choices, so the stage waits. Typographic apostrophes (’). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planPausedLine`**: Paused at stage {stage}. It stays here until you carry on.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and Plans tab: a Plan the person paused. {stage} is the stage number (1–5) as digits. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: int)
+- **`planLapsedLine`**: Saved at stage {stage}. It carries on with Premium.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and Plans tab, after Premium ended: the Plan's place is kept. {stage} is the stage number (1–5) as digits. A fact, never pressure. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: int)
+- **`planReachedEndAllGuidedLine`**: This Plan has reached its end. All five stages guided.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the Plan's cycle reached its end and THIRTY guided all five stages. "Guided" means THIRTY guided a Circle in that stage, never that the person completed it. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planReachedEndLine`**: This Plan has reached its end: {guided, plural, one{{guided} stage} other{{guided} stages}} guided, {setAside, plural, one{{setAside} stage} other{{setAside} stages}} set aside.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the Plan's cycle reached its end with some stages set aside. {guided} and {setAside} are counts of stages (0–5) as digits: how many THIRTY guided and how many it set aside. "Guided" never means completed. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{guided}` (type: int); `{setAside}` (type: int)
+- **`planEndedWithoutRecordLine`**: This Plan has reached its end.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and Insights: the Plan reached its end but its stage records are gone (the history was deleted). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planLeftLine`**: You left this Plan: {guided, plural, one{{guided} stage} other{{guided} stages}} guided, {setAside, plural, one{{setAside} stage} other{{setAside} stages}} set aside.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the person left this Plan. {guided} and {setAside} are counts of stages (0–5) as digits: how many THIRTY guided and how many it set aside. "Guided" never means completed. Never blames the person. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{guided}` (type: int); `{setAside}` (type: int)
+- **`planAllSetAsideLine`**: Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: every stage was set aside, and why: the three ways a part can be unavailable, all named (left out, not to be suggested, resting). Never blames the person. THIRTY is the product name. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planRevisitPendingLine`**: {stage} again next time.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the person asked for this stage again next time. {stage} is the stage's name. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: String)
+- **`planSetAsideLeftOutLine`**: Set aside this time: it’s built around {part}, which you’ve asked THIRTY to leave out.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: a stage set aside because its main part is one the person asked THIRTY to leave out. {part} is the name of a part of a Circle (e.g. A brisk walk), inserted as shown elsewhere. The person's own control, never blamed. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{part}` (type: String)
+- **`planSetAsideRestingLine`**: Set aside this time: it’s built around {part}, which is resting after you said it wasn’t useful.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: a stage set aside because its main part is resting after the person said it wasn't useful, when the date is not known. {part} is the name of a part of a Circle (e.g. A brisk walk), inserted as shown elsewhere. The date variant is planSetAsideRestingSinceLine. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{part}` (type: String)
+- **`planSetAsideRestingSinceLine`**: Set aside this time: it’s built around {part}, which is resting after you said it wasn’t useful on {since}.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: as planSetAsideRestingLine, with the date the person said it. {part} is the name of a part of a Circle (e.g. A brisk walk), inserted as shown elsewhere; {since} is that date already formatted for display (e.g. 12 Oct). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{part}` (type: String); `{since}` (type: String)
+- **`planSetAsideNotSuggestedLine`**: Set aside this time: it’s built around {part}, which you asked THIRTY not to suggest.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: a stage set aside because its main part is one the person asked THIRTY not to suggest. {part} is the name of a part of a Circle (e.g. A brisk walk), inserted as shown elsewhere. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{part}` (type: String)
+- **`planStartAction`**: Start this Plan
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and the switch dialog: starts this Plan at stage 1 (it does not start today's Circle). A short button label; a screen reader reads it as a button.
+- **`planStartWithPremiumAction`**: Start with Premium
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab and a Plan's page, without Premium: opens the Premium offer. A short button label; a screen reader reads it as a button.
+- **`planCarryOnWithPremiumAction`**: Carry on with Premium
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page after Premium ended: opens the Premium offer to carry on from the saved stage. A short button label; a screen reader reads it as a button.
+- **`planCarryOnAction`**: Carry on
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and the switch dialog: carries on a paused Plan from its stage. A short button label; a screen reader reads it as a button.
+- **`planPauseAction`**: Pause
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: pauses the Plan at its stage. A short button label; a screen reader reads it as a button.
+- **`planLeaveAction`**: Leave this Plan
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: opens the confirmation to leave the Plan. A short button label; a screen reader reads it as a button.
+- **`planGoToTodayAction`**: Go to Today
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: goes to the Today tab. A short button label; a screen reader reads it as a button.
+- **`planOpenTodayAction`**: Open today’s Circle
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: opens today's Circle, which follows this stage. Uses a typographic apostrophe (’). A short button label; a screen reader reads it as a button.
+- **`planRevisitAction`**: This stage again next time
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: asks for this stage again the next time. A short button label; a screen reader reads it as a button.
+- **`planSeeReviewAction`**: See what you told THIRTY
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page and Plans tab: opens the Plan's review of what the person said after its Circles. THIRTY is the product name. A short button label; a screen reader reads it as a button.
+- **`planLeaveDialogTitle`**: Leave this Plan?
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The leave dialog, opened by Leave this Plan on a Plan's page: its title, a question. Leaving keeps the Plan's Circles in history.
+- **`planLeaveDialogBody`**: Its Circles stay in your history. You can start it again from stage 1.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The leave dialog: what leaving means. Nothing is deleted. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planLeaveDialogStayAction`**: Stay
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The leave dialog: keeps the Plan and closes the dialog. Also the spoken label of the dialog's background (tapping outside closes it the same way). A short button label; a screen reader reads it as a button.
+- **`planLeaveDialogConfirmAction`**: Leave
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The leave dialog: leaves the Plan (its Circles stay in history). A short button label; a screen reader reads it as a button.
+- **`planSwitchDialogTitle`**: Start another Plan?
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The switch dialog, when another Plan is active: its title, a question.
+- **`planSwitchDialogBody`**: Starting {starting} will pause {pausing} at stage {stage}. You can come back to it later.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The switch dialog: what starting this Plan does to the active one. {starting} is the name of the Plan being started, {pausing} the name of the active Plan, {stage} the active Plan's stage number (1–5) as digits. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{starting}` (type: String); `{pausing}` (type: String); `{stage}` (type: int)
+- **`planSwitchDialogNotNowAction`**: Not now
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The switch dialog: closes it without changing either Plan. Also the spoken label of the dialog's background. A short button label; a screen reader reads it as a button.
+- **`planStageGuidedOnStatus`**: Guided {date}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, the stage list: a stage THIRTY guided a Circle in, with its date. {date} is the date already formatted for display (e.g. 12 Oct). "Guided" never means done or completed.
+  - Placeholders: `{date}` (type: String)
+- **`planStageSetAsideStatus`**: Set aside
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, the stage list: a stage set aside this time. A short status.
+- **`planStageNextStatus`**: Next
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, the stage list: the stage the Plan is at. A short status.
+- **`planStageAgainNextStatus`**: Again next time
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, the stage list: a stage the person asked for again next time. A short status.
+- **`planReviewHeading`**: What you told THIRTY
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the heading of the review of what the person said after the Plan's Circles. Shown in capitals by the design. THIRTY is the product name.
+- **`planEarlierReviewHeading`**: What you told THIRTY · cycle {cycle}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the heading of an earlier cycle's review. {cycle} is the cycle number (1, 2, …) as digits.
+  - Placeholders: `{cycle}` (type: int)
+- **`planGentlerNote`**: Circles in this cycle are being kept gentler.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the fact that the person applied an Insight that keeps this cycle's Circles gentler. A fact, never a health claim.
+- **`planUsualPacingAction`**: Use usual pacing
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: undoes the gentler setting for this cycle. A short button label; a screen reader reads it as a button.
+- **`planReviewNoAnswersLine`**: You didn’t answer after these Circles, so THIRTY can’t say which stages suited you.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the person gave no answers. Never blames the person. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planReviewOnePositiveLine`**: You said {stage} was useful.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: exactly one stage was answered useful. {stage} is its name. Only what the person said, never an outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: String)
+- **`planReviewOthersUnansweredLine`**: You didn’t answer after the others.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: after planReviewOnePositiveLine, the other stages have no answer. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planReviewWasNotLine`**: You said {stage} wasn’t.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: a stage the person said was not useful ("wasn’t" refers back to "useful" in the line before). {stage} is its name. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stage}` (type: String)
+- **`planReviewSeveralPositiveLine`**: You said these stages were useful: {stages}.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: two or more stages were answered useful. {stages} is their names as one list, already joined with planListTwo / planListEnd (e.g. Loosen up, On your feet and Two together). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  - Placeholders: `{stages}` (type: String)
+- **`planReviewAllRejectedLine`**: You said none of these stages was useful, so THIRTY hasn’t made a last Circle from them.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: every stage was answered not useful, so there is no stage-5 Circle. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planReviewSomeNotUsefulLine`**: Some stages didn’t feel useful, and THIRTY set the others aside. It hasn’t made a last Circle from them.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: some stages were answered not useful and THIRTY set the others aside, so there is no stage-5 Circle. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planAnswerVeryUseful`**: Very useful
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the answer "Very useful" the person gave after a stage's Circle, shown beside the stage. A short label.
+- **`planAnswerSomewhatUseful`**: Somewhat useful
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the answer "Somewhat useful", shown beside the stage. A short label.
+- **`planAnswerNotUseful`**: Not useful
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the answer "Not useful", shown beside the stage. A short label.
+- **`planAnswerNone`**: No answer
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: a stage after which the person gave no answer. A short label; never a reproach.
+- **`planReviewYouSaid`**: You said {answer, select, veryUseful{very useful} somewhatUseful{somewhat useful} notUseful{not useful} other{no answer}}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review, the Keep list: the answer the person gave after that Circle, as a short phrase. {answer} is the answer's id (veryUseful, somewhatUseful or notUseful), never display text; each case is that answer's words, in lower case after "You said". No full stop.
+  - Placeholders: `{answer}` (type: String)
+- **`planComparedHeading`**: Compared with last time
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the heading of the comparison with the cycle before. A short heading.
+- **`planReviewBothTimesLine`**: {stage} · {answer, select, veryUseful{Very useful} somewhatUseful{Somewhat useful} notUseful{Not useful} other{No answer}} both times.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review, compared with last time: the person gave the same answer about this stage both times. {stage} is the stage's name; {answer} is the answer's id (veryUseful, somewhatUseful or notUseful), never display text; each case is that answer's words, capitalised after the middle dot.
+  - Placeholders: `{stage}` (type: String); `{answer}` (type: String)
+- **`planReviewLastTimeThisTimeLine`**: {stage} · {last, select, veryUseful{Very useful} somewhatUseful{Somewhat useful} notUseful{Not useful} other{No answer}} last time, {now, select, veryUseful{very useful} somewhatUseful{somewhat useful} notUseful{not useful} other{no answer}} this time.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review, compared with last time: the person's answers about this stage last time and this time. {stage} is the stage's name; {last} and {now} are answer ids (veryUseful, somewhatUseful or notUseful), never display text: the first capitalised after the middle dot, the second in lower case.
+  - Placeholders: `{stage}` (type: String); `{last}` (type: String); `{now}` (type: String)
+- **`planSkippedLine`**: Skipped: {parts}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: the parts of a stage's Circle the person skipped. {parts} is their names as one list, already joined with planListComma (e.g. A brisk walk, Write it down). No full stop.
+  - Placeholders: `{parts}` (type: String)
+- **`planKeepOneAction`**: Keep one of these Circles
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: opens the list to keep one of this cycle's guided Circles. Kept Circles are the person's own, with or without Premium. Not the list's title, which has its own key (planKeepSheetTitle). A short button label; a screen reader reads it as a button.
+- **`planKeepSheetTitle`**: Keep one of these Circles
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The Keep list (a sheet over a Plan's page): its title. In English the same words as planKeepOneAction, but a separate key with its own owner: translate it as a title.
+- **`planGoThroughAgainAction`**: Go through it again
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: starts a new cycle of the same Plan. A short button label; a screen reader reads it as a button.
+- **`planChooseAnotherAction`**: Choose another Plan
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: goes to the Plans tab to choose another Plan. A short button label; a screen reader reads it as a button.
+- **`planEnoughAction`**: That’s enough for now
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's review: ends without a new cycle. Calm, never a failure. Uses a typographic apostrophe (’). A short button label; a screen reader reads it as a button.
+- **`planKeepNote`**: Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The Keep list: where a kept Circle goes and that it stays the person's own. Yours and You are names in the app (the Yours list under the You tab). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+- **`planInYoursStatus`**: In Yours
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The Keep list: a Circle the person already kept (it is in Yours, under You). A short status.
+- **`planKeepSheetDismissLabel`**: Close
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: The Keep list: the spoken label of the sheet's background, the dimmed area outside it. Tapping it closes the list without keeping anything. An accessibility label, never shown as text.
+- **`planEndedTodayLine`**: Your Plan has reached its end.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today, after a Plan's last stage closed: a calm line, beside the way to its review. Never "completed".
+- **`planReviewInPlansAction`**: Review in Plans
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today, after a Plan reached its end: opens its review in the Plans tab. A short button label; a screen reader reads it as a button.
+- **`planTodayStageLabel`**: {plan} · Stage {number} of 5
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today: the label of a Circle that is a Plan's stage. {plan} is the Plan's name; {number} the stage number (1–5) as digits. The spoken form is planTodayStageSpokenLabel.
+  - Placeholders: `{plan}` (type: String); `{number}` (type: int)
+- **`planTodayStageSpokenLabel`**: {plan}, stage {number} of 5
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Today: what a screen reader reads for planTodayStageLabel: the same words with a comma instead of the middle dot. {plan} is the Plan's name; {number} the stage number (1–5) as digits.
+  - Placeholders: `{plan}` (type: String); `{number}` (type: int)
+- **`planListTwo`**: {first} and {second}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: a list of exactly two names (stages), as in "Loosen up and On your feet". {first} and {second} are the names. Used inside planReviewSeveralPositiveLine.
+  - Placeholders: `{first}` (type: String); `{second}` (type: String)
+- **`planListEnd`**: {rest} and {last}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: the end of a list of three or more names: {rest} is the earlier names already joined with planListComma, {last} the last name (e.g. "Loosen up, On your feet and Two together").
+  - Placeholders: `{rest}` (type: String); `{last}` (type: String)
+- **`planListComma`**: {first}, {rest}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: joins one name to the rest of a list with the list separator ("Loosen up, On your feet"); applied repeatedly for longer lists. {first} is a name, {rest} the remaining names already joined. Used for the start of longer lists (planListEnd), the skipped parts (planSkippedLine) and the stages in a Plans card's spoken label.
+  - Placeholders: `{first}` (type: String); `{rest}` (type: String)
+- **`planShortDate`**: {date}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: a stage's date in a Plan's stage list and review, as a short day and month (English: 12 Oct; ADR-025 §5). {date} is the date; the pattern is the placeholder's explicit format (d MMM), applied in the app's language, never the device's default style. No year, no weekday.
+  - Placeholders: `{date}` (format: d MMM, isCustomDateFormat: true, type: DateTime)
+- **`planShortDateIrregular`**: {day} {month}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans: a stored stage date whose day does not exist in its month (an irregular or legacy record, e.g. day 0 or 45), still shown as stored: {day} is the stored day number as digits and {month} the month, shown by the placeholder's explicit format as its short name (MMM; English: Oct), in the same order as planShortDate.
+  - Placeholders: `{day}` (type: int); `{month}` (format: MMM, isCustomDateFormat: true, type: DateTime)
+- **`plansOtherPlanLine`**: {need} · {card}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab, Other Plans list: the line under another Plan's name: its need's display name ({need}: More Energy, Clearer Head or Gentler Pace) and its card line ({card}), separated by a middle dot.
+  - Placeholders: `{need}` (type: String); `{card}` (type: String)
+- **`plansCatalogueCardSemanticsLabel`**: {plan}. {need}. {card} Stages: {stages}.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Plans tab: what a screen reader reads for a Plan's card: the Plan's name ({plan}), its need ({need}), its card line ({card}, which ends with its own full stop) and its five stage names ({stages}, already joined with planListComma). An accessibility label, never shown as text.
+  - Placeholders: `{plan}` (type: String); `{need}` (type: String); `{card}` (type: String); `{stages}` (type: String)
+- **`planStageRowSpokenTitle`**: Stage {number}, {stage}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the start of what a screen reader reads for a stage in the stage list, before its status and line. {number} is the stage number (1–5) as digits; {stage} its name. Never "completed".
+  - Placeholders: `{number}` (type: int); `{stage}` (type: String)
+- **`planDetailAppBarTitle`**: Plan
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page: the title in its top bar. A single word.
+- **`planDetailStageRowTitle`**: {number} · {stage}
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: A Plan's page, the stage list: a stage's title, its number ({number}, 1–5, as digits) and name ({stage}), separated by a middle dot.
+  - Placeholders: `{number}` (type: int); `{stage}` (type: String)

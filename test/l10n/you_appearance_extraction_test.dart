@@ -23,6 +23,8 @@ import 'package:thirty/features/settings/presentation/widgets/you_group_card.dar
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/plans_batch9_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 4 (You → Preferences: Appearance): the row title
 /// and the three theme labels come from THIRTY's English catalogue, say
 /// exactly what they said before, and keep their order, their responsive
@@ -91,7 +93,7 @@ void main() {
 
     test('starts with exactly sixteen messages: the accepted twelve '
         'unchanged and first, then the four in order; only Batch 5, then '
-        'Batch 6, then Batch 7, then Batch 8, follow', () {
+        'Batch 6, then Batch 7, then Batch 8, then Batch 9, follow', () {
       final c = arb();
       final keys = [
         for (final k in c.keys)
@@ -101,7 +103,8 @@ void main() {
       // authorized keys (you_name_row_extraction_test.dart), then Batch 6's
       // two (you_first_name_editor_extraction_test.dart), then Batch 7's
       // two, then Batch 8's two (both in
-      // you_first_name_editor_actions_extraction_test.dart), may follow.
+      // you_first_name_editor_actions_extraction_test.dart), then Batch 9's
+      // Plans keys (plans_extraction_test.dart), may follow.
       expect(keys.take(16).toList(), [...accepted.keys, ...batch4.keys]);
       expect(keys.take(16).toList(), hasLength(16));
       expect(keys.skip(16).toList(), [
@@ -113,8 +116,9 @@ void main() {
         'firstNameEditorSaveAction',
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
+        ...plansBatch9Keys,
       ]);
-      expect(keys, hasLength(24));
+      expect(keys, hasLength(24 + plansBatch9Keys.length));
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }
