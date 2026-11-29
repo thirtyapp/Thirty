@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-11-29T14:52:44.749968Z from the working tree at HEAD `deae56a041bbb32e27052ca1f63811a16a35fb72` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-11-29T17:38:44.929120Z from the working tree at HEAD `e0f3805bb5d9bab1f7410f26a195e12065b37cad` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -937,7 +937,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 9 live strings use a straight one (e.g. “Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.”, “You won't be able to reopen it until tomorrow.”, “You won't be able to reopen it.”, “Begin today's Circle”, “Today's Circle”, “Your Circle is here when you're ready.”) while 98 use ’.
+- Apostrophes are mixed: 9 live strings use a straight one (e.g. “Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.”, “You won't be able to reopen it until tomorrow.”, “You won't be able to reopen it.”, “Begin today's Circle”, “Today's Circle”, “Your Circle is here when you're ready.”) while 99 use ’.
 
 ## I. English catalogue (ARB)
 
@@ -1435,3 +1435,12 @@ Every user-facing message in `lib/l10n/arb/app_en.arb`, in catalogue order — i
   - Source: `lib/l10n/arb/app_en.arb`
   - Description: A Plan's page, the stage list: a stage's title, its number ({number}, 1–5, as digits) and name ({stage}), separated by a middle dot.
   - Placeholders: `{number}` (type: int); `{stage}` (type: String)
+- **`welcomeHeading`**: One thing for today.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Welcome (the one screen shown before the optional name question, on a first start only): the main heading, in the editorial serif under a round window onto THIRTY's landscape and announced as a heading. A calm, plain promise that the app is about one small thing each day, not a programme or a goal. Ends with a full stop.
+- **`welcomeBody`**: THIRTY helps you choose one small thing for today. That’s your Circle. It can take up to 30 minutes, and you can close it whenever you like.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Welcome: the short explanation under the heading. It says what the app does and what a Circle is: the one thing chosen for today, which takes at most 30 minutes and can be closed at any moment, however much of it was done. THIRTY is the product name (see brandName) and is never translated; Circle is the product's own name for that one thing (capitalised, as everywhere in the app). Makes no health or medical claim.
+- **`welcomeContinueAction`**: Continue
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: Welcome: the one button, at the bottom of the screen. It moves on to the optional name question; nothing is chosen or saved by the user here. A short action label.

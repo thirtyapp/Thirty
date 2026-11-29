@@ -623,4 +623,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String planDetailStageRowTitle(int number, String stage) {
     return '$number · $stage';
   }
+
+  @override
+  String get welcomeHeading => 'One thing for today.';
+
+  @override
+  String get welcomeBody =>
+      'THIRTY helps you choose one small thing for today. That’s your Circle. It can take up to 30 minutes, and you can close it whenever you like.';
+
+  @override
+  String get welcomeContinueAction => 'Continue';
 }

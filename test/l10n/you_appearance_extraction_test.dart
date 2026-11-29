@@ -24,6 +24,7 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
 import 'support/plans_batch9_keys.dart';
+import 'support/onboarding_g01_keys.dart';
 
 /// G-02 / L-CNT-EN / Batch 4 (You → Preferences: Appearance): the row title
 /// and the three theme labels come from THIRTY's English catalogue, say
@@ -104,7 +105,8 @@ void main() {
       // two (you_first_name_editor_extraction_test.dart), then Batch 7's
       // two, then Batch 8's two (both in
       // you_first_name_editor_actions_extraction_test.dart), then Batch 9's
-      // Plans keys (plans_extraction_test.dart), may follow.
+      // Plans keys (plans_extraction_test.dart), then G-01's onboarding
+      // keys (onboarding_catalogue_test.dart), may follow.
       expect(keys.take(16).toList(), [...accepted.keys, ...batch4.keys]);
       expect(keys.take(16).toList(), hasLength(16));
       expect(keys.skip(16).toList(), [
@@ -117,8 +119,12 @@ void main() {
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
         ...plansBatch9Keys,
+        ...onboardingG01Keys,
       ]);
-      expect(keys, hasLength(24 + plansBatch9Keys.length));
+      expect(
+        keys,
+        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+      );
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }

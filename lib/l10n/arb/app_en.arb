@@ -854,5 +854,17 @@
         "type": "String"
       }
     }
+  },
+  "welcomeHeading": "One thing for today.",
+  "@welcomeHeading": {
+    "description": "Welcome (the one screen shown before the optional name question, on a first start only): the main heading, in the editorial serif under a round window onto THIRTY's landscape and announced as a heading. A calm, plain promise that the app is about one small thing each day, not a programme or a goal. Ends with a full stop."
+  },
+  "welcomeBody": "THIRTY helps you choose one small thing for today. That’s your Circle. It can take up to 30 minutes, and you can close it whenever you like.",
+  "@welcomeBody": {
+    "description": "Welcome: the short explanation under the heading. It says what the app does and what a Circle is: the one thing chosen for today, which takes at most 30 minutes and can be closed at any moment, however much of it was done. THIRTY is the product name (see brandName) and is never translated; Circle is the product's own name for that one thing (capitalised, as everywhere in the app). Makes no health or medical claim."
+  },
+  "welcomeContinueAction": "Continue",
+  "@welcomeContinueAction": {
+    "description": "Welcome: the one button, at the bottom of the screen. It moves on to the optional name question; nothing is chosen or saved by the user here. A short action label."
   }
 }

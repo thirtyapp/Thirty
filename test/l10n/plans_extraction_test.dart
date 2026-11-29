@@ -22,6 +22,7 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 
 import 'support/copy_inventory.dart';
 import 'support/plans_batch9_keys.dart';
+import 'support/onboarding_g01_keys.dart';
 
 /// G-02 / L-CNT-EN / Batch 9: the whole Plans feature's words move from
 /// Dart into THIRTY's English catalogue — 136 copy records and 2
@@ -284,9 +285,12 @@ void main() {
       ];
       expect(plansBatch9Keys, hasLength(128));
       expect(plansBatch9Keys.toSet(), hasLength(128));
-      expect(keys, hasLength(24 + 128));
+      expect(keys, hasLength(24 + 128 + onboardingG01Keys.length));
       expect(keys[23], 'firstNameEditorDismissBarrierLabel');
-      expect(keys.skip(24).toList(), plansBatch9Keys);
+      expect(keys.skip(24).take(128).toList(), plansBatch9Keys);
+      // Only G-01's onboarding keys (onboarding_catalogue_test.dart)
+      // follow Batch 9.
+      expect(keys.skip(24 + 128).toList(), onboardingG01Keys);
       expect(_pinned.keys.toList(), plansBatch9Keys);
       for (final MapEntry(:key, :value) in _pinned.entries) {
         expect(c[key], value, reason: key);

@@ -21,6 +21,7 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
 import 'support/plans_batch9_keys.dart';
+import 'support/onboarding_g01_keys.dart';
 import '../features/b8/b8_review_pack_test.dart' show fnv64;
 
 /// G-02 / L-CNT-EN / Batch 6 (the first-name editor's header): the dialog's
@@ -119,8 +120,12 @@ void main() {
         'firstNameEditorCancelAction',
         'firstNameEditorDismissBarrierLabel',
         ...plansBatch9Keys,
+        ...onboardingG01Keys,
       ]);
-      expect(keys, hasLength(24 + plansBatch9Keys.length));
+      expect(
+        keys,
+        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+      );
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }

@@ -19,6 +19,7 @@ import 'features/reminder/application/reminder_provider.dart';
 import 'features/home/application/circle_history_deletion.dart';
 import 'features/home/application/phase_d_retirement.dart';
 import 'features/home/application/v1_premium_retirement.dart';
+import 'features/onboarding/application/onboarding_provider.dart';
 
 /// ADR-013 §8 — optional analytics must never own the local product's own
 /// startup availability. Missing configuration (`!config.isConfigured`)
@@ -40,13 +41,13 @@ Future<bool> initializeSupabaseIfConfigured(SupabaseConfig config) async {
   }
 }
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  const config = SupabaseConfig.fromEnvironment;
-  final supabaseAvailable = await initializeSupabaseIfConfigured(config);
-
-  final sharedPreferences = await SharedPreferences.getInstance();
+/// The local store's start-up sequence, before anything else reads it —
+/// then whether this start opens on the Welcome (G-01, [welcomeNeeded]).
+///
+/// The Welcome is decided only after the bootstrap, and by key presence
+/// alone: the bootstrap's own markers are written on every install, a clean
+/// one included, and are never taken as evidence of an earlier user.
+Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
   // V2 Phase D: V1 Plans and Insights are retired before anything reads
   // the store (once; idempotent).
   await retireV1Premium(sharedPreferences);
@@ -62,6 +63,17 @@ Future<void> main() async {
   } catch (_) {
     // Kept pending; retried before the next Circle.
   }
+  return welcomeNeeded(sharedPreferences);
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  const config = SupabaseConfig.fromEnvironment;
+  final supabaseAvailable = await initializeSupabaseIfConfigured(config);
+
+  final sharedPreferences = await SharedPreferences.getInstance();
+  final showWelcome = await bootstrapLocalStore(sharedPreferences);
   // V2 Phase D2: which of THIRTY's voices this build bundles.
   final guidanceVoices = await bundledGuidanceVoices(rootBundle);
 
@@ -83,6 +95,7 @@ Future<void> main() async {
       sharedPreferencesProvider.overrideWithValue(sharedPreferences),
       supabaseAvailableProvider.overrideWithValue(supabaseAvailable),
       bundledGuidanceVoicesProvider.overrideWithValue(guidanceVoices),
+      welcomeNeededAtStartupProvider.overrideWithValue(showWelcome),
     ],
   );
 

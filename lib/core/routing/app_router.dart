@@ -8,6 +8,8 @@ import '../../features/home/presentation/home_page.dart';
 import '../../features/home/application/activity_catalog.dart';
 import '../../features/home/presentation/memory_page.dart';
 import '../../features/insights/presentation/insights_page.dart';
+import '../../features/onboarding/application/onboarding_provider.dart';
+import '../../features/onboarding/presentation/welcome_page.dart';
 import '../../features/premium/presentation/premium_offer_page.dart';
 import '../../features/settings/application/first_name_provider.dart';
 import '../../features/settings/presentation/first_name_question_page.dart';
@@ -161,6 +163,12 @@ List<RouteBase> buildAppRoutes({required bool includeDevPreview}) {
         need: Intention.values.asNameMap()[state.uri.queryParameters['need']],
       ),
     ),
+    // G-01: the Welcome, on a first start only — outside the shell, like the
+    // name question after it; see [firstUseRedirect].
+    GoRoute(
+      path: WelcomePage.location,
+      builder: (context, state) => const WelcomePage(),
+    ),
     // The one first-use question ("What should we call you?") — outside the
     // shell, so nothing else is reachable until it is resolved; see
     // [firstUseRedirect].
@@ -211,16 +219,25 @@ List<RouteBase> buildAppRoutes({required bool includeDevPreview}) {
 /// Where the first-use name question lives.
 const firstNameQuestionLocation = '/welcome/name';
 
-/// THIRTY's one startup gate: until the first-use name question has been
-/// resolved (a name saved or skipped — [firstNamePromptSeenProvider]),
-/// every location leads to it; once resolved, it is never shown again and
-/// its own location leads to Today. The question replaces the stack rather
-/// than sitting under it, so Back can never return into it.
+/// THIRTY's one startup gate. On a first start the Welcome comes first
+/// (G-01 — [welcomeOutstanding], [welcomeProvider]): until it is passed,
+/// every location leads to it. Then, until the first-use name question has
+/// been resolved (a name saved or skipped — [firstNamePromptSeenProvider]),
+/// every location leads to that; once resolved, it is never shown again
+/// and its own location leads to Today. A passed Welcome's location leads
+/// on the same way. Each step replaces the stack rather than sitting under
+/// it, so Back can never return into either.
 @visibleForTesting
-String? firstUseRedirect({required bool promptSeen, required String location}) {
+String? firstUseRedirect({
+  required bool promptSeen,
+  required String location,
+  bool welcomeOutstanding = false,
+}) {
+  final atWelcome = location == WelcomePage.location;
+  if (welcomeOutstanding) return atWelcome ? null : WelcomePage.location;
   final atQuestion = location == firstNameQuestionLocation;
   if (!promptSeen) return atQuestion ? null : firstNameQuestionLocation;
-  return atQuestion ? '/' : null;
+  return atQuestion || atWelcome ? '/' : null;
 }
 
 /// Set via `--dart-define=THIRTY_DEBUG_ROUTE=/some/route` to have the app
@@ -252,11 +269,12 @@ GoRouter createAppRouter({String? initialLocation}) => GoRouter(
           ? _debugInitialLocation
           : '/'),
   routes: buildAppRoutes(includeDevPreview: kDebugMode),
-  redirect: (context, state) => firstUseRedirect(
-    promptSeen: ProviderScope.containerOf(
-      context,
-      listen: false,
-    ).read(firstNamePromptSeenProvider),
-    location: state.matchedLocation,
-  ),
+  redirect: (context, state) {
+    final container = ProviderScope.containerOf(context, listen: false);
+    return firstUseRedirect(
+      welcomeOutstanding: container.read(welcomeProvider),
+      promptSeen: container.read(firstNamePromptSeenProvider),
+      location: state.matchedLocation,
+    );
+  },
 );

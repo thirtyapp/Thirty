@@ -21,6 +21,7 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
 import 'support/plans_batch9_keys.dart';
+import 'support/onboarding_g01_keys.dart';
 import '../features/b8/b8_review_pack_test.dart' show fnv64;
 
 /// G-02 / L-CNT-EN / Batch 7 (the first-name editor's actions): the
@@ -159,9 +160,16 @@ void main() {
       expect(keys.take(20).toList(), accepted.keys.toList());
       expect(keys.skip(20).take(2).toList(), batch7.keys.toList());
       expect(keys.skip(22).take(2).toList(), batch8.keys.toList());
-      // Only Batch 9's Plans keys (plans_extraction_test.dart) follow.
-      expect(keys.skip(24).toList(), plansBatch9Keys);
-      expect(keys, hasLength(24 + plansBatch9Keys.length));
+      // Only Batch 9's Plans keys (plans_extraction_test.dart), then
+      // G-01's onboarding keys (onboarding_catalogue_test.dart), follow.
+      expect(keys.skip(24).toList(), [
+        ...plansBatch9Keys,
+        ...onboardingG01Keys,
+      ]);
+      expect(
+        keys,
+        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+      );
       for (final MapEntry(:key, :value) in accepted.entries) {
         expect(c[key], value, reason: key);
       }
