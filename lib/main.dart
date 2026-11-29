@@ -46,8 +46,13 @@ Future<bool> initializeSupabaseIfConfigured(SupabaseConfig config) async {
 ///
 /// The Welcome is decided only after the bootstrap, and by key presence
 /// alone: the bootstrap's own markers are written on every install, a clean
-/// one included, and are never taken as evidence of an earlier user.
+/// one included, and are never taken as evidence of an earlier user. V1's
+/// records, which the bootstrap retires, are taken into account first
+/// (G01-01, [keepEvidenceRetiredAtStartup]).
 Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
+  final evidenceBeforeBootstrap = await keepEvidenceRetiredAtStartup(
+    sharedPreferences,
+  );
   // V2 Phase D: V1 Plans and Insights are retired before anything reads
   // the store (once; idempotent).
   await retireV1Premium(sharedPreferences);
@@ -63,7 +68,13 @@ Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
   } catch (_) {
     // Kept pending; retried before the next Circle.
   }
-  return welcomeNeeded(sharedPreferences);
+  if (evidenceBeforeBootstrap) {
+    await keepEvidenceRetiredAtStartupAfter(sharedPreferences);
+  }
+  return welcomeNeeded(
+    sharedPreferences,
+    evidenceBeforeBootstrap: evidenceBeforeBootstrap,
+  );
 }
 
 Future<void> main() async {

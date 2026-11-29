@@ -136,12 +136,20 @@ const persistedKeyRegistry = <String, PersistedKeyClass>{
 /// the registry's own keys. No value is read, parsed, type-checked,
 /// migrated, repaired or rewritten — so an unreadable, wrong-type or
 /// newer-schema record counts safely, untouched.
-bool hasExistingUserEvidence(SharedPreferences prefs) {
+///
+/// Keys in [except] are left out of the answer (G01-01: whether evidence
+/// survives the start-up bootstrap's retirements).
+bool hasExistingUserEvidence(
+  SharedPreferences prefs, {
+  Iterable<String> except = const [],
+}) {
   for (final MapEntry(:key, :value) in persistedKeyRegistry.entries) {
     final evidence =
         value == PersistedKeyClass.userRecord ||
         value == PersistedKeyClass.priorUse;
-    if (evidence && prefs.containsKey(key)) return true;
+    if (evidence && !except.contains(key) && prefs.containsKey(key)) {
+      return true;
+    }
   }
   return false;
 }
