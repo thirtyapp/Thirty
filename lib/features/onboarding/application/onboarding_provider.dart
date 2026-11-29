@@ -1,10 +1,20 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../core/analytics/analytics_consent.dart';
 import '../../../core/providers/shared_preferences_provider.dart';
+import '../../../core/providers/theme_mode_provider.dart';
 import '../../../core/storage/confirmed_write.dart';
+import '../../home/application/circle_history_deletion.dart';
 import '../../home/application/recommendation_provider.dart';
 import '../../home/application/v1_premium_retirement.dart';
+import '../../personal_circle/application/guidance_voice.dart';
+import '../../personal_circle/application/kept_circles_provider.dart';
+import '../../plans/application/circle_plans_provider.dart';
+import '../../premium/application/premium_offer_provider.dart';
+import '../../reminder/application/reminder_invitation_provider.dart';
+import '../../reminder/application/reminder_provider.dart';
+import '../../settings/application/first_name_provider.dart';
 import 'onboarding_keys.dart';
 import 'persisted_key_registry.dart';
 
@@ -48,7 +58,9 @@ Future<bool> keepEvidenceRetiredAtStartup(SharedPreferences prefs) async {
 /// key: if it is gone now and nothing else shows an earlier user — the
 /// retirement ran under a marker of another type, which records none — the
 /// Welcome is recorded as passed in the same way. Nothing is written while
-/// any evidence remains, or once the Welcome is passed.
+/// any evidence remains, or once the Welcome is passed. It follows a
+/// pending Delete Circle history's completion in the same way (G01-02,
+/// `keepEvidenceAcrossPendingDeletion`).
 Future<void> keepEvidenceRetiredAtStartupAfter(SharedPreferences prefs) =>
     _passWelcomeUnlessOtherEvidence(prefs);
 
@@ -115,3 +127,61 @@ class WelcomeNotifier extends Notifier<bool> {
 final welcomeProvider = NotifierProvider<WelcomeNotifier, bool>(
   WelcomeNotifier.new,
 );
+
+/// The class A and B records that finishing an interrupted Delete Circle
+/// history (`completeInterruptedHistoryDeletion`) never removes:
+/// preferences, first-use choices and kept Circles are not Circle history,
+/// and the Plans keep their place (G01-02). Every other class A or B key
+/// may be removed by it, so a key added later errs towards a Welcome flag
+/// written, never towards a Welcome shown. A test pins this list against
+/// the deletion itself.
+const evidenceSurvivingHistoryDeletionKeys = [
+  circlePlansKey,
+  keptCirclesKey,
+  keptCirclesUnreadableKey,
+  firstNamePromptSeenKey,
+  firstNameKey,
+  reminderInvitationShownKey,
+  premiumOfferInvitationShownKey,
+  reminderEnabledKey,
+  reminderHourKey,
+  reminderMinuteKey,
+  themeModeKey,
+  spokenGuidanceEnabledKey,
+  thirtyVoiceKey,
+  analyticsConsentKey,
+];
+
+/// G01-02: keeps a pending Delete Circle history counting as evidence of an
+/// earlier user once its completion has removed the records and its own
+/// marker. Run by `main.dart` before the bootstrap, which stays exactly as
+/// it was; `keepEvidenceRetiredAtStartupAfter` follows it.
+///
+/// The marker is read exactly as the deletion's own resolver reads it: only
+/// THIRTY's own `true` records a deletion. Any other value records none —
+/// the deletion does not run, the marker stays and counts by its presence,
+/// as before — and nothing is written here. No deleted or surviving record
+/// is read.
+///
+/// When a deletion is recorded and none of
+/// [evidenceSurvivingHistoryDeletionKeys] is present, the Welcome is
+/// recorded as passed with its own existing flag ([onboardingWelcomeSeenKey])
+/// first, confirmed before anything is deleted, so this start and every
+/// later one recognise the user, however the deletion ends. Nothing is
+/// written when such a record is present, or once the Welcome is passed. A
+/// write the store refuses is not claimed; this start still recognises the
+/// user.
+///
+/// Returns whether a deletion was recorded, for `welcomeNeeded`.
+Future<bool> keepEvidenceAcrossPendingDeletion(SharedPreferences prefs) async {
+  if (prefs.get(historyDeletionPendingKey) != true) return false;
+  if (prefs.containsKey(onboardingWelcomeSeenKey)) return true;
+  if (!evidenceSurvivingHistoryDeletionKeys.any(prefs.containsKey)) {
+    try {
+      await writeConfirmed(prefs, onboardingWelcomeSeenKey, true);
+    } on StorageWriteFailed {
+      // Not recorded; see above.
+    }
+  }
+  return true;
+}
