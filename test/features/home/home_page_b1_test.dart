@@ -168,16 +168,16 @@ void main() {
         'three direction choices stay 48pt', (tester) async {
       await tester.pumpWidget(await _wrap(disableAnimations: true));
 
-      expect(_ctaHeight(tester, "Begin today's Circle"), 56);
+      expect(_ctaHeight(tester, 'Begin today’s Circle'), 56);
       expect(
         find.descendant(
-          of: find.widgetWithText(ThirtyButton, "Begin today's Circle"),
+          of: find.widgetWithText(ThirtyButton, 'Begin today’s Circle'),
           matching: find.byType(Icon),
         ),
         findsNothing,
       );
 
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pump();
       for (final label in ['More Energy', 'Clearer Head', 'Gentler Pace']) {
         expect(_ctaHeight(tester, label), 48, reason: label);
@@ -221,7 +221,7 @@ void main() {
       expect(_headerOpacity(tester), 0);
       expect(find.bySemanticsLabel('THIRTY'), findsNothing);
 
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
       expect(_headerOpacity(tester), 0);
     });

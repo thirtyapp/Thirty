@@ -90,7 +90,7 @@ class _ReminderInvitationCardState
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'When would you like THIRTY to remind you about tomorrow\'s '
+              'When would you like THIRTY to remind you about tomorrow’s '
               'Circle?',
               style: textTheme.bodyMedium,
             ),

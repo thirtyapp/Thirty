@@ -10,7 +10,7 @@ a11y	lib/core/routing/app_shell.dart	1	Plans
 a11y	lib/core/routing/app_shell.dart	1	Today
 a11y	lib/core/routing/app_shell.dart	1	You
 a11y	lib/core/widgets/thirty_progress_circle.dart	1	${(clampedProgress * 100).round()}%
-a11y	lib/core/widgets/thirty_progress_circle.dart	1	Voortgang
+a11y	lib/core/widgets/thirty_progress_circle.dart	1	Progress
 a11y	lib/features/home/presentation/memory_page.dart	1	$name. $detail
 a11y	lib/features/home/presentation/memory_page.dart	1	$putBack: $name
 a11y	lib/features/home/presentation/memory_page.dart	1	$title. $detail
@@ -31,13 +31,13 @@ a11y	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	While yo
 a11y	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	You’ll need
 a11y	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Remove
 a11y	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Remove your answer to $question
-a11y	lib/features/home/presentation/widgets/circle_ready_prompt.dart	1	Begin today's Circle
+a11y	lib/features/home/presentation/widgets/circle_ready_prompt.dart	1	Begin today’s Circle
 a11y	lib/features/home/presentation/widgets/circle_session_card.dart	1	$label. $text
 a11y	lib/features/home/presentation/widgets/circle_session_card.dart	1	${SessionCopy.toFinish}. ${activity.ending}
 a11y	lib/features/home/presentation/widgets/circle_session_card.dart	1	Pacing has ended.
 a11y	lib/features/home/presentation/widgets/circle_session_card.dart	1	Part ${moment.position + 1} of ${moment.parts}. ${step.name}. ${step.instruction} ${step.cue}.${note == null ?  : 
 a11y	lib/features/home/presentation/widgets/daily_intention_prompt.dart	1	$label. $meaning
-a11y	lib/features/home/presentation/widgets/home_circle_metrics.dart	1	Today's Circle
+a11y	lib/features/home/presentation/widgets/home_circle_metrics.dart	1	Today’s Circle
 a11y	lib/features/home/presentation/widgets/home_header.dart	1	Open You
 a11y	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Copy as text
 a11y	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Delete all
@@ -198,7 +198,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Easy walk
 copy	lib/features/home/application/activity_catalog.dart	1	Enough space to stretch your arms out.
 copy	lib/features/home/application/activity_catalog.dart	1	Find a comfortable spot with good light.
 copy	lib/features/home/application/activity_catalog.dart	1	Find a staircase or a gentle slope nearby.
-copy	lib/features/home/application/activity_catalog.dart	1	Find somewhere outside to sit — a step, a bench, a balcony.
+copy	lib/features/home/application/activity_catalog.dart	1	Find somewhere outside to sit, like a step, a bench or a balcony.
 copy	lib/features/home/application/activity_catalog.dart	1	Finish with a minute of easy marching, slowing down.
 copy	lib/features/home/application/activity_catalog.dart	1	Finish with easy walking on the flat.
 copy	lib/features/home/application/activity_catalog.dart	1	Finish with one more long reach, then let your arms drop.
@@ -220,7 +220,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Headphones or a speak
 copy	lib/features/home/application/activity_catalog.dart	1	Hold the cup in both hands for a moment.
 copy	lib/features/home/application/activity_catalog.dart	1	Hold the sides of the chair, or clasp your hands behind you, and gently open your chest.
 copy	lib/features/home/application/activity_catalog.dart	1	I want fewer things competing for my attention, and one thing to focus on.
-copy	lib/features/home/application/activity_catalog.dart	1	I want something gentle that doesn't feel like another demand.
+copy	lib/features/home/application/activity_catalog.dart	1	I want something gentle that doesn’t feel like another demand.
 copy	lib/features/home/application/activity_catalog.dart	1	I want to feel a little more awake and active.
 copy	lib/features/home/application/activity_catalog.dart	1	If a thought pulls at you, let it go and look around again.
 copy	lib/features/home/application/activity_catalog.dart	1	If something else comes up, jot it down and come back.
@@ -230,7 +230,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	It doesn’t need to 
 copy	lib/features/home/application/activity_catalog.dart	1	Just the neck and shoulders.
 copy	lib/features/home/application/activity_catalog.dart	1	Just the reaches and the shoulder rolls.
 copy	lib/features/home/application/activity_catalog.dart	1	Keep the pace easy enough to take things in.
-copy	lib/features/home/application/activity_catalog.dart	1	Keep writing without sorting — tasks, worries, reminders, anything.
+copy	lib/features/home/application/activity_catalog.dart	1	Keep writing without sorting: tasks, worries, reminders, anything.
 copy	lib/features/home/application/activity_catalog.dart	1	Keep your phone out of reach while you drink.
 copy	lib/features/home/application/activity_catalog.dart	1	Leave your phone inside, or face down.
 copy	lib/features/home/application/activity_catalog.dart	1	Let each corner decide the route.
@@ -298,7 +298,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Sit down somewhere qu
 copy	lib/features/home/application/activity_catalog.dart	1	Sit on the edge of a chair, or stand somewhere with a little space.
 copy	lib/features/home/application/activity_catalog.dart	1	Sit or lie down somewhere comfortable and put on something quiet.
 copy	lib/features/home/application/activity_catalog.dart	1	Sit or lie down somewhere comfortable.
-copy	lib/features/home/application/activity_catalog.dart	1	Sit or lie somewhere comfortable — no need to do anything else.
+copy	lib/features/home/application/activity_catalog.dart	1	Sit or lie somewhere comfortable, with nothing else to do.
 copy	lib/features/home/application/activity_catalog.dart	1	Sit still for a moment before you get up.
 copy	lib/features/home/application/activity_catalog.dart	1	Sit tall and turn gently to one side, one hand on the chair. Then the other side.
 copy	lib/features/home/application/activity_catalog.dart	1	Sit to stand
@@ -343,7 +343,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Walk on the flat, or 
 copy	lib/features/home/application/activity_catalog.dart	1	Walk slower than you normally would.
 copy	lib/features/home/application/activity_catalog.dart	1	Wall push
 copy	lib/features/home/application/activity_catalog.dart	1	Warm up
-copy	lib/features/home/application/activity_catalog.dart	1	Water, wipe, straighten — whatever it needs.
+copy	lib/features/home/application/activity_catalog.dart	1	Water, wipe or straighten it, depending on what it needs.
 copy	lib/features/home/application/activity_catalog.dart	1	Whatever that one task needs.
 copy	lib/features/home/application/activity_catalog.dart	1	Whatever that task needs. Other tabs and apps closed.
 copy	lib/features/home/application/activity_catalog.dart	1	Whatever you need for a warm drink.
@@ -352,7 +352,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	When you run dry, ask
 copy	lib/features/home/application/activity_catalog.dart	1	When you stop it, sit for a moment in the quiet.
 copy	lib/features/home/application/activity_catalog.dart	1	Write it down
 copy	lib/features/home/application/activity_catalog.dart	1	Write the task down in one line, so it’s clear what you’re doing.
-copy	lib/features/home/application/activity_catalog.dart	1	You don’t have to finish — giving it your attention is the point.
+copy	lib/features/home/application/activity_catalog.dart	1	You don’t have to finish. Giving it your attention is the point.
 copy	lib/features/home/application/activity_catalog.dart	1	as long as you need
 copy	lib/features/home/application/activity_catalog.dart	1	one flight or one stretch of slope
 copy	lib/features/home/application/activity_catalog.dart	2	3 each side
@@ -387,14 +387,13 @@ copy	lib/features/home/presentation/circle_record_detail_page.dart	1	There’s n
 copy	lib/features/home/presentation/circle_record_detail_page.dart	1	Your “Was it useful?” answer goes with it. The Circle stays in your history; THIRTY stops using these answers.
 copy	lib/features/home/presentation/circle_record_detail_page.dart	2	Keep it
 copy	lib/features/home/presentation/memory_page.dart	1	$date  
-copy	lib/features/home/presentation/memory_page.dart	1	$title can come up for $label again.
 copy	lib/features/home/presentation/memory_page.dart	1	Close
 copy	lib/features/home/presentation/memory_page.dart	1	For $label
 copy	lib/features/home/presentation/memory_page.dart	1	Left out of your Circles
 copy	lib/features/home/presentation/memory_page.dart	1	Not suggested, as you asked
 copy	lib/features/home/presentation/memory_page.dart	1	Not useful
 copy	lib/features/home/presentation/memory_page.dart	1	Not useful before
-copy	lib/features/home/presentation/memory_page.dart	1	Nothing yet for $label. After a Circle, tell THIRTY whether it helped — your answers show here.
+copy	lib/features/home/presentation/memory_page.dart	1	Nothing yet for $label. After a Circle, tell THIRTY whether it was useful. Your answers show up here.
 copy	lib/features/home/presentation/memory_page.dart	1	Only what you’ve told THIRTY after a Circle, need by need. It’s what THIRTY goes by when it chooses.
 copy	lib/features/home/presentation/memory_page.dart	1	Put it back
 copy	lib/features/home/presentation/memory_page.dart	1	Remove answer
@@ -403,12 +402,12 @@ copy	lib/features/home/presentation/memory_page.dart	1	Reset
 copy	lib/features/home/presentation/memory_page.dart	1	Reset suggestion preferences
 copy	lib/features/home/presentation/memory_page.dart	1	Reset suggestion preferences?
 copy	lib/features/home/presentation/memory_page.dart	1	Resting for now
-copy	lib/features/home/presentation/memory_page.dart	1	Some activities that fit $label haven’t come up yet — THIRTY brings something new now and then.
+copy	lib/features/home/presentation/memory_page.dart	1	Some activities that fit $label haven’t come up yet. THIRTY brings in something new now and then.
 copy	lib/features/home/presentation/memory_page.dart	1	Somewhat useful
 copy	lib/features/home/presentation/memory_page.dart	1	THIRTY has nothing from you about it for $label.
-copy	lib/features/home/presentation/memory_page.dart	1	THIRTY may suggest $title for $label again.
+copy	lib/features/home/presentation/memory_page.dart	1	THIRTY may suggest “$title” for $label again.
 copy	lib/features/home/presentation/memory_page.dart	1	THIRTY will forget which activities you asked it not to suggest, any rests you lifted, and any parts you left out of your Circles. Your Circle history and your answers stay.
-copy	lib/features/home/presentation/memory_page.dart	1	THIRTY won’t suggest $title for $label.
+copy	lib/features/home/presentation/memory_page.dart	1	THIRTY won’t suggest “$title” for $label.
 copy	lib/features/home/presentation/memory_page.dart	1	Useful before
 copy	lib/features/home/presentation/memory_page.dart	1	Very useful
 copy	lib/features/home/presentation/memory_page.dart	1	WHAT YOU SAID
@@ -428,30 +427,33 @@ copy	lib/features/home/presentation/memory_page.dart	1	Your Circle on ${humanJou
 copy	lib/features/home/presentation/memory_page.dart	1	not useful
 copy	lib/features/home/presentation/memory_page.dart	1	somewhat useful
 copy	lib/features/home/presentation/memory_page.dart	1	very useful
+copy	lib/features/home/presentation/memory_page.dart	1	“$title” can come up for $label again.
 copy	lib/features/home/presentation/memory_page.dart	2	Keep it
 copy	lib/features/home/presentation/memory_page.dart	2	Keep them
+copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	$minutes minutes
+copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	1 minute
 copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	About $minutes minutes
-copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	About $minutes minutes · ${activity.minMinutes} works too
+copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	About $minutes minutes · ${minutesLabel(activity.minMinutes)} works too
 copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	Close
 copy	lib/features/home/presentation/widgets/activity_guide_sheet.dart	1	Internal draft — awaiting safety review. Not shown in released builds.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Circle in progress. $minutes of $total minutes.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Circle paused. $minutes of $total minutes.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Close this Circle?
-copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Nothing else fits today — this stays.
+copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Nothing else fits today, so this one stays.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Ready to begin.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Start Circle
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	That’s your $total minutes. The Circle is still open.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Today
-copy	lib/features/home/presentation/widgets/circle_hero.dart	1	You won't be able to reopen it until tomorrow.
-copy	lib/features/home/presentation/widgets/circle_hero.dart	1	You won't be able to reopen it.
+copy	lib/features/home/presentation/widgets/circle_hero.dart	1	You won’t be able to reopen it until tomorrow.
+copy	lib/features/home/presentation/widgets/circle_hero.dart	1	You won’t be able to reopen it.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Your Circle for today.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	1	Your next Circle opens tomorrow.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	2	Circle closed.
 copy	lib/features/home/presentation/widgets/circle_hero.dart	2	Close Circle
 copy	lib/features/home/presentation/widgets/circle_hero.dart	2	Keep Circle open
-copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 — it was too much for that day
-copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 — you couldn’t go outside
-copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 — you weren’t feeling it
+copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 (it was too much that day)
+copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 (you couldn’t go outside)
+copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	 (you weren’t feeling it)
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	$day ${_months[month - 1]} $year
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	$need · about $minutes minutes
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	$question  
@@ -464,7 +466,7 @@ copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Dec
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Did you try it?
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	February
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Friday
-copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Instead of $title$why
+copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	Instead of “$title”$why
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	January
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	July
 copy	lib/features/home/presentation/widgets/circle_journal_entry_card.dart	1	June
@@ -523,12 +525,12 @@ copy	lib/features/home/presentation/widgets/circle_session_card.dart	1	That’s 
 copy	lib/features/home/presentation/widgets/circle_session_card.dart	1	While you’re there
 copy	lib/features/home/presentation/widgets/circle_session_card.dart	2	Paused · ${activity.title}
 copy	lib/features/home/presentation/widgets/circle_session_card.dart	2	To finish
+copy	lib/features/home/presentation/widgets/daily_intention_prompt.dart	1	Nothing fits ${intentionLabel(need)} in ${TimeWindowChoiceControl.meaning(window).toLowerCase()} with your current activity preferences.
 copy	lib/features/home/presentation/widgets/daily_intention_prompt.dart	1	Review what THIRTY remembers
 copy	lib/features/home/presentation/widgets/daily_intention_prompt.dart	1	What would help most today?
-copy	lib/features/home/presentation/widgets/daily_intention_prompt.dart	1	With what you’ve asked THIRTY not to suggest, nothing fits ${intentionLabel(need)} in ${TimeWindowChoiceControl.meaning(window).toLowerCase()}.
-copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	No problem — that won’t count against it.
-copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks — THIRTY will rest this one for a while.
-copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks — you’ll see this again now and then.
+copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	No problem. That won’t count against it.
+copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks. THIRTY will rest this one for a while.
+copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks. You’ll see this again now and then.
 copy	lib/features/home/presentation/widgets/home_header.dart	1	THIRTY
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Copied your Circle history as text.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Couldn’t copy your data. Please try again.
@@ -783,7 +785,7 @@ copy	lib/features/personal_circle/domain/composed_session.dart	1	${ComposedCopy.
 copy	lib/features/personal_circle/domain/composed_session.dart	1	${buildingOn.map((name) => 
 copy	lib/features/personal_circle/domain/composed_session.dart	1	)} build on this part, so they’re skipped too. Nothing is recorded against any of them.
 copy	lib/features/personal_circle/domain/composed_session.dart	1	A Circle you kept.
-copy	lib/features/personal_circle/domain/composed_session.dart	1	A few small parts, one after another. When a part’s time is up, the next one begins — or move on whenever you’re ready.
+copy	lib/features/personal_circle/domain/composed_session.dart	1	A few small parts, one after another. When a part’s time is up, the next one begins, or you can move on whenever you’re ready.
 copy	lib/features/personal_circle/domain/composed_session.dart	1	About $minutes minutes
 copy	lib/features/personal_circle/domain/composed_session.dart	1	About 1 minute
 copy	lib/features/personal_circle/domain/composed_session.dart	1	Built from things you’ve found useful, to fit ${_keepTogether(
@@ -833,10 +835,8 @@ copy	lib/features/personal_circle/presentation/keep_circle_card.dart	1	Some kept
 copy	lib/features/personal_circle/presentation/keep_circle_card.dart	1	You have $maxKeptCircles kept Circles. Remove one in Yours to keep another.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	${ComposedCopy.partCue(part.minutes)} · ${circle.wordingAt(position).instruction}
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	${intentionLabel(circle.need)} · about ${circle.minutes} minutes · ${circle.plan.parts.length} parts
-copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	)}, so this Circle can’t run. It stays yours to read, rename or remove.
-copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	)}, which you asked THIRTY not to suggest for ${intentionLabel(circle.need)}.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	A kept Circle
-copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	It includes ${blocked.join(
+copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	It includes ${quotedNames(blocked)}, which you asked THIRTY not to suggest for ${intentionLabel(circle.need)}.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	It leaves Yours. Days you used it stay in your history.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	Kept Circles THIRTY can’t open
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	Remove $name?
@@ -847,7 +847,7 @@ copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY ca
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t open this Circle in this version of the app, so it can’t run today. Nothing in it has changed: it stays in Yours and in your export.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your history as text first.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY never offers a kept Circle unasked. It stays yours, with or without Premium.
-copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY no longer offers ${parts.join(
+copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY no longer offers ${quotedNames(parts)}, so this Circle can’t run. It stays yours to read, rename or remove.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	They stay as stored, and in your export.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	They’re yours
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	This Circle is no longer in Yours.
@@ -860,9 +860,9 @@ copy	lib/features/personal_circle/presentation/kept_circle_page.dart	2	Remove
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	4	Kept Circle
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	It can’t be used today.
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	It’s your Circle for today.
-copy	lib/features/personal_circle/presentation/use_today_control.dart	1	Today’s Circle has already begun — one a day. You can use it tomorrow.
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	Use it today
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	Your Circle for today is closed. You can use it tomorrow.
+copy	lib/features/personal_circle/presentation/use_today_control.dart	1	You’ve already started a Circle today. You can use this one tomorrow.
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	Circles you kept
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	Nothing kept yet. After you close a Circle THIRTY made for you, you can keep it, and it appears here.
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	The Circles you kept. Each one is yours to use, rename or remove, with or without Premium.
@@ -906,10 +906,10 @@ copy	lib/features/premium/presentation/widgets/premium_restore_footer.dart	1	Res
 copy	lib/features/premium/presentation/widgets/premium_restore_footer.dart	1	Restores Premium access only. Your Circle history stays on this device.
 copy	lib/features/premium/presentation/widgets/premium_restore_footer.dart	1	Something went wrong restoring your purchase. Please try again.
 copy	lib/features/premium/presentation/widgets/premium_restore_footer.dart	1	Your Premium access has been restored.
-copy	lib/features/reminder/application/reminder_provider.dart	1	Your Circle is here when you're ready.
+copy	lib/features/reminder/application/reminder_provider.dart	1	Your Circle is here when you’re ready.
 copy	lib/features/reminder/presentation/widgets/reminder_invitation_card.dart	1	Choose a time
 copy	lib/features/reminder/presentation/widgets/reminder_invitation_card.dart	1	Not now
-copy	lib/features/reminder/presentation/widgets/reminder_invitation_card.dart	1	When would you like THIRTY to remind you about tomorrow's Circle?
+copy	lib/features/reminder/presentation/widgets/reminder_invitation_card.dart	1	When would you like THIRTY to remind you about tomorrow’s Circle?
 copy	lib/features/settings/presentation/first_name_question_page.dart	1	Skip for now
 copy	lib/features/settings/presentation/first_name_question_page.dart	1	What should we call you?
 copy	lib/features/settings/presentation/first_name_question_page.dart	1	Your first name stays on this device and helps THIRTY feel a little more personal.
@@ -923,11 +923,11 @@ copy	lib/features/settings/presentation/widgets/you_personal_card.dart	1	Circles
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Allow Alarms & reminders
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Allow access
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Android access is needed to deliver this reminder reliably.
-copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Android needs "Alarms & reminders" access so THIRTY can deliver your Circle reminder at the time you choose.
+copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Android needs “Alarms & reminders” access so THIRTY can deliver your Circle reminder at the time you choose.
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Change time
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Continue
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Daily reminder
-copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Notifications are turned off for THIRTY in system settings, so this won't fire yet.
+copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Notifications are turned off for THIRTY in system settings, so this won’t fire yet.
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Reminds you at $timeLabel, if it fits that day.
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	1	Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.
 copy	lib/features/settings/presentation/widgets/you_preferences_card.dart	2	Not now

@@ -672,7 +672,7 @@ void main() {
       await tester.pump();
       expect(PacedQaBenchPage.ringLabel, 'Paced test session');
       expect(find.bySemanticsLabel(PacedQaBenchPage.ringLabel), findsOneWidget);
-      expect(find.bySemanticsLabel("Today's Circle"), findsNothing);
+      expect(find.bySemanticsLabel('Today’s Circle'), findsNothing);
       semantics.dispose();
     });
 

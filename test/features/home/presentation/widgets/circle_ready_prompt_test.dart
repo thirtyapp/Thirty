@@ -64,7 +64,7 @@ void main() {
       addTearDown(container.dispose);
       await tester.pumpWidget(widget);
 
-      expect(find.text("Begin today's Circle"), findsOneWidget);
+      expect(find.text('Begin today’s Circle'), findsOneWidget);
       expect(find.byType(DailyIntentionPrompt), findsNothing);
     });
 
@@ -76,8 +76,8 @@ void main() {
         addTearDown(container.dispose);
         await tester.pumpWidget(widget);
 
-        await tester.ensureVisible(find.text("Begin today's Circle"));
-        await tester.tap(find.text("Begin today's Circle"));
+        await tester.ensureVisible(find.text('Begin today’s Circle'));
+        await tester.tap(find.text('Begin today’s Circle'));
         await tester.pumpAndSettle();
 
         expect(find.byType(DailyIntentionPrompt), findsOneWidget);
@@ -99,8 +99,8 @@ void main() {
         addTearDown(container.dispose);
         await tester.pumpWidget(widget);
 
-        await tester.ensureVisible(find.text("Begin today's Circle"));
-        await tester.tap(find.text("Begin today's Circle"));
+        await tester.ensureVisible(find.text('Begin today’s Circle'));
+        await tester.tap(find.text('Begin today’s Circle'));
         await tester.pumpAndSettle();
 
         final state = container.read(recommendationProvider);
@@ -117,8 +117,8 @@ void main() {
         addTearDown(container.dispose);
         await tester.pumpWidget(widget);
 
-        await tester.ensureVisible(find.text("Begin today's Circle"));
-        await tester.tap(find.text("Begin today's Circle"));
+        await tester.ensureVisible(find.text('Begin today’s Circle'));
+        await tester.tap(find.text('Begin today’s Circle'));
         await tester.pump();
 
         expect(find.byType(DailyIntentionPrompt), findsOneWidget);
@@ -140,8 +140,8 @@ void main() {
       final circleElement = tester.element(find.byType(ThirtyProgressCircle));
       final rectBefore = tester.getRect(find.byType(ThirtyProgressCircle));
 
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
 
       // Still exactly one Circle — the direction chooser was revealed
@@ -170,8 +170,8 @@ void main() {
       addTearDown(container.dispose);
       await tester.pumpWidget(widget);
 
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
       // The Circle now stays mounted above the direction choices (the
       // continuity correction itself), so — unlike before, when the
@@ -206,8 +206,8 @@ void main() {
       await tester.pumpWidget(widget);
 
       expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -221,8 +221,8 @@ void main() {
       await tester.pumpWidget(widget);
 
       expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -241,8 +241,8 @@ void main() {
       await tester.pumpWidget(widget);
 
       expect(tester.takeException(), isNull);
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -264,7 +264,7 @@ void main() {
       await tester.pumpWidget(widget);
 
       expect(tester.takeException(), isNull);
-      expect(find.text("Begin today's Circle"), findsOneWidget);
+      expect(find.text('Begin today’s Circle'), findsOneWidget);
     });
   });
 }

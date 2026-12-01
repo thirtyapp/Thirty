@@ -29,7 +29,7 @@ String intentionMeaning(Intention intention) => switch (intention) {
     'I want fewer things competing for my attention, and one thing to focus '
         'on.',
   Intention.gentlerPace =>
-    "I want something gentle that doesn't feel like another demand.",
+    'I want something gentle that doesn’t feel like another demand.',
 };
 
 /// A canonical activity identity. Stable forever: journal entries, today's
@@ -383,7 +383,7 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
         'Grab paper or a blank note and write the first thing on your mind.',
     preparation: 'Paper and a pen, or a blank note.',
     whileYoureThere: [
-      'Keep writing without sorting — tasks, worries, reminders, anything.',
+      'Keep writing without sorting: tasks, worries, reminders, anything.',
       'When you run dry, ask yourself: what else is nagging at me?',
       'Don’t try to solve anything yet.',
     ],
@@ -711,7 +711,7 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
     whileYoureThere: [
       'Write the task down in one line, so it’s clear what you’re doing.',
       'If something else comes up, jot it down and come back.',
-      'You don’t have to finish — giving it your attention is the point.',
+      'You don’t have to finish. Giving it your attention is the point.',
     ],
     ending: 'Note where you got to, so it’s easy to pick up later.',
     family: ActivitySemanticFamily.singleFocusTask,
@@ -734,7 +734,7 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
     preparation: 'Headphones or a speaker.',
     whileYoureThere: [
       'Put your phone face down once it’s playing.',
-      'Sit or lie somewhere comfortable — no need to do anything else.',
+      'Sit or lie somewhere comfortable, with nothing else to do.',
       'If you drift into thought, come back to the sound.',
     ],
     ending: 'When you stop it, sit for a moment in the quiet.',
@@ -854,7 +854,8 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
     status: ActivityStatus.live,
     v1Learning: LearningCompatibility.compatible,
     reasons: {_gentler: 'Somewhere outside to sit, with nowhere to be.'},
-    firstAction: 'Find somewhere outside to sit — a step, a bench, a balcony.',
+    firstAction:
+        'Find somewhere outside to sit, like a step, a bench or a balcony.',
     preparation: 'A warm layer if it’s cool out.',
     whileYoureThere: [
       'Leave your phone inside, or face down.',
@@ -907,7 +908,7 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
         'single shelf.',
     whileYoureThere: [
       'Go slower than you would if you were in a hurry.',
-      'Water, wipe, straighten — whatever it needs.',
+      'Water, wipe or straighten it, depending on what it needs.',
       'It doesn’t need to be finished.',
     ],
     ending: 'Stand back and look at it for a moment.',

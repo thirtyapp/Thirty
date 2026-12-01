@@ -166,7 +166,7 @@ class HomeCircle extends StatelessWidget {
     required this.progressColor,
     required this.trackColor,
     required this.semanticValue,
-    this.semanticLabel = "Today's Circle",
+    this.semanticLabel = 'Today’s Circle',
     this.showThumb = true,
     this.child,
     super.key,

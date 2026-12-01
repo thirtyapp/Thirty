@@ -184,10 +184,15 @@ class ActivityGuideSheet extends StatelessWidget {
   static String _lengthLabel(ActivityDefinition activity, int? offered) {
     final minutes = offered ?? activity.typicalMinutes;
     return activity.minMinutes < minutes
-        ? 'About $minutes minutes · ${activity.minMinutes} works too'
+        ? 'About $minutes minutes · ${minutesLabel(activity.minMinutes)} '
+              'works too'
         : 'About $minutes minutes';
   }
 }
+
+/// A length with its unit, never "1 minutes" (E1-A).
+String minutesLabel(int minutes) =>
+    minutes == 1 ? '1 minute' : '$minutes minutes';
 
 class _Section extends StatelessWidget {
   const _Section({required this.label, required this.child});

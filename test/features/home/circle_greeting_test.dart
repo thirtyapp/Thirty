@@ -259,7 +259,7 @@ void main() {
       // The Ready state carries no greeting of its own.
       expect(_greetings(tester), isEmpty);
 
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('More Energy'));
       await tester.pumpAndSettle();

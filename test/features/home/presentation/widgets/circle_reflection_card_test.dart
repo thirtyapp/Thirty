@@ -99,7 +99,7 @@ void main() {
     expect(container.read(recommendationProvider).usefulnessResponse, isNull);
     expect(find.text(CircleReflectionCard.usefulnessQuestion), findsNothing);
     expect(
-      find.text('No problem — that won’t count against it.'),
+      find.text('No problem. That won’t count against it.'),
       findsOneWidget,
     );
     expect(find.text(CircleReflectionCard.memoryLink), findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
     expect(find.text(CircleReflectionCard.attemptQuestion), findsNothing);
     expect(find.text(CircleReflectionCard.usefulnessQuestion), findsNothing);
     expect(
-      find.text('Thanks — THIRTY will rest this one for a while.'),
+      find.text('Thanks. THIRTY will rest this one for a while.'),
       findsOneWidget,
     );
     expect(find.text(CircleReflectionCard.memoryLink), findsOneWidget);

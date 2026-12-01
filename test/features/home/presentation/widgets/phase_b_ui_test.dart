@@ -189,9 +189,9 @@ void main() {
       // V2 Phase C: while running, the session heading carries the time.
       expect(find.text('0 of 20 minutes'), findsOneWidget);
       expect(
-        tester.getSemantics(find.bySemanticsLabel("Today's Circle")),
+        tester.getSemantics(find.bySemanticsLabel('Today’s Circle')),
         matchesSemantics(
-          label: "Today's Circle",
+          label: 'Today’s Circle',
           value: 'Circle in progress. 0 of 20 minutes.',
         ),
       );
@@ -353,7 +353,7 @@ void main() {
             usefulness: CircleUsefulnessResponse.veryUseful,
           ),
         ),
-        'Thanks — you’ll see this again now and then.',
+        'Thanks. You’ll see this again now and then.',
       );
       expect(
         feedbackAcknowledgement(
@@ -362,13 +362,13 @@ void main() {
             usefulness: CircleUsefulnessResponse.notUseful,
           ),
         ),
-        'Thanks — THIRTY will rest this one for a while.',
+        'Thanks. THIRTY will rest this one for a while.',
       );
       expect(
         feedbackAcknowledgement(
           closed(attempt: CircleAttemptResponse.notToday),
         ),
-        'No problem — that won’t count against it.',
+        'No problem. That won’t count against it.',
       );
     });
   });

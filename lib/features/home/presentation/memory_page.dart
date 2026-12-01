@@ -198,7 +198,7 @@ class _MemoryPageState extends ConsumerState<MemoryPage> {
       if (sections.isEmpty)
         Text(
           'Nothing yet for $label. After a Circle, tell THIRTY whether it '
-          'helped — your answers show here.',
+          'was useful. Your answers show up here.',
           style: quiet,
         )
       else
@@ -220,8 +220,8 @@ class _MemoryPageState extends ConsumerState<MemoryPage> {
       if (memory.notOfferedYet > 0) ...[
         const SizedBox(height: AppSpacing.m),
         Text(
-          'Some activities that fit $label haven’t come up yet — THIRTY '
-          'brings something new now and then.',
+          'Some activities that fit $label haven’t come up yet. THIRTY '
+          'brings in something new now and then.',
           style: quiet,
         ),
       ],
@@ -634,7 +634,7 @@ class MemoryDetailSheet extends ConsumerWidget {
             onPressed: () async {
               done(
                 await prefs.allowAgain(activity, need),
-                'THIRTY may suggest $title for $label again.',
+                'THIRTY may suggest “$title” for $label again.',
               );
             },
           )
@@ -646,7 +646,7 @@ class MemoryDetailSheet extends ConsumerWidget {
               onPressed: () async {
                 done(
                   await prefs.liftRest(activity, need),
-                  '$title can come up for $label again.',
+                  '“$title” can come up for $label again.',
                 );
               },
             ),
@@ -657,7 +657,7 @@ class MemoryDetailSheet extends ConsumerWidget {
             onPressed: () async {
               done(
                 await prefs.dontSuggest(activity, need),
-                'THIRTY won’t suggest $title for $label.',
+                'THIRTY won’t suggest “$title” for $label.',
               );
             },
           ),

@@ -47,7 +47,7 @@ class _FakeReminderGateway implements ReminderGateway {
 final _today = DateTime(2026, 8, 2, 9);
 
 const _reminderCopy =
-    "When would you like THIRTY to remind you about tomorrow's Circle?";
+    'When would you like THIRTY to remind you about tomorrow’s Circle?';
 const _premiumCopy =
     'THIRTY Premium makes you a guided Circle each day, around the time you have.';
 

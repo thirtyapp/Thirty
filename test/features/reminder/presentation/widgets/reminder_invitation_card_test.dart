@@ -107,7 +107,7 @@ void main() {
 
     expect(find.byType(ReminderInvitationCard), findsOneWidget);
     expect(
-      find.textContaining('remind you about tomorrow\'s Circle'),
+      find.textContaining('remind you about tomorrow’s Circle'),
       findsNothing,
     );
   });
@@ -123,7 +123,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('remind you about tomorrow\'s Circle'),
+      find.textContaining('remind you about tomorrow’s Circle'),
       findsOneWidget,
     );
     expect(find.text('Choose a time'), findsOneWidget);
@@ -159,7 +159,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('remind you about tomorrow\'s Circle'),
+      find.textContaining('remind you about tomorrow’s Circle'),
       findsNothing,
     );
     expect(container.read(reminderProvider).enabled, isFalse);
@@ -183,7 +183,7 @@ void main() {
     expect(container.read(reminderProvider).enabled, isTrue);
     expect(gateway.scheduleCallCount, greaterThan(0));
     expect(
-      find.textContaining('remind you about tomorrow\'s Circle'),
+      find.textContaining('remind you about tomorrow’s Circle'),
       findsNothing,
     );
   });
@@ -217,7 +217,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(
-      find.textContaining('remind you about tomorrow\'s Circle'),
+      find.textContaining('remind you about tomorrow’s Circle'),
       findsNothing,
     );
   });

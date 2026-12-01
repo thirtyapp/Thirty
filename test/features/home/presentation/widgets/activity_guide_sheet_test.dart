@@ -114,11 +114,11 @@ void main() {
 
     expect(find.text('Reach up'), findsOneWidget);
     expect(find.text('Step 1 of 5 · A quick standing stretch'), findsOneWidget);
-    expect(find.bySemanticsLabel(RegExp(r"Today's Circle")), findsOneWidget);
+    expect(find.bySemanticsLabel(RegExp(r'Today’s Circle')), findsOneWidget);
     expect(
-      tester.getSemantics(find.bySemanticsLabel(RegExp(r"Today's Circle"))),
+      tester.getSemantics(find.bySemanticsLabel(RegExp(r'Today’s Circle'))),
       matchesSemantics(
-        label: "Today's Circle",
+        label: 'Today’s Circle',
         value: 'Circle in progress. 0 of 5 minutes.',
       ),
     );

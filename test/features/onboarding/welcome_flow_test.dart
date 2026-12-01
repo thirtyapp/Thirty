@@ -169,7 +169,7 @@ void main() {
       expect(find.byType(HomePage), findsOneWidget);
       expect(run.container.read(firstNameProvider), isNull);
 
-      await tester.tap(find.bySemanticsLabel("Begin today's Circle"));
+      await tester.tap(find.bySemanticsLabel('Begin today’s Circle'));
       await tester.pumpAndSettle();
       expect(find.byType(DailyIntentionPrompt), findsOneWidget);
       expect(find.text('What would help most today?'), findsOneWidget);

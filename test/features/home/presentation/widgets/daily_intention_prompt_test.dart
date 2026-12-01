@@ -59,7 +59,7 @@ void main() {
     );
     expect(
       intentionMeaning(Intention.gentlerPace),
-      "I want something gentle that doesn't feel like another demand.",
+      'I want something gentle that doesn’t feel like another demand.',
     );
   });
 

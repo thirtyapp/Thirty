@@ -100,9 +100,9 @@ class NothingFitsNote extends StatefulWidget {
   final TimeWindow window;
 
   static String message(Intention need, TimeWindow window) =>
-      'With what you’ve asked THIRTY not to suggest, nothing fits '
-      '${intentionLabel(need)} in '
-      '${TimeWindowChoiceControl.meaning(window).toLowerCase()}.';
+      'Nothing fits ${intentionLabel(need)} in '
+      '${TimeWindowChoiceControl.meaning(window).toLowerCase()} with your '
+      'current activity preferences.';
 
   static const review = 'Review what THIRTY remembers';
 

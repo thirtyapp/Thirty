@@ -337,7 +337,7 @@ String reminderNotificationTitle({
 
 /// The daily reminder's body — the same every day, with nothing from the
 /// user's history in it.
-const reminderNotificationBody = "Your Circle is here when you're ready.";
+const reminderNotificationBody = 'Your Circle is here when you’re ready.';
 
 DateTime nextReminderOccurrence(
   DateTime now,

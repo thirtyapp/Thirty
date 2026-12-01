@@ -98,13 +98,13 @@ class CircleJournalEntryCard extends StatelessWidget {
     final replaced = entry.replacedFrom;
     if (replaced == null) return null;
     final why = switch (entry.replacementReason) {
-      'cantGoOutside' => ' — you couldn’t go outside',
-      'tooMuch' => ' — it was too much for that day',
-      'notFeeling' => ' — you weren’t feeling it',
+      'cantGoOutside' => ' (you couldn’t go outside)',
+      'tooMuch' => ' (it was too much that day)',
+      'notFeeling' => ' (you weren’t feeling it)',
       _ => '',
     };
     final title = entry.session?.replacedFromTitle ?? activityLabel(replaced);
-    return 'Instead of $title$why';
+    return 'Instead of “$title”$why';
   }
 
   /// What happened to the Circle that day, in one plain sentence. It only

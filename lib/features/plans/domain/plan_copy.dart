@@ -283,6 +283,10 @@ abstract final class PlanCopy {
         facts.answer == PastUsefulness.somewhatUseful;
   }
 
+  /// [_list] for other screens that name several things in one sentence
+  /// (E1-A: a kept Circle's parts), so every list reads the same way.
+  static String list(List<String> items) => _list(items);
+
   /// "a", "a and b", "a, b and c" — the catalogue's list patterns.
   static String _list(List<String> items) => switch (items) {
     [] => '',

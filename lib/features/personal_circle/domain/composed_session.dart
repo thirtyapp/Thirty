@@ -53,7 +53,7 @@ abstract final class ComposedCopy {
   /// How a composed Circle runs, said once in its how-to.
   static const howItRuns =
       'A few small parts, one after another. When a part’s time is up, the '
-      'next one begins — or move on whenever you’re ready.';
+      'next one begins, or you can move on whenever you’re ready.';
 
   /// The running Circle's line under a part: where it sits, and what comes
   /// next — context, never a countdown.

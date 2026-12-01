@@ -42,8 +42,8 @@ void main() {
       expect(find.byType(CircleHero), findsNothing);
       expect(find.text('THIRTY — Design System'), findsNothing);
 
-      await tester.ensureVisible(find.text("Begin today's Circle"));
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.ensureVisible(find.text('Begin today’s Circle'));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pumpAndSettle();
 
       expect(find.byType(DailyIntentionPrompt), findsOneWidget);

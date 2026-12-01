@@ -94,7 +94,7 @@ void main() {
       await tester.pumpWidget(widget);
       final ready = tester.getRect(find.byType(ThirtyProgressCircle));
 
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pump();
       expect(find.byType(DailyIntentionPrompt), findsOneWidget);
       final directions = tester.getRect(find.byType(ThirtyProgressCircle));
@@ -128,7 +128,7 @@ void main() {
 
         final (ready, _) = await _wrap(disableAnimations: true);
         await tester.pumpWidget(ready);
-        expect(tester.getSize(_cta("Begin today's Circle")), Size(column, 56));
+        expect(tester.getSize(_cta('Begin today’s Circle')), Size(column, 56));
 
         final (notStarted, _) = await _wrap(
           storedPrefs: _chosen,
@@ -153,7 +153,7 @@ void main() {
         '48pt', (tester) async {
       final (widget, _) = await _wrap(disableAnimations: true);
       await tester.pumpWidget(widget);
-      await tester.tap(find.text("Begin today's Circle"));
+      await tester.tap(find.text('Begin today’s Circle'));
       await tester.pump();
 
       final buttons = tester.widgetList<ThirtyButton>(
@@ -171,7 +171,7 @@ void main() {
       final (ready, _) = await _wrap(disableAnimations: true);
       await tester.pumpWidget(ready);
       expect(
-        tester.widget<ThirtyButton>(_cta("Begin today's Circle")).trailingIcon,
+        tester.widget<ThirtyButton>(_cta('Begin today’s Circle')).trailingIcon,
         isNull,
       );
       expect(find.byIcon(Icons.arrow_forward_rounded), findsNothing);
@@ -308,7 +308,7 @@ void main() {
       final (ready, _) = await _wrap(disableAnimations: true);
       await tester.pumpWidget(ready);
       final readyGap =
-          tester.getTopLeft(_cta("Begin today's Circle")).dy -
+          tester.getTopLeft(_cta('Begin today’s Circle')).dy -
           tester.getBottomLeft(find.byType(HomeCircleHalo)).dy;
 
       final (assigned, _) = await _wrap(
@@ -372,8 +372,8 @@ void main() {
           expect(tester.takeException(), isNull);
 
           if (state == 'Ready') {
-            await tester.ensureVisible(find.text("Begin today's Circle"));
-            await tester.tap(find.text("Begin today's Circle"));
+            await tester.ensureVisible(find.text('Begin today’s Circle'));
+            await tester.tap(find.text('Begin today’s Circle'));
             await tester.pump();
             expect(tester.takeException(), isNull);
             expect(find.byType(DailyIntentionPrompt), findsOneWidget);

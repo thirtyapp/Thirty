@@ -361,7 +361,7 @@ void main() {
         expect(Localizations.localeOf(context), const Locale('en'));
         expect(context.l10n.brandName, 'THIRTY');
         expect(tester.widget<Title>(find.byType(Title)).title, 'THIRTY');
-        expect(find.text("Begin today's Circle"), findsOneWidget);
+        expect(find.text('Begin today’s Circle'), findsOneWidget);
       });
     }
   });

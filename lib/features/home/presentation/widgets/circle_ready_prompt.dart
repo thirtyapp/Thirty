@@ -143,7 +143,7 @@ class _CircleReadyPromptState extends State<CircleReadyPrompt> {
                               // arrow belongs to Start Circle, the actual
                               // lifecycle transition (Phase B decision).
                               child: ThirtyButton(
-                                label: "Begin today's Circle",
+                                label: 'Begin today’s Circle',
                                 size: ThirtyButtonSize.hero,
                                 onPressed: _beginTodaysCircle,
                               ),

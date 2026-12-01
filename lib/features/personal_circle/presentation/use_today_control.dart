@@ -13,7 +13,7 @@ abstract final class UseTodayCopy {
   static const action = 'Use it today';
   static const isToday = 'It’s your Circle for today.';
   static const started =
-      'Today’s Circle has already begun — one a day. You can use it '
+      'You’ve already started a Circle today. You can use this one '
       'tomorrow.';
   static const closed =
       'Your Circle for today is closed. You can use it tomorrow.';

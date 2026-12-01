@@ -41,7 +41,7 @@ void main() {
       await tester.pumpWidget(await _wrap());
 
       expect(find.byType(CircleReadyPrompt), findsOneWidget);
-      expect(find.text("Begin today's Circle"), findsOneWidget);
+      expect(find.text('Begin today’s Circle'), findsOneWidget);
       expect(find.byType(DailyIntentionPrompt), findsNothing);
       expect(find.byType(CircleHero), findsNothing);
     },

@@ -8,6 +8,7 @@ import '../../../core/widgets/thirty_confirm_dialog.dart';
 import '../../../core/widgets/thirty_text_action.dart';
 import '../../home/application/activity_catalog.dart';
 import '../../home/application/suggestion_preferences.dart';
+import '../../plans/domain/plan_copy.dart';
 import '../application/kept_circles_provider.dart';
 import '../domain/composed_session.dart';
 import '../domain/kept_circle.dart';
@@ -19,6 +20,13 @@ import 'yours_page.dart';
 String keptCircleLine(KeptCircle circle) =>
     '${intentionLabel(circle.need)} · about ${circle.minutes} minutes · '
     '${circle.plan.parts.length} parts';
+
+/// Names inside a sentence (E1-A), each in quotation marks so a title such
+/// as "A brisk walk" reads as a name, joined the catalogue's way:
+/// “a”, “a” and “b”, “a”, “b” and “c”. Only the words shown change; the
+/// saved names are untouched.
+String quotedNames(List<String> names) =>
+    PlanCopy.list([for (final name in names) '“$name”']);
 
 /// What Yours says about a kept Circle THIRTY can't read or run (audit
 /// remediation R4) — calm, true, and never a claim it runs.
@@ -53,7 +61,7 @@ abstract final class KeptCircleCopy {
 
   /// A kept Circle with a part THIRTY no longer offers.
   static String notOffered(List<String> parts) =>
-      'THIRTY no longer offers ${parts.join(' and ')}, so this Circle can’t '
+      'THIRTY no longer offers ${quotedNames(parts)}, so this Circle can’t '
       'run. It stays yours to read, rename or remove.';
 }
 
@@ -137,7 +145,7 @@ class KeptCirclePage extends ConsumerWidget {
                   ? KeptCircleCopy.notOffered(notOffered)
                   : blocked.isEmpty
                   ? null
-                  : 'It includes ${blocked.join(' and ')}, which you asked '
+                  : 'It includes ${quotedNames(blocked)}, which you asked '
                         'THIRTY not to suggest for '
                         '${intentionLabel(circle.need)}.',
             ),

@@ -212,7 +212,7 @@ class _ReminderRowState extends ConsumerState<_ReminderRow> {
       builder: (_) => const ThirtyConfirmDialog(
         title: 'Allow Alarms & reminders',
         body:
-            'Android needs "Alarms & reminders" access so THIRTY can '
+            'Android needs “Alarms & reminders” access so THIRTY can '
             'deliver your Circle reminder at the time you choose.',
         cancelLabel: 'Not now',
         confirmLabel: 'Continue',
@@ -270,7 +270,7 @@ class _ReminderRowState extends ConsumerState<_ReminderRow> {
                 child: Text(
                   !state.permissionGranted
                       ? 'Notifications are turned off for THIRTY in '
-                            'system settings, so this won\'t fire yet.'
+                            'system settings, so this won’t fire yet.'
                       : !state.exactAlarmAccessGranted
                       ? 'Android access is needed to deliver this reminder '
                             'reliably.'

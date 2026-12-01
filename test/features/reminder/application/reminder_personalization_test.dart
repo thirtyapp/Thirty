@@ -48,7 +48,7 @@ class _RecordingReminderGateway implements ReminderGateway {
   Future<void> cancel() async {}
 }
 
-const _body = "Your Circle is here when you're ready.";
+const _body = 'Your Circle is here when you’re ready.';
 final _now = DateTime(2026, 10, 4, 9, 0);
 
 Future<(ProviderContainer, SharedPreferences, _RecordingReminderGateway)>

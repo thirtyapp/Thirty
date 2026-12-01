@@ -136,8 +136,8 @@ class CircleHero extends ConsumerStatefulWidget {
   /// (a Circle kept open past midnight, whose next Circle can already
   /// begin): the same words without the wait that isn't there.
   static const closeConfirmBody =
-      "You won't be able to reopen it until tomorrow.";
-  static const closeConfirmBodyPastItsDay = "You won't be able to reopen it.";
+      'You won’t be able to reopen it until tomorrow.';
+  static const closeConfirmBodyPastItsDay = 'You won’t be able to reopen it.';
 
   /// How long until "tomorrow" is looked at again: the next local
   /// midnight, or at most a minute — so a changed date or time zone is seen.
@@ -638,7 +638,9 @@ class _CircleHeroState extends ConsumerState<CircleHero>
         .replaceToday(reason);
     if (!replaced && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Nothing else fits today — this stays.')),
+        const SnackBar(
+          content: Text('Nothing else fits today, so this one stays.'),
+        ),
       );
     }
   }

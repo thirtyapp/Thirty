@@ -10,14 +10,14 @@ import '../../application/recommendation_provider.dart';
 String? feedbackAcknowledgement(RecommendationState state) {
   if (state.status != RecommendationStatus.closed) return null;
   if (state.attemptResponse == CircleAttemptResponse.notToday) {
-    return 'No problem — that won’t count against it.';
+    return 'No problem. That won’t count against it.';
   }
   return switch (state.usefulnessResponse) {
     CircleUsefulnessResponse.veryUseful ||
     CircleUsefulnessResponse.somewhatUseful =>
-      'Thanks — you’ll see this again now and then.',
+      'Thanks. You’ll see this again now and then.',
     CircleUsefulnessResponse.notUseful =>
-      'Thanks — THIRTY will rest this one for a while.',
+      'Thanks. THIRTY will rest this one for a while.',
     null => null,
   };
 }

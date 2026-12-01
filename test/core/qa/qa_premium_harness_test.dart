@@ -101,7 +101,7 @@ void main() {
   /// What a fresh app start shows: Today at the root, and You at its own
   /// root (no Yours or kept-Circle page pushed).
   Future<void> expectFreshSession(WidgetTester tester) async {
-    expect(find.text("Begin today's Circle"), findsOneWidget);
+    expect(find.text('Begin today’s Circle'), findsOneWidget);
     await openTab(tester, 'You');
     expect(find.text('Your space in THIRTY.'), findsOneWidget);
     expect(find.text('What’s in it'.toUpperCase()), findsNothing);

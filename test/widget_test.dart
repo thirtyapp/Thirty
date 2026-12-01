@@ -30,8 +30,8 @@ void main() {
     expect(find.byType(MaterialApp), findsOneWidget);
     expect(find.byType(CircleReadyPrompt), findsOneWidget);
 
-    await tester.ensureVisible(find.text("Begin today's Circle"));
-    await tester.tap(find.text("Begin today's Circle"));
+    await tester.ensureVisible(find.text('Begin today’s Circle'));
+    await tester.tap(find.text('Begin today’s Circle'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('More Energy'));
     await tester.tap(find.text('More Energy'));

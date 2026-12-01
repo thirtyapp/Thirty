@@ -65,7 +65,7 @@ class ThirtyProgressCircle extends StatelessWidget {
     final resolvedTrackColor = trackColor ?? colors.ringTrack;
 
     return Semantics(
-      label: semanticLabel ?? 'Voortgang',
+      label: semanticLabel ?? 'Progress',
       value: semanticValue ?? '${(clampedProgress * 100).round()}%',
       child: SizedBox(
         width: size,

@@ -509,7 +509,7 @@ void main() {
     ) async {
       await _launch(tester);
       expect(find.byType(ThirtyProgressCircle), findsNothing);
-      expect(find.bySemanticsLabel("Today's Circle"), findsNothing);
+      expect(find.bySemanticsLabel('Today’s Circle'), findsNothing);
       expect(find.text('Start Circle'), findsNothing);
       final exclude = tester.widget<ExcludeSemantics>(
         find.descendant(of: _window, matching: find.byType(ExcludeSemantics)),

@@ -1012,7 +1012,7 @@ void main() {
         final semantics = tester.getSemantics(
           find.byType(ThirtyProgressCircle),
         );
-        expect(semantics.label, "Today's Circle");
+        expect(semantics.label, 'Today’s Circle');
         expect(semantics.value, 'Ready to begin.');
       });
 
@@ -1033,7 +1033,7 @@ void main() {
         final semantics = tester.getSemantics(
           find.byType(ThirtyProgressCircle),
         );
-        expect(semantics.label, "Today's Circle");
+        expect(semantics.label, 'Today’s Circle');
         expect(
           semantics.value,
           'Circle in progress. 12 of $_walkMinutes minutes.',
@@ -1060,7 +1060,7 @@ void main() {
         final semantics = tester.getSemantics(
           find.byType(ThirtyProgressCircle),
         );
-        expect(semantics.label, "Today's Circle");
+        expect(semantics.label, 'Today’s Circle');
         expect(semantics.value, 'Circle closed.');
       });
 
@@ -1282,7 +1282,7 @@ void main() {
         expect(find.byType(AlertDialog), findsOneWidget);
         expect(find.text('Close this Circle?'), findsOneWidget);
         expect(
-          find.text("You won't be able to reopen it until tomorrow."),
+          find.text('You won’t be able to reopen it until tomorrow.'),
           findsOneWidget,
         );
         expect(find.text('Keep Circle open'), findsOneWidget);

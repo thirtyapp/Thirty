@@ -2,13 +2,13 @@
   "artifact": "CONTENT_REVIEW_PACK.md",
   "kind": "REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY",
   "canonicalAuthority": false,
-  "generatedAtUtc": "2026-11-29T17:38:44.929120Z",
-  "gitHead": "e0f3805bb5d9bab1f7410f26a195e12065b37cad",
+  "generatedAtUtc": "2026-12-01T19:17:17.163143Z",
+  "gitHead": "8b507fc9213f1080b5bb967c8d14920b25db9991",
   "workingTree": "intentionally uncommitted (B0–B8 for founder review); the pack reflects the working tree, not HEAD",
   "generator": "test/features/b8/b8_review_pack_test.dart",
   "extractor": "test/features/b8/support/live_copy.dart",
   "productionFilesScanned": 166,
-  "copyStringsExtracted": 523,
+  "copyStringsExtracted": 522,
   "sourceFilesInPack": [
     "lib/core/routing/app_shell.dart",
     "lib/features/home/domain/recommendation_engine.dart",
@@ -215,6 +215,6 @@
     "welcomeBody",
     "welcomeContinueAction"
   ],
-  "contentHashFnv64": "291bdf821c8f49eb",
+  "contentHashFnv64": "-3b90eebf1263fe39",
   "founderFlags": 4
 }

@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-11-29T17:38:44.929120Z from the working tree at HEAD `e0f3805bb5d9bab1f7410f26a195e12065b37cad` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-01T19:17:17.163143Z from the working tree at HEAD `8b507fc9213f1080b5bb967c8d14920b25db9991` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -48,7 +48,7 @@
 - Why (clearerHead): Get it onto paper so you don’t have to hold it all.
 - First action: Grab paper or a blank note and write the first thing on your mind.
 - Preparation: Paper and a pen, or a blank note.
-- While you’re there: Keep writing without sorting — tasks, worries, reminders, anything.
+- While you’re there: Keep writing without sorting: tasks, worries, reminders, anything.
 - While you’re there: When you run dry, ask yourself: what else is nagging at me?
 - While you’re there: Don’t try to solve anything yet.
 - Lighter: Ten minutes of writing is enough.
@@ -133,7 +133,7 @@
 - Preparation: Whatever that task needs. Other tabs and apps closed.
 - While you’re there: Write the task down in one line, so it’s clear what you’re doing.
 - While you’re there: If something else comes up, jot it down and come back.
-- While you’re there: You don’t have to finish — giving it your attention is the point.
+- While you’re there: You don’t have to finish. Giving it your attention is the point.
 - Ending: Note where you got to, so it’s easy to pick up later.
 
 #### Listen to one thing
@@ -143,7 +143,7 @@
 - First action: Choose one album, podcast episode or recording, and press play.
 - Preparation: Headphones or a speaker.
 - While you’re there: Put your phone face down once it’s playing.
-- While you’re there: Sit or lie somewhere comfortable — no need to do anything else.
+- While you’re there: Sit or lie somewhere comfortable, with nothing else to do.
 - While you’re there: If you drift into thought, come back to the sound.
 - Ending: When you stop it, sit for a moment in the quiet.
 
@@ -165,7 +165,7 @@
 
 - Needs: clearerHead (secondary), gentlerPace (primary) · 10–15 min · open
 - Why (gentlerPace): Somewhere outside to sit, with nowhere to be.
-- First action: Find somewhere outside to sit — a step, a bench, a balcony.
+- First action: Find somewhere outside to sit, like a step, a bench or a balcony.
 - Preparation: A warm layer if it’s cool out.
 - While you’re there: Leave your phone inside, or face down.
 - While you’re there: Let your eyes rest on something far away.
@@ -189,7 +189,7 @@
 - Why (gentlerPace): Caring for one small thing, slowly, with no deadline.
 - First action: Pick one small thing to look after: a plant, a bedside table, a single shelf.
 - While you’re there: Go slower than you would if you were in a hurry.
-- While you’re there: Water, wipe, straighten — whatever it needs.
+- While you’re there: Water, wipe or straighten it, depending on what it needs.
 - While you’re there: It doesn’t need to be finished.
 - Ending: Stand back and look at it for a moment.
 
@@ -256,8 +256,9 @@
 - Short on time
 - Go gently
 - To finish *(×3)*
-- About $minutes minutes · ${activity.minMinutes} works too
+- About $minutes minutes · ${minutesLabel(activity.minMinutes)} works too
 - About $minutes minutes *(×2)*
+- 1 minute
 - Internal draft — awaiting safety review. Not shown in released builds.
 
 **`features/home/presentation/widgets/circle_hero.dart`**
@@ -265,11 +266,11 @@
 - Your Circle for today. *(×2)*
 - Your next Circle opens tomorrow. *(×2)*
 - Close this Circle?
-- You won't be able to reopen it until tomorrow.
-- You won't be able to reopen it.
+- You won’t be able to reopen it until tomorrow.
+- You won’t be able to reopen it.
 - Keep Circle open *(×2)*
 - Circle closed. *(×2)*
-- Nothing else fits today — this stays.
+- Nothing else fits today, so this one stays.
 - Start Circle
 - Ready to begin.
 - Close Circle *(×2)*
@@ -283,10 +284,10 @@
 - Did you try it? *(×2)*
 - Was it useful? *(×2)*
 - $need · about $minutes minutes
--  — you couldn’t go outside
--  — it was too much for that day
--  — you weren’t feeling it
-- Instead of $title$why
+-  (you couldn’t go outside)
+-  (it was too much that day)
+-  (you weren’t feeling it)
+- Instead of “$title”$why
 - Offered at ${_formatTime(entry.shownAt)}. Not started.
 - Started at ${_formatTime(startedAt)}. Not closed.
 - Started at ${_formatTime(startedAt)}, closed at ${_formatTime(closedAt)}.
@@ -325,7 +326,7 @@
 **`features/home/presentation/widgets/circle_ready_prompt.dart`**
 
 - Not started yet.
-- Begin today's Circle
+- Begin today’s Circle
 
 **`features/home/presentation/widgets/circle_reflection_card.dart`**
 
@@ -351,18 +352,18 @@
 **`features/home/presentation/widgets/daily_intention_prompt.dart`**
 
 - What would help most today?
-- With what you’ve asked THIRTY not to suggest, nothing fits ${intentionLabel(need)} in ${TimeWindowChoiceControl.meaning(window).toLowerCase()}.
+- Nothing fits ${intentionLabel(need)} in ${TimeWindowChoiceControl.meaning(window).toLowerCase()} with your current activity preferences.
 - Review what THIRTY remembers
 
 **`features/home/presentation/widgets/feedback_acknowledgement.dart`**
 
-- No problem — that won’t count against it.
-- Thanks — you’ll see this again now and then.
-- Thanks — THIRTY will rest this one for a while.
+- No problem. That won’t count against it.
+- Thanks. You’ll see this again now and then.
+- Thanks. THIRTY will rest this one for a while.
 
 **`features/home/presentation/widgets/home_circle_metrics.dart`**
 
-- Today's Circle
+- Today’s Circle
 
 **`features/home/presentation/widgets/home_header.dart`**
 
@@ -449,7 +450,7 @@
 - Small parts, one after another, to fit ${_keepTogether(
 - A Circle you kept.
 - Today, one activity fits better than a mix.
-- A few small parts, one after another. When a part’s time is up, the next one begins — or move on whenever you’re ready.
+- A few small parts, one after another. When a part’s time is up, the next one begins, or you can move on whenever you’re ready.
 - Part ${position + 1} of $count · the last part
 - Part ${position + 1} of $count · next: $next
 - Skip
@@ -479,7 +480,7 @@
 
 - Use it today
 - It’s your Circle for today.
-- Today’s Circle has already begun — one a day. You can use it tomorrow.
+- You’ve already started a Circle today. You can use this one tomorrow.
 - Your Circle for today is closed. You can use it tomorrow.
 - It can’t be used today.
 
@@ -490,11 +491,11 @@
 
 **`features/reminder/application/reminder_provider.dart`**
 
-- Your Circle is here when you're ready.
+- Your Circle is here when you’re ready.
 
 **`features/reminder/presentation/widgets/reminder_invitation_card.dart`**
 
-- When would you like THIRTY to remind you about tomorrow's Circle?
+- When would you like THIRTY to remind you about tomorrow’s Circle?
 - Choose a time
 - Not now
 
@@ -663,9 +664,9 @@ Voices: Locke, Heather, Milo, Brittney
 - You said not useful · ${_date(item.answeredOn)}
 - Not suggested, as you asked
 - You asked THIRTY not to suggest it for $label
-- Nothing yet for $label. After a Circle, tell THIRTY whether it helped — your answers show here.
+- Nothing yet for $label. After a Circle, tell THIRTY whether it was useful. Your answers show up here.
 - You usually choose ${TimeWindowChoiceControl.meaning(usual).toLowerCase()} for $label.
-- Some activities that fit $label haven’t come up yet — THIRTY brings something new now and then.
+- Some activities that fit $label haven’t come up yet. THIRTY brings in something new now and then.
 - Close
 - very useful
 - somewhat useful
@@ -680,10 +681,10 @@ Voices: Locke, Heather, Milo, Brittney
 - WHAT YOU SAID
 - What you said
 - Suggest again *(×2)*
-- THIRTY may suggest $title for $label again.
-- $title can come up for $label again.
+- THIRTY may suggest “$title” for $label again.
+- “$title” can come up for $label again.
 - Don’t suggest it for $label
-- THIRTY won’t suggest $title for $label.
+- THIRTY won’t suggest “$title” for $label.
 - Keep it *(×4)*
 - Remove this answer?
 - Your Circle on ${humanJournalDate(entry.localDate, withWeekday: false)} stays in your history. THIRTY stops using this answer.
@@ -731,12 +732,10 @@ Voices: Locke, Heather, Milo, Brittney
 - THIRTY can’t open these kept Circles in this version of the app, so it can’t show or run them, or tell how many there are. Until they can be opened or you remove them, THIRTY won’t keep another Circle. Nothing in them has changed, and they’re in your export.
 - Remove stored Circles?
 - THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your history as text first.
-- THIRTY no longer offers ${parts.join(
-- )}, so this Circle can’t run. It stays yours to read, rename or remove.
+- THIRTY no longer offers ${quotedNames(parts)}, so this Circle can’t run. It stays yours to read, rename or remove.
 - Kept Circle *(×4)*
 - This Circle is no longer in Yours.
-- It includes ${blocked.join(
-- )}, which you asked THIRTY not to suggest for ${intentionLabel(circle.need)}.
+- It includes ${quotedNames(blocked)}, which you asked THIRTY not to suggest for ${intentionLabel(circle.need)}.
 - What’s in it
 - It’s yours *(×2)*
 - THIRTY never offers a kept Circle unasked. It stays yours, with or without Premium.
@@ -799,9 +798,9 @@ Voices: Locke, Heather, Milo, Brittney
 
 - Not now *(×2)*
 - Allow Alarms & reminders
-- Android needs "Alarms & reminders" access so THIRTY can deliver your Circle reminder at the time you choose.
+- Android needs “Alarms & reminders” access so THIRTY can deliver your Circle reminder at the time you choose.
 - Daily reminder
-- Notifications are turned off for THIRTY in system settings, so this won't fire yet.
+- Notifications are turned off for THIRTY in system settings, so this won’t fire yet.
 - Android access is needed to deliver this reminder reliably.
 - Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.
 - Reminds you at $timeLabel, if it fits that day.
@@ -907,10 +906,10 @@ Voices: Locke, Heather, Milo, Brittney
 - To finish
 - Keep Circle open
 - Remove your answer to $question
-- Begin today's Circle
+- Begin today’s Circle
 - Part ${moment.position + 1} of ${moment.parts}. ${step.name}. ${step.instruction} ${step.cue}.${note == null ?  : 
 - Pacing has ended.
-- Today's Circle
+- Today’s Circle
 - Open You
 - Delete all
 - Keep my history
@@ -937,7 +936,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 9 live strings use a straight one (e.g. “Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.”, “You won't be able to reopen it until tomorrow.”, “You won't be able to reopen it.”, “Begin today's Circle”, “Today's Circle”, “Your Circle is here when you're ready.”) while 99 use ’.
+- Apostrophes are mixed: 2 live strings use a straight one (e.g. “Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.”, “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 105 use ’.
 
 ## I. English catalogue (ARB)
 
