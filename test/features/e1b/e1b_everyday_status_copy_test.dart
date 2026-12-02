@@ -12,6 +12,7 @@ import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/theme/app_theme.dart';
 import 'package:thirty/core/utils/date_key.dart';
 import 'package:thirty/features/home/application/activity_catalog.dart';
+import 'package:thirty/features/home/application/circle_history_deletion.dart';
 import 'package:thirty/features/home/application/circle_journal.dart';
 import 'package:thirty/features/home/application/recommendation_provider.dart';
 import 'package:thirty/features/home/presentation/circle_history_page.dart';
@@ -22,7 +23,9 @@ import 'package:thirty/features/personal_circle/presentation/use_today_control.d
 
 /// E1-B (founder-authorized everyday copy correction, 2026-12-02):
 /// - C-12: History's empty state says what really fills it: a Circle is
-///   recorded as soon as THIRTY suggests (offers) it, before any Start;
+///   recorded as soon as the day has one, before any Start, whether THIRTY
+///   suggested it or the user chose a kept Circle with "Use it today" (the
+///   C-12 correction: kept Circles survive Delete Circle history);
 /// - C-04 and its closed-state companion: the kept-Circle page's status
 ///   lines no longer assume the Circle on show is today's. During the
 ///   six-hour carry-over after midnight it is the day before's, so neither
@@ -38,15 +41,17 @@ const _started =
 const _closed =
     'You’ve already closed a Circle. This one isn’t available right now.';
 const _historyEmpty =
-    'Nothing recorded yet. Your first Circle will appear here when THIRTY '
-    'suggests it.';
+    'Nothing recorded yet. Once you have a Circle, you’ll see it here.';
 
-/// The wording E1-B replaced: never shown again.
+/// The wording E1-B replaced, and the History line the C-12 correction
+/// replaced: never shown again.
 const _replaced = [
   'You’ve already started a Circle today. You can use this one tomorrow.',
   'Your Circle for today is closed. You can use it tomorrow.',
   'Nothing recorded yet. Your Circle history will appear here once you\'ve '
       'had a few days with THIRTY.',
+  'Nothing recorded yet. Your first Circle will appear here when THIRTY '
+      'suggests it.',
 ];
 
 const _todayHost = 'TODAY (host)';
@@ -431,8 +436,16 @@ void main() {
   });
 
   group('C-12 — History\'s empty state', () {
-    Future<ProviderContainer> history(WidgetTester tester) async {
-      SharedPreferences.setMockInitialValues({});
+    Future<ProviderContainer> history(
+      WidgetTester tester, {
+      bool kept = false,
+    }) async {
+      SharedPreferences.setMockInitialValues({
+        if (kept)
+          keptCirclesKey: jsonEncode(
+            keptCirclesRecord([_kept(_keptA, 'Mine')]),
+          ),
+      });
       final prefs = await SharedPreferences.getInstance();
       final at = _at(_day2, 9, 0);
       final c = ProviderContainer(
@@ -489,5 +502,70 @@ void main() {
       expect(find.text(_historyEmpty), findsNothing);
       expect(find.text('Offered at 09:00. Not started.'), findsOneWidget);
     });
+
+    List<CircleJournalEntry> journal(ProviderContainer c) =>
+        c.read(circleJournalRepositoryProvider).readAll();
+
+    testWidgets('a kept Circle chosen with "Use it today", nothing suggested '
+        'before: it appears in History at once; the empty line goes', (
+      tester,
+    ) async {
+      final c = await history(tester, kept: true);
+      expect(find.text(_historyEmpty), findsOneWidget);
+      expect(
+        c
+            .read(recommendationProvider.notifier)
+            .useOwnedToday(keptCircleId: _keptA),
+        UseTodayResult.used,
+      );
+      await settle(tester);
+      final entry = journal(c).single;
+      expect(entry.circleId, _id2);
+      expect(entry.session!.keptCircleId, _keptA);
+      expect(entry.startedAt, isNull);
+      expect(find.text(_historyEmpty), findsNothing);
+      expect(find.text('Offered at 09:00. Not started.'), findsOneWidget);
+    });
+
+    for (final viaKept in [true, false]) {
+      final chosen = viaKept
+          ? 'a kept Circle chosen with "Use it today"'
+          : 'a Circle THIRTY suggests';
+      testWidgets('Delete Circle history, then $chosen: the empty line after '
+          'the delete (kept Circles stay), then the new Circle in History', (
+        tester,
+      ) async {
+        final c = await history(tester, kept: true);
+        final n = c.read(recommendationProvider.notifier);
+        n.chooseIntention(Intention.moreEnergy);
+        await settle(tester);
+        expect(journal(c), hasLength(1));
+        expect(find.text(_historyEmpty), findsNothing);
+
+        final deleting = c.read(circleHistoryDeletionProvider).delete();
+        await settle(tester);
+        await deleting;
+        await settle(tester);
+        expect(journal(c), isEmpty);
+        expect(c.read(recommendationProvider).recommendation, isNull);
+        expect(c.read(keptCirclesProvider).keptById(_keptA), isNotNull);
+        expect(find.text(_historyEmpty), findsOneWidget);
+        for (final old in _replaced) {
+          expect(find.text(old), findsNothing);
+        }
+
+        if (viaKept) {
+          expect(n.useOwnedToday(keptCircleId: _keptA), UseTodayResult.used);
+        } else {
+          n.chooseIntention(Intention.gentlerPace);
+        }
+        await settle(tester);
+        final entry = journal(c).single;
+        expect(entry.circleId, _id2);
+        expect(entry.session?.keptCircleId, viaKept ? _keptA : isNull);
+        expect(find.text(_historyEmpty), findsNothing);
+        expect(find.text('Offered at 09:00. Not started.'), findsOneWidget);
+      });
+    }
   });
 }

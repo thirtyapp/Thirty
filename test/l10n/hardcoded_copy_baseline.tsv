@@ -378,7 +378,7 @@ copy	lib/features/home/domain/v1_plan_history.dart	1	Clearer Head
 copy	lib/features/home/domain/v1_plan_history.dart	1	From an earlier Plan: $need$stage
 copy	lib/features/home/domain/v1_plan_history.dart	1	Gentler Pace
 copy	lib/features/home/domain/v1_plan_history.dart	1	More Energy
-copy	lib/features/home/presentation/circle_history_page.dart	1	Nothing recorded yet. Your first Circle will appear here when THIRTY suggests it.
+copy	lib/features/home/presentation/circle_history_page.dart	1	Nothing recorded yet. Once you have a Circle, you’ll see it here.
 copy	lib/features/home/presentation/circle_history_page.dart	1	Your Circle history
 copy	lib/features/home/presentation/circle_record_detail_page.dart	1	Remove answer
 copy	lib/features/home/presentation/circle_record_detail_page.dart	1	Remove this answer?

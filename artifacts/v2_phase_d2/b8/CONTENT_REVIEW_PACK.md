@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-02T19:17:30.451671Z from the working tree at HEAD `8a370fd4d8f45850971f39a13c3eba251a31039b` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-02T19:57:17.765383Z from the working tree at HEAD `0cc57ddd2f3c7584c261f43c03bd406c830d19d6` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -538,7 +538,7 @@
 **`features/home/presentation/circle_history_page.dart`**
 
 - Your Circle history
-- Nothing recorded yet. Your first Circle will appear here when THIRTY suggests it.
+- Nothing recorded yet. Once you have a Circle, you’ll see it here.
 
 **`features/home/presentation/circle_record_detail_page.dart`**
 
@@ -936,7 +936,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 106 use ’.
+- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 107 use ’.
 
 ## I. English catalogue (ARB)
 

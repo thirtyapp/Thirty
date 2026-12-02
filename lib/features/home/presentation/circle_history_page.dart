@@ -116,8 +116,7 @@ class _EmptyHistory extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.page),
         child: Text(
-          'Nothing recorded yet. Your first Circle will appear here when '
-          'THIRTY suggests it.',
+          'Nothing recorded yet. Once you have a Circle, you’ll see it here.',
           textAlign: TextAlign.center,
           style: Theme.of(
             context,
