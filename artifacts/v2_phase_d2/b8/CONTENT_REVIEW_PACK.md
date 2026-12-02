@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-01T19:17:17.163143Z from the working tree at HEAD `8b507fc9213f1080b5bb967c8d14920b25db9991` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-02T19:17:30.451671Z from the working tree at HEAD `8a370fd4d8f45850971f39a13c3eba251a31039b` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -480,8 +480,8 @@
 
 - Use it today
 - It’s your Circle for today.
-- You’ve already started a Circle today. You can use this one tomorrow.
-- Your Circle for today is closed. You can use it tomorrow.
+- You’ve already started a Circle. You can’t switch to this one right now.
+- You’ve already closed a Circle. This one isn’t available right now.
 - It can’t be used today.
 
 **`features/premium/presentation/widgets/premium_offer_invitation_card.dart`**
@@ -538,7 +538,7 @@
 **`features/home/presentation/circle_history_page.dart`**
 
 - Your Circle history
-- Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.
+- Nothing recorded yet. Your first Circle will appear here when THIRTY suggests it.
 
 **`features/home/presentation/circle_record_detail_page.dart`**
 
@@ -936,7 +936,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 2 live strings use a straight one (e.g. “Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.”, “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 105 use ’.
+- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 106 use ’.
 
 ## I. English catalogue (ARB)
 

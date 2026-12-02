@@ -378,7 +378,7 @@ copy	lib/features/home/domain/v1_plan_history.dart	1	Clearer Head
 copy	lib/features/home/domain/v1_plan_history.dart	1	From an earlier Plan: $need$stage
 copy	lib/features/home/domain/v1_plan_history.dart	1	Gentler Pace
 copy	lib/features/home/domain/v1_plan_history.dart	1	More Energy
-copy	lib/features/home/presentation/circle_history_page.dart	1	Nothing recorded yet. Your Circle history will appear here once you've had a few days with THIRTY.
+copy	lib/features/home/presentation/circle_history_page.dart	1	Nothing recorded yet. Your first Circle will appear here when THIRTY suggests it.
 copy	lib/features/home/presentation/circle_history_page.dart	1	Your Circle history
 copy	lib/features/home/presentation/circle_record_detail_page.dart	1	Remove answer
 copy	lib/features/home/presentation/circle_record_detail_page.dart	1	Remove this answer?
@@ -861,8 +861,8 @@ copy	lib/features/personal_circle/presentation/kept_circle_page.dart	4	Kept Circ
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	It can’t be used today.
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	It’s your Circle for today.
 copy	lib/features/personal_circle/presentation/use_today_control.dart	1	Use it today
-copy	lib/features/personal_circle/presentation/use_today_control.dart	1	Your Circle for today is closed. You can use it tomorrow.
-copy	lib/features/personal_circle/presentation/use_today_control.dart	1	You’ve already started a Circle today. You can use this one tomorrow.
+copy	lib/features/personal_circle/presentation/use_today_control.dart	1	You’ve already closed a Circle. This one isn’t available right now.
+copy	lib/features/personal_circle/presentation/use_today_control.dart	1	You’ve already started a Circle. You can’t switch to this one right now.
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	Circles you kept
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	Nothing kept yet. After you close a Circle THIRTY made for you, you can keep it, and it appears here.
 copy	lib/features/personal_circle/presentation/yours_page.dart	1	The Circles you kept. Each one is yours to use, rename or remove, with or without Premium.

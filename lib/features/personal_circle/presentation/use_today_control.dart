@@ -13,10 +13,10 @@ abstract final class UseTodayCopy {
   static const action = 'Use it today';
   static const isToday = 'It’s your Circle for today.';
   static const started =
-      'You’ve already started a Circle today. You can use this one '
-      'tomorrow.';
+      'You’ve already started a Circle. You can’t switch to this one '
+      'right now.';
   static const closed =
-      'Your Circle for today is closed. You can use it tomorrow.';
+      'You’ve already closed a Circle. This one isn’t available right now.';
   static const unavailable = 'It can’t be used today.';
 }
 
