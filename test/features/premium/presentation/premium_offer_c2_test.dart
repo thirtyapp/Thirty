@@ -94,7 +94,7 @@ Future<ProviderContainer> _pump(
 
 double _top(WidgetTester tester, Finder finder) => tester.getTopLeft(finder).dy;
 
-Finder get _cta => find.widgetWithText(ThirtyButton, 'Become Premium');
+Finder get _cta => find.widgetWithText(ThirtyButton, 'Get Premium');
 
 void main() {
   group('Hierarchy', () {
@@ -126,9 +126,7 @@ void main() {
       }
     });
 
-    testWidgets('Become Premium is the full-width 56pt hero CTA', (
-      tester,
-    ) async {
+    testWidgets('Get Premium is the full-width 56pt hero CTA', (tester) async {
       await _pump(tester, _FakeEntitlementGateway());
 
       final cta = tester.getRect(_cta);

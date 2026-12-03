@@ -16,7 +16,7 @@ import '../../../premium/presentation/widgets/manage_subscription.dart';
 /// | status         | shows                                             |
 /// |----------------|---------------------------------------------------|
 /// | `initializing` | "Checking…" only — no acquisition CTA             |
-/// | `inactive`     | live store price / month + "Become Premium"       |
+/// | `inactive`     | live store price / month + "See Premium"          |
 /// | `active`       | "Premium is active" + manage (store URL or guide) |
 /// | `unavailable`  | truthful "temporarily unavailable" — no CTA       |
 ///
@@ -81,7 +81,7 @@ class YouPremiumCard extends ConsumerWidget {
               SizedBox(
                 width: double.infinity,
                 child: ThirtyButton(
-                  label: 'Become Premium',
+                  label: 'See Premium',
                   onPressed: () => context.push('/premium'),
                 ),
               ),

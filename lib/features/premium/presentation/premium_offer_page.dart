@@ -49,8 +49,9 @@ class PremiumOfferPage extends ConsumerStatefulWidget {
   /// D2 one; the promise under it names the jobs over the weeks.
   static const headline = 'A Circle made for your day';
   static const promise =
-      'One guided Circle for today, made from the time you have — and, over '
-      'the weeks, a direction for your Circles and what they show.';
+      'One guided Circle for today, made for the time you have. Plans give '
+      'your Circles a direction. Insights draw on your Circle history and '
+      'answers when there’s enough to go on.';
 
   /// What Free still gives — never weakened, and never a trial.
   static const freeLine =
@@ -74,8 +75,8 @@ class PremiumOfferPage extends ConsumerStatefulWidget {
     ),
     (
       'Guided for you',
-      'one part at a time, moving on when each part’s time is up — nothing '
-          'to plan or keep track of',
+      'one part at a time, moving on when each part’s time is up, with '
+          'nothing to plan or keep track of',
     ),
     // ADR-024 §4: in the words of the frozen Plan copy.
     (
@@ -124,8 +125,8 @@ class PremiumOfferPage extends ConsumerStatefulWidget {
       'end of your current billing period. After that, Today goes back to '
       'one good thing a day. A Plan keeps its place. The Insights you’ve '
       'seen stay readable, and your History and everything you kept stay '
-      'yours — kept Circles with their parts and timing on screen, without '
-      'THIRTY’s voice.';
+      'yours. Kept Circles still show their parts and timing on screen, '
+      'without THIRTY’s voice.';
 
   @override
   ConsumerState<PremiumOfferPage> createState() => _PremiumOfferPageState();
@@ -340,7 +341,7 @@ class _PurchaseBlock extends ConsumerWidget {
         if (loading || offer != null) ...[
           const SizedBox(height: AppSpacing.m),
           ThirtyButton(
-            label: 'Become Premium',
+            label: 'Get Premium',
             size: ThirtyButtonSize.hero,
             isLoading: isPurchasing,
             // No purchase before the store has returned a real price.

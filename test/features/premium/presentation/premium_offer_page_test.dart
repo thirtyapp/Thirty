@@ -116,7 +116,7 @@ void main() {
       find.text('Billed monthly. Renews automatically until you cancel.'),
       findsOneWidget,
     );
-    expect(find.text('Become Premium'), findsOneWidget);
+    expect(find.text('Get Premium'), findsOneWidget);
   });
 
   testWidgets('shows a quiet unavailable state and no purchase button when '
@@ -130,7 +130,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Pricing isn’t available right now.'), findsOneWidget);
-    expect(find.text('Become Premium'), findsNothing);
+    expect(find.text('Get Premium'), findsNothing);
   });
 
   testWidgets('already-entitled users see their active status, not a '
@@ -146,7 +146,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Premium is active'), findsOneWidget);
-    expect(find.text('Become Premium'), findsNothing);
+    expect(find.text('Get Premium'), findsNothing);
     expect(find.textContaining('/ month'), findsNothing);
   });
 
@@ -161,8 +161,8 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Become Premium'));
-    await tester.tap(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
 
     expect(find.text('You now have Premium.'), findsOneWidget);
@@ -179,8 +179,8 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Become Premium'));
-    await tester.tap(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('wrong'), findsNothing);
@@ -197,8 +197,8 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Become Premium'));
-    await tester.tap(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
 
     expect(
@@ -224,8 +224,8 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Become Premium'));
-    await tester.tap(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
 
     expect(
@@ -250,8 +250,8 @@ void main() {
     await tester.pumpWidget(widget);
     await tester.pumpAndSettle();
 
-    await tester.ensureVisible(find.text('Become Premium'));
-    await tester.tap(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pumpAndSettle();
 
     expect(find.textContaining('Something went wrong'), findsOneWidget);

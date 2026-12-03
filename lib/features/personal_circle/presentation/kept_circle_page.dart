@@ -56,8 +56,8 @@ abstract final class KeptCircleCopy {
   static const removeUnreadableStoreTitle = 'Remove stored Circles?';
   static const removeUnreadableStoreBody =
       'THIRTY can’t tell how many Circles are in this saved data. Removing '
-      'it deletes all of them from this device. You can copy your history '
-      'as text first.';
+      'it deletes all of them from this device. You can copy your Circles '
+      'and related data as text first.';
 
   /// A kept Circle with a part THIRTY no longer offers.
   static String notOffered(List<String> parts) =>

@@ -119,7 +119,7 @@ void main() {
     // paired data controls, the Plan session pair.
     for (final (label, width320, width360) in [
       ('Upgrade to Premium', 224.0, 264.0),
-      ('Become Premium', 224.0, 264.0),
+      ('See Premium', 224.0, 264.0),
       ('Manage subscription', 224.0, 264.0),
       ('Restore purchases', 224.0, 264.0),
       ("Begin today's Circle", 231.0, 265.0),

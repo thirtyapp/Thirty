@@ -134,7 +134,7 @@ void main() {
             // The price really rendered — not stuck loading.
             expect(find.text(r'US$ 4.99 / month'), findsOneWidget);
           }
-          final cta = find.widgetWithText(ThirtyButton, 'Become Premium');
+          final cta = find.widgetWithText(ThirtyButton, 'Get Premium');
           if (cta.evaluate().isNotEmpty) {
             expect(tester.getSize(cta).height, greaterThanOrEqualTo(56));
           }

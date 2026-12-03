@@ -321,6 +321,9 @@ void main() {
 
     expect(copiedTexts, hasLength(1));
     expect(copiedTexts.single, contains('thirtyMinuteWalk'));
-    expect(find.text('Copied your Circle history as text.'), findsOneWidget);
+    expect(
+      find.text('Copied your Circles and related data as text.'),
+      findsOneWidget,
+    );
   });
 }

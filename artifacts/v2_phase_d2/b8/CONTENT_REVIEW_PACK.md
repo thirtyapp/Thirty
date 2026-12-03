@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-03T17:30:37.487068Z from the working tree at HEAD `391400c970dddccf52add97e781b3f5ab98526b7` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-03T21:24:22.719474Z from the working tree at HEAD `0223d450700f2831dba82e4bdb530e2aabd02908` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -373,12 +373,12 @@
 
 - Copy as text
 - Delete all
-- Copied your Circle history as text.
+- Copied your Circles and related data as text.
 - Keep my history *(×2)*
 - Delete your Circle history?
 - Delete permanently
-- This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept — you can change those yourself. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
-- This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept — you can change those yourself. Some saved suggestion preferences can’t be read, so THIRTY can’t check them for links to this history; they’ll be kept unchanged. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
+- This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept. You can change those yourself. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
+- This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept. You can change those yourself. Some saved suggestion preferences can’t be read, so THIRTY can’t check them for links to this history; they’ll be kept unchanged. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
 - Some saved preferences couldn’t be checked
 - Your Circle history was deleted, but THIRTY couldn’t read some saved suggestion preferences to check whether they contain links to that history.  Your preferences have been kept unchanged. You can export them or remove them using Reset suggestion preferences.
 - Some saved suggestion preferences couldn’t be read. They’re kept unchanged and may include links to earlier history that THIRTY can’t check. You can copy your data before choosing to reset them.
@@ -731,7 +731,7 @@ Voices: Locke, Heather, Milo, Brittney
 - They stay as stored, and in your export.
 - THIRTY can’t open these kept Circles in this version of the app, so it can’t show or run them, or tell how many there are. Until they can be opened or you remove them, THIRTY won’t keep another Circle. Nothing in them has changed, and they’re in your export.
 - Remove stored Circles?
-- THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your history as text first.
+- THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your Circles and related data as text first.
 - THIRTY no longer offers ${quotedNames(parts)}, so this Circle can’t run. It stays yours to read, rename or remove.
 - Kept Circle *(×4)*
 - This Circle is no longer in Yours.
@@ -812,7 +812,7 @@ Voices: Locke, Heather, Milo, Brittney
 - A guided Circle made for your day, Plans that give several Circles a direction, and Insights from your own Circles.
 - THIRTY Premium
 - Checking your Premium status…
-- Become Premium
+- See Premium
 - Premium is active
 - Premium status is temporarily unavailable
 - This does not affect your saved records. Please try again later.
@@ -821,26 +821,26 @@ Voices: Locke, Heather, Milo, Brittney
 ## E. Premium offer
 
 - Headline: A Circle made for your day
-- Promise: One guided Circle for today, made from the time you have — and, over the weeks, a direction for your Circles and what they show.
+- Promise: One guided Circle for today, made for the time you have. Plans give your Circles a direction. Insights draw on your Circle history and answers when there’s enough to go on.
 - Point — Made for you: tell THIRTY what would help most and how much time you have, and it puts together a new Circle for today, sized to that time
-- Point — Guided for you: one part at a time, moving on when each part’s time is up — nothing to plan or keep track of
+- Point — Guided for you: one part at a time, moving on when each part’s time is up, with nothing to plan or keep track of
 - Point — Plans to follow: each Plan is five Circles with a direction, on the days you choose its need
 - Point — Insights: when your own Circles and answers show something, THIRTY says what it noticed, and may suggest one change for you to make or leave
 - Point — Shaped by your answers: tell THIRTY what was useful and later Circles can bring it back; what you leave out stays out
 - With THIRTY’s voice — Guided for you: THIRTY’s own voice tells you when each part begins, so you needn’t keep watching the screen
 - Free: With Free, THIRTY still gives you one good thing for today, and learns from what you tell it. What it remembers, your History, the Circles you keep and reminders stay free.
 - Lapse: You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours.
-- Lapse (with voice): You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours — kept Circles with their parts and timing on screen, without THIRTY’s voice.
+- Lapse (with voice): You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours. Kept Circles still show their parts and timing on screen, without THIRTY’s voice.
 
 **`features/premium/presentation/premium_offer_page.dart`**
 
 - A Circle made for your day
-- One guided Circle for today, made from the time you have — and, over the weeks, a direction for your Circles and what they show.
+- One guided Circle for today, made for the time you have. Plans give your Circles a direction. Insights draw on your Circle history and answers when there’s enough to go on.
 - With Free, THIRTY still gives you one good thing for today, and learns from what you tell it. What it remembers, your History, the Circles you keep and reminders stay free.
 - Made for you
 - tell THIRTY what would help most and how much time you have, and it puts together a new Circle for today, sized to that time
 - Guided for you *(×2)*
-- one part at a time, moving on when each part’s time is up — nothing to plan or keep track of
+- one part at a time, moving on when each part’s time is up, with nothing to plan or keep track of
 - Plans to follow
 - each Plan is five Circles with a direction, on the days you choose its need
 - Insights
@@ -849,7 +849,7 @@ Voices: Locke, Heather, Milo, Brittney
 - tell THIRTY what was useful and later Circles can bring it back; what you leave out stays out
 - THIRTY’s own voice tells you when each part begins, so you needn’t keep watching the screen
 - You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours.
-- You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours — kept Circles with their parts and timing on screen, without THIRTY’s voice.
+- You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours. Kept Circles still show their parts and timing on screen, without THIRTY’s voice.
 - You now have Premium.
 - Premium isn’t available to purchase right now.
 - Something went wrong. Please try again in a moment.
@@ -862,7 +862,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Checking the current price…
 - Pricing isn’t available right now.
 - Billed monthly. Renews automatically until you cancel.
-- Become Premium
+- Get Premium
 - Not now
 - What you keep stays yours, with or without Premium.
 - Premium is active
@@ -876,7 +876,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Cancel
 - The Circles you kept. Each one is yours to use, rename or remove, with or without Premium.
 - You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours.
-- You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours — kept Circles with their parts and timing on screen, without THIRTY’s voice.
+- You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours. Kept Circles still show their parts and timing on screen, without THIRTY’s voice.
 - Premium status is temporarily unavailable
 - Billed monthly. Renews automatically until you cancel.
 - What you keep stays yours, with or without Premium.
@@ -922,13 +922,14 @@ Voices: Locke, Heather, Milo, Brittney
 - Cancel
 - Checking your Premium status…
 - Premium status is temporarily unavailable
-- Become Premium
+- Get Premium
 - Manage subscription
 - Learn more
 - Continue
 - Theme
 - Delete Circle history
 - Not now
+- See Premium
 - Premium is active
 
 ## H. Founder flags (concrete only)
@@ -936,7 +937,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 107 use ’.
+- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 108 use ’.
 
 ## I. English catalogue (ARB)
 

@@ -169,7 +169,7 @@ void main() {
     expect(find.text('Manage subscription'), findsNothing);
   });
 
-  testWidgets('shows the THIRTY Premium card with a "Become Premium" entry '
+  testWidgets('shows the THIRTY Premium card with a "See Premium" entry '
       'when inactive (Phase C1 copy)', (tester) async {
     final gateway = _FakeEntitlementGateway(
       initialStatus: EntitlementStatus.inactive,
@@ -181,7 +181,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('THIRTY Premium'), findsOneWidget);
-    expect(find.text('Become Premium'), findsOneWidget);
+    expect(find.text('See Premium'), findsOneWidget);
     expect(find.text('Manage subscription'), findsNothing);
   });
 

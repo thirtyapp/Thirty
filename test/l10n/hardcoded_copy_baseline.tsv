@@ -52,9 +52,9 @@ a11y	lib/features/insights/presentation/widgets/circle_history_calendar.dart	1	P
 a11y	lib/features/personal_circle/presentation/kept_circle_page.dart	3	Remove
 a11y	lib/features/personal_circle/presentation/kept_circle_page.dart	4	Rename
 a11y	lib/features/premium/presentation/premium_offer_page.dart	1	$label. $description
-a11y	lib/features/premium/presentation/premium_offer_page.dart	1	Become Premium
 a11y	lib/features/premium/presentation/premium_offer_page.dart	1	Checking the current price…
 a11y	lib/features/premium/presentation/premium_offer_page.dart	1	Checking your Premium status…
+a11y	lib/features/premium/presentation/premium_offer_page.dart	1	Get Premium
 a11y	lib/features/premium/presentation/premium_offer_page.dart	1	Premium status is temporarily unavailable
 a11y	lib/features/premium/presentation/widgets/manage_subscription.dart	1	Manage subscription
 a11y	lib/features/premium/presentation/widgets/premium_offer_invitation_card.dart	1	Learn more
@@ -67,10 +67,10 @@ a11y	lib/features/settings/presentation/widgets/you_data_card.dart	1	Delete Circ
 a11y	lib/features/settings/presentation/widgets/you_personal_card.dart	1	$rowTitle, $detail
 a11y	lib/features/settings/presentation/widgets/you_personal_card.dart	1	$title, $detail
 a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	$label. $description
-a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	Become Premium
 a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	Checking your Premium status…
 a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	Premium is active
 a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	Premium status is temporarily unavailable
+a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	See Premium
 android	android/app/src/main/AndroidManifest.xml	1	THIRTY
 android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Daily reminder
 android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Your optional daily THIRTY reminder.
@@ -532,7 +532,7 @@ copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	No p
 copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks. THIRTY will rest this one for a while.
 copy	lib/features/home/presentation/widgets/feedback_acknowledgement.dart	1	Thanks. You’ll see this again now and then.
 copy	lib/features/home/presentation/widgets/home_header.dart	1	THIRTY
-copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Copied your Circle history as text.
+copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Copied your Circles and related data as text.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Couldn’t copy your data. Please try again.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Couldn’t finish deleting your history.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Delete permanently
@@ -543,8 +543,8 @@ copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Some sa
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Some saved suggestion preferences couldn’t be read. They’re kept unchanged and may include links to earlier history that THIRTY can’t check. You can copy your data before choosing to reset them.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	THIRTY can’t read all your saved suggestion preferences. Reset will permanently remove that saved record, including choices THIRTY can’t currently show or restore.  You can copy your saved data first from Your data. Your Circle history and answers won’t be deleted by this reset.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	THIRTY will try to finish when you next open the app.
-copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept — you can change those yourself. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
-copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept — you can change those yourself. Some saved suggestion preferences can’t be read, so THIRTY can’t check them for links to this history; they’ll be kept unchanged. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
+copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept. You can change those yourself. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
+copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	This permanently deletes every recorded Circle on this device, and everything THIRTY has learned from them, Insights and Plan reviews included. Your kept Circles, each Plan’s place and your suggestion preferences are kept. You can change those yourself. Some saved suggestion preferences can’t be read, so THIRTY can’t check them for links to this history; they’ll be kept unchanged. It cannot be undone, and nothing is stored anywhere else to restore it from. If you shared usage data, what was already sent isn’t deleted.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Your Circle history was deleted, but THIRTY couldn’t read some saved suggestion preferences to check whether they contain links to that history.  Your preferences have been kept unchanged. You can export them or remove them using Reset suggestion preferences.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	1	Your history wasn’t deleted.
 copy	lib/features/home/presentation/widgets/journal_data_controls.dart	2	Keep my history
@@ -845,7 +845,7 @@ copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	Save
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t open it in this version. It’s still yours.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t open these kept Circles in this version of the app, so it can’t show or run them, or tell how many there are. Until they can be opened or you remove them, THIRTY won’t keep another Circle. Nothing in them has changed, and they’re in your export.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t open this Circle in this version of the app, so it can’t run today. Nothing in it has changed: it stays in Yours and in your export.
-copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your history as text first.
+copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY can’t tell how many Circles are in this saved data. Removing it deletes all of them from this device. You can copy your Circles and related data as text first.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY never offers a kept Circle unasked. It stays yours, with or without Premium.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	THIRTY no longer offers ${quotedNames(parts)}, so this Circle can’t run. It stays yours to read, rename or remove.
 copy	lib/features/personal_circle/presentation/kept_circle_page.dart	1	They stay as stored, and in your export.
@@ -875,7 +875,7 @@ copy	lib/features/premium/presentation/premium_offer_page.dart	1	Done
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Insights
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Made for you
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Not now
-copy	lib/features/premium/presentation/premium_offer_page.dart	1	One guided Circle for today, made from the time you have — and, over the weeks, a direction for your Circles and what they show.
+copy	lib/features/premium/presentation/premium_offer_page.dart	1	One guided Circle for today, made for the time you have. Plans give your Circles a direction. Insights draw on your Circle history and answers when there’s enough to go on.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Plans to follow
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Premium is active
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Premium isn’t available to purchase right now.
@@ -887,13 +887,13 @@ copy	lib/features/premium/presentation/premium_offer_page.dart	1	THIRTY’s own 
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	This does not affect your saved records. Please try again later.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	What you keep stays yours, with or without Premium.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	With Free, THIRTY still gives you one good thing for today, and learns from what you tell it. What it remembers, your History, the Circles you keep and reminders stay free.
-copy	lib/features/premium/presentation/premium_offer_page.dart	1	You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours — kept Circles with their parts and timing on screen, without THIRTY’s voice.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours.
+copy	lib/features/premium/presentation/premium_offer_page.dart	1	You can cancel anytime in Google Play. Premium stays active until the end of your current billing period. After that, Today goes back to one good thing a day. A Plan keeps its place. The Insights you’ve seen stay readable, and your History and everything you kept stay yours. Kept Circles still show their parts and timing on screen, without THIRTY’s voice.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	You now have Premium.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Your payment is pending with Google Play. Premium unlocks when it completes.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	Your purchase is being confirmed. Premium unlocks as soon as Google Play confirms it.
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	each Plan is five Circles with a direction, on the days you choose its need
-copy	lib/features/premium/presentation/premium_offer_page.dart	1	one part at a time, moving on when each part’s time is up — nothing to plan or keep track of
+copy	lib/features/premium/presentation/premium_offer_page.dart	1	one part at a time, moving on when each part’s time is up, with nothing to plan or keep track of
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	tell THIRTY what was useful and later Circles can bring it back; what you leave out stays out
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	tell THIRTY what would help most and how much time you have, and it puts together a new Circle for today, sized to that time
 copy	lib/features/premium/presentation/premium_offer_page.dart	1	when your own Circles and answers show something, THIRTY says what it noticed, and may suggest one change for you to make or leave

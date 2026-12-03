@@ -277,7 +277,7 @@ void main() {
           find.text(
             'THIRTY can’t tell how many Circles are in this saved data. '
             'Removing it deletes all of them from this device. You can copy '
-            'your history as text first.',
+            'your Circles and related data as text first.',
           ),
           findsOneWidget,
         );

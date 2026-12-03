@@ -29,7 +29,7 @@ import 'package:thirty/features/settings/application/first_name_provider.dart';
 /// `appRouter` is a process-wide singleton; every test navigates
 /// explicitly.
 
-const _copied = 'Copied your Circle history as text.';
+const _copied = 'Copied your Circles and related data as text.';
 
 class _SettledEntitlement extends EntitlementNotifier {
   @override

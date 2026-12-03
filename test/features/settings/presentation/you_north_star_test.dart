@@ -407,7 +407,7 @@ void main() {
 
       expect(find.text(YouPremiumCard.body), findsOneWidget);
       expect(find.text('Checking your Premium status…'), findsOneWidget);
-      expect(find.text('Become Premium'), findsNothing);
+      expect(find.text('See Premium'), findsNothing);
     });
   });
 

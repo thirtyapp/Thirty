@@ -146,7 +146,9 @@ class JournalDataControls extends ConsumerWidget {
     }
     if (!context.mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Copied your Circle history as text.')),
+      const SnackBar(
+        content: Text('Copied your Circles and related data as text.'),
+      ),
     );
   }
 
@@ -246,7 +248,7 @@ const deleteConfirmBody =
     'This permanently deletes every recorded Circle on this device, '
     'and everything THIRTY has learned from them, Insights and Plan '
     'reviews included. Your kept Circles, each Plan’s place and '
-    'your suggestion preferences are kept — you can change those '
+    'your suggestion preferences are kept. You can change those '
     'yourself. It cannot be undone, and nothing is '
     'stored anywhere else to restore it from. If you shared usage '
     'data, what was already sent isn’t deleted.';
@@ -258,7 +260,7 @@ const deleteConfirmBodyWithUnreadablePreferences =
     'This permanently deletes every recorded Circle on this device, '
     'and everything THIRTY has learned from them, Insights and Plan '
     'reviews included. Your kept Circles, each Plan’s place and '
-    'your suggestion preferences are kept — you can change those '
+    'your suggestion preferences are kept. You can change those '
     'yourself. Some saved suggestion preferences can’t be read, so THIRTY '
     'can’t check them for links to this history; they’ll be kept '
     'unchanged. It cannot be undone, and nothing is '

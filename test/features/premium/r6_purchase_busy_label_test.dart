@@ -37,10 +37,10 @@ class _SlowGateway implements EntitlementGateway {
 }
 
 /// Audit remediation R6 (founder-approved copy, 2026-11-03): while a
-/// purchase is in flight TalkBack hears "Become Premium, in progress" — the
+/// purchase is in flight TalkBack hears "Get Premium, in progress" — the
 /// button disabled, nothing else about the purchase changed.
 void main() {
-  testWidgets('the purchase button while the store works: "Become Premium, '
+  testWidgets('the purchase button while the store works: "Get Premium, '
       'in progress", disabled; afterwards its own label again', (tester) async {
     // As the paywall's own tests: tall enough that the button is built.
     tester.view.physicalSize = const Size(412, 2000);
@@ -63,23 +63,23 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('Get Premium'));
     await tester.pumpAndSettle();
     final button = find.ancestor(
-      of: find.text('Become Premium'),
+      of: find.text('Get Premium'),
       matching: find.byType(ThirtyButton),
     );
-    expect(tester.getSemantics(button).label, 'Become Premium');
+    expect(tester.getSemantics(button).label, 'Get Premium');
 
-    await tester.tap(find.text('Become Premium'));
+    await tester.tap(find.text('Get Premium'));
     await tester.pump();
     final busy = tester.getSemantics(button);
-    expect(busy.label, 'Become Premium, in progress');
+    expect(busy.label, 'Get Premium, in progress');
     expect(busy.flagsCollection.isEnabled, Tristate.isFalse);
 
     gateway.purchase.complete(PurchaseOutcome.userCancelled);
     await tester.pumpAndSettle();
-    expect(tester.getSemantics(button).label, 'Become Premium');
+    expect(tester.getSemantics(button).label, 'Get Premium');
     handle.dispose();
   });
 }

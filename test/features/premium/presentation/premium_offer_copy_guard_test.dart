@@ -67,7 +67,7 @@ void main() {
       );
       expect(
         PremiumOfferPage.promise,
-        contains('a direction for your Circles'),
+        contains('Plans give your Circles a direction'),
       );
     });
 

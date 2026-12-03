@@ -354,7 +354,7 @@ void main() {
           findsWidgets,
         );
         // The offer: a purchase only for a settled Free user (here the
-        // store has no price, so there is no Become Premium either).
+        // store has no price, so there is no Get Premium either).
         await go(tester, '/premium');
         expect(
           find.text('Not now'),

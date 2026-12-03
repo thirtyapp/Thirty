@@ -88,16 +88,16 @@ void main() {
     expect(find.byType(SettingsPage), findsOneWidget);
   });
 
-  testWidgets('tapping "Become Premium" in Settings opens the offer '
+  testWidgets('tapping "See Premium" in Settings opens the offer '
       'page', (tester) async {
     await pumpApp(tester);
     appRouter.go('/settings');
     await tester.pumpAndSettle();
 
     // Below You's header band in the 800×600 test view.
-    await tester.ensureVisible(find.text('Become Premium'));
+    await tester.ensureVisible(find.text('See Premium'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Become Premium'));
+    await tester.tap(find.text('See Premium'));
     await tester.pumpAndSettle();
 
     expect(find.byType(PremiumOfferPage), findsOneWidget);

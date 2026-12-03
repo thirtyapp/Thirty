@@ -337,7 +337,7 @@ abstract final class L1Words {
       'and answers won’t be deleted by this reset.';
   static const resetLabel = 'Reset suggestion preferences';
   static const resetReadableTitle = 'Reset suggestion preferences?';
-  static const copied = 'Copied your Circle history as text.';
+  static const copied = 'Copied your Circles and related data as text.';
   static const copyFailed = 'Couldn’t copy your data. Please try again.';
   static const notStartedTitle = 'Your history wasn’t deleted.';
   static const unfinishedTitle = 'Couldn’t finish deleting your history.';

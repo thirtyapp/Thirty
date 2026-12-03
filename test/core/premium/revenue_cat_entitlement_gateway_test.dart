@@ -381,7 +381,7 @@ void main() {
     }
 
     const unavailableNote = 'Premium status is temporarily unavailable';
-    const purchase = 'Become Premium';
+    const purchase = 'Get Premium';
 
     testWidgets('a never-purchased customer sees the store price and the '
         'one purchase button', (tester) async {

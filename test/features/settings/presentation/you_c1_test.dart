@@ -203,7 +203,7 @@ void main() {
         'You',
         'Your space in THIRTY.',
         'THIRTY Premium',
-        'Become Premium',
+        'See Premium',
         'Preferences',
         'Daily reminder',
         'Appearance',
@@ -279,7 +279,7 @@ void main() {
       await _pump(tester, gateway, initialize: false);
 
       expect(find.text('Checking your Premium status…'), findsOneWidget);
-      expect(find.text('Become Premium'), findsNothing);
+      expect(find.text('See Premium'), findsNothing);
       expect(find.text('Restore purchases'), findsNothing);
       expect(gateway.offerCalls, 0);
     });
@@ -294,7 +294,7 @@ void main() {
       );
 
       expect(find.text(r'$9.99 / month'), findsOneWidget);
-      expect(find.text('Become Premium'), findsOneWidget);
+      expect(find.text('See Premium'), findsOneWidget);
       expect(find.text('Restore purchases'), findsOneWidget);
       expect(find.textContaining('€'), findsNothing);
       expect(find.textContaining('4.99'), findsNothing);
@@ -307,7 +307,7 @@ void main() {
 
       expect(find.textContaining('/ month'), findsNothing);
       expect(find.textContaining('Pricing'), findsNothing);
-      expect(find.text('Become Premium'), findsOneWidget);
+      expect(find.text('See Premium'), findsOneWidget);
 
       pending.complete(const MonthlyOffer(localizedPrice: '£4.49'));
       await tester.pump();
@@ -320,7 +320,7 @@ void main() {
 
       expect(find.text('Pricing isn’t available right now.'), findsOneWidget);
       expect(find.textContaining('/ month'), findsNothing);
-      expect(find.text('Become Premium'), findsOneWidget);
+      expect(find.text('See Premium'), findsOneWidget);
     });
 
     testWidgets('active: status and manage, no acquisition, no price, and '
@@ -333,7 +333,7 @@ void main() {
 
       expect(find.text('Premium is active'), findsOneWidget);
       expect(find.text('Manage subscription'), findsOneWidget);
-      expect(find.text('Become Premium'), findsNothing);
+      expect(find.text('See Premium'), findsNothing);
       expect(find.textContaining('/ month'), findsNothing);
       expect(find.text('Restore purchases'), findsOneWidget);
       expect(gateway.offerCalls, 0);
@@ -350,7 +350,7 @@ void main() {
         find.text('Premium status is temporarily unavailable'),
         findsOneWidget,
       );
-      expect(find.text('Become Premium'), findsNothing);
+      expect(find.text('See Premium'), findsNothing);
       expect(find.text('Restore purchases'), findsOneWidget);
     });
   });
@@ -362,7 +362,7 @@ void main() {
         ..restoreOutcome = RestoreOutcome.restored
         ..statusAfterRestore = EntitlementStatus.active;
       final container = await _pump(tester, gateway);
-      expect(find.text('Become Premium'), findsOneWidget);
+      expect(find.text('See Premium'), findsOneWidget);
 
       // R6 (A2-06): the fuller usage-data disclosure makes You longer; the
       // footer is reached by scrolling, as on a phone.
@@ -377,7 +377,7 @@ void main() {
         EntitlementStatus.active,
       );
       expect(find.text('Premium is active'), findsOneWidget);
-      expect(find.text('Become Premium'), findsNothing);
+      expect(find.text('See Premium'), findsNothing);
       expect(
         find.text('Your Premium access has been restored.'),
         findsOneWidget,
