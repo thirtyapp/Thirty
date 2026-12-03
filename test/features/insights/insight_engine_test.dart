@@ -724,7 +724,7 @@ void main() {
       )!;
       expect(
         (c.application as NothingToChange).text,
-        'Nothing to change — Getting going is already your Plan.',
+        'Nothing to change. Getting going is already your Plan.',
       );
     });
   });

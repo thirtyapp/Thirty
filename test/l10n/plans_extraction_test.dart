@@ -36,7 +36,9 @@ const _arbPath = 'lib/l10n/arb/app_en.arb';
 const _mappingPath = 'test/l10n/plans_extraction_mapping.tsv';
 const _baselinePath = 'test/l10n/hardcoded_copy_baseline.tsv';
 
-/// The 128 Batch 9 messages exactly as appended (ADR-024's frozen words).
+/// The 128 Batch 9 messages exactly as appended (ADR-024's frozen words),
+/// with the eight E2 values approved by the founder on 2026-12-03 (ADR-024,
+/// "Amendment 2026-12-03 — E2 Plans and Insights copy").
 const _pinned = <String, String>{
   'planGettingGoingName': 'Getting going',
   'planMakingRoomName': 'Making room',
@@ -59,7 +61,7 @@ const _pinned = <String, String>{
   'plansPageTitle': 'Plans',
   'plansPageSubtitle': 'Where your next few Circles are going.',
   'plansPageIntro':
-      'A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.',
+      'A Plan guides a few Circles around one need. It waits on days you choose something else.',
   'plansYourPlanSectionTitle': 'Your Plan',
   'plansOtherPlansSectionTitle': 'Other Plans',
   'plansAllPlansSectionTitle': 'Plans',
@@ -71,13 +73,13 @@ const _pinned = <String, String>{
   'planGettingGoingCard':
       'From a stretch at home to time outside, in five Circles.',
   'planMakingRoomPurpose':
-      'A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.',
+      'A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.',
   'planMakingRoomCard':
-      'Paper, then a space, then one thing — in five Circles.',
+      'Paper, then a space, then one thing. Five Circles.',
   'planSlowingDownPurpose':
-      'A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.',
+      'A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.',
   'planSlowingDownCard':
-      'Hands, body, quiet, then a slower place — in five Circles.',
+      'Hands, body, quiet, then a slower place. Five Circles.',
   'planGettingGoingStage1TodayLine': 'Start small: a stretch at home.',
   'planGettingGoingStage2TodayLine':
       'One part that keeps you on your feet for a while.',
@@ -109,7 +111,7 @@ const _pinned = <String, String>{
   'planTodayLine': 'Today’s Circle follows this stage.',
   'planWaitingOtherNeedLine': 'Waiting for your next {need} day.',
   'planWaitingFitLine':
-      'Today’s Circle couldn’t follow this stage honestly, so it waits.',
+      'Today’s Circle couldn’t follow this stage. The stage will wait.',
   'planPausedLine':
       'Paused at stage {stage}. It stays here until you carry on.',
   'planLapsedLine': 'Saved at stage {stage}. It carries on with Premium.',
@@ -121,7 +123,7 @@ const _pinned = <String, String>{
   'planLeftLine':
       'You left this Plan: {guided, plural, one{{guided} stage} other{{guided} stages}} guided, {setAside, plural, one{{setAside} stage} other{{setAside} stages}} set aside.',
   'planAllSetAsideLine':
-      'Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.',
+      'Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now.',
   'planRevisitPendingLine': '{stage} again next time.',
   'planSetAsideLeftOutLine':
       'Set aside this time: it’s built around {part}, which you’ve asked THIRTY to leave out.',
@@ -187,7 +189,7 @@ const _pinned = <String, String>{
   'planChooseAnotherAction': 'Choose another Plan',
   'planEnoughAction': 'That’s enough for now',
   'planKeepNote':
-      'Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.',
+      'Kept Circles stay yours, with or without Premium. You’ll find this one in Yours, under You.',
   'planInYoursStatus': 'In Yours',
   'planKeepSheetDismissLabel': 'Close',
   'planEndedTodayLine': 'Your Plan has reached its end.',
@@ -606,11 +608,11 @@ void main() {
         'Getting going. More Energy. From a stretch at home to time outside, '
             'in five Circles. Stages: Loosen up, On your feet, Two together, '
             'Fresh air, Your mix.',
-        'Making room. Clearer Head. Paper, then a space, then one thing — in '
-            'five Circles. Stages: Out of your head, Room around you, Down to '
+        'Making room. Clearer Head. Paper, then a space, then one thing. Five '
+            'Circles. Stages: Out of your head, Room around you, Down to '
             'one, Less coming in, Your way.',
-        'Slowing down. Gentler Pace. Hands, body, quiet, then a slower place '
-            '— in five Circles. Stages: Slow hands, Ease the body, Something '
+        'Slowing down. Gentler Pace. Hands, body, quiet, then a slower '
+            'place. Five Circles. Stages: Slow hands, Ease the body, Something '
             'quiet, Somewhere slower, Your pace.',
       ]) {
         expect(find.bySemanticsLabel(label), findsOneWidget, reason: label);

@@ -37,6 +37,11 @@ import 'package:thirty/features/settings/application/first_name_provider.dart';
 ///
 /// After the extraction the same capture must be identical, byte for byte.
 ///
+/// E2 (2026-12-03, ADR-024 "Amendment 2026-12-03 — E2 Plans and Insights
+/// copy"): re-recorded once for the eight founder-approved Plans lines.
+/// It differs from the deae56a0 recording only in those lines and the
+/// layout (rects, wrapping) they cause; the file keeps its name.
+///
 /// Record (baseline only):
 /// `flutter test test/l10n/plans_en_golden_test.dart
 ///  --dart-define=WRITE_PLANS_GOLDEN=true`

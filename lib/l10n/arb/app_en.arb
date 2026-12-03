@@ -181,7 +181,7 @@
   "@plansPageSubtitle": {
     "description": "Plans tab: the one-line subtitle under the page heading. A calm description of what Plans are for. Ends with a full stop."
   },
-  "plansPageIntro": "A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.",
+  "plansPageIntro": "A Plan guides a few Circles around one need. It waits on days you choose something else.",
   "@plansPageIntro": {
     "description": "Plans tab: the short note at the top of the page explaining a Plan: it steers the next few Circles for one need and waits on other days. Plans count Circles on the days the person chooses this need; never days, streaks, scores, \"done\" or \"completed\". Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
@@ -213,21 +213,21 @@
   "@planGettingGoingCard": {
     "description": "Plans tab: the Getting going Plan's one-line card text (Plan id getting_going), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
-  "planMakingRoomPurpose": "A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.",
+  "planMakingRoomPurpose": "A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.",
   "@planMakingRoomPurpose": {
-    "description": "A Plan's page: the purpose of the Making room Plan (Plan id making_room), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, \"done\" or \"completed\". Frozen launch copy (ADR-024 §4): keep its meaning exactly."
+    "description": "A Plan's page: the purpose of the Making room Plan (Plan id making_room), under its name. Two sentences. Plans count Circles on the days the person chooses this need; never days, streaks, scores, \"done\" or \"completed\". Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
-  "planMakingRoomCard": "Paper, then a space, then one thing — in five Circles.",
+  "planMakingRoomCard": "Paper, then a space, then one thing. Five Circles.",
   "@planMakingRoomCard": {
-    "description": "Plans tab: the Making room Plan's one-line card text (Plan id making_room), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
+    "description": "Plans tab: the Making room Plan's one-line card text (Plan id making_room), under its name; also part of the card's spoken label. One short line. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
-  "planSlowingDownPurpose": "A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.",
+  "planSlowingDownPurpose": "A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.",
   "@planSlowingDownPurpose": {
-    "description": "A Plan's page: the purpose of the Slowing down Plan (Plan id slowing_down), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, \"done\" or \"completed\". Frozen launch copy (ADR-024 §4): keep its meaning exactly."
+    "description": "A Plan's page: the purpose of the Slowing down Plan (Plan id slowing_down), under its name. Two sentences. Plans count Circles on the days the person chooses this need; never days, streaks, scores, \"done\" or \"completed\". Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
-  "planSlowingDownCard": "Hands, body, quiet, then a slower place — in five Circles.",
+  "planSlowingDownCard": "Hands, body, quiet, then a slower place. Five Circles.",
   "@planSlowingDownCard": {
-    "description": "Plans tab: the Slowing down Plan's one-line card text (Plan id slowing_down), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
+    "description": "Plans tab: the Slowing down Plan's one-line card text (Plan id slowing_down), under its name; also part of the card's spoken label. One short line. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
   "planGettingGoingStage1TodayLine": "Start small: a stretch at home.",
   "@planGettingGoingStage1TodayLine": {
@@ -337,7 +337,7 @@
       }
     }
   },
-  "planWaitingFitLine": "Today’s Circle couldn’t follow this stage honestly, so it waits.",
+  "planWaitingFitLine": "Today’s Circle couldn’t follow this stage. The stage will wait.",
   "@planWaitingFitLine": {
     "description": "A Plan's page: today's Circle could not be built from this stage within today's time and the person's choices, so the stage waits. Typographic apostrophes (’). Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
@@ -391,7 +391,7 @@
       }
     }
   },
-  "planAllSetAsideLine": "Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.",
+  "planAllSetAsideLine": "Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now.",
   "@planAllSetAsideLine": {
     "description": "A Plan's page: every stage was set aside, and why: the three ways a part can be unavailable, all named (left out, not to be suggested, resting). Never blames the person. THIRTY is the product name. Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },
@@ -692,7 +692,7 @@
   "@planEnoughAction": {
     "description": "A Plan's review: ends without a new cycle. Calm, never a failure. Uses a typographic apostrophe (’). A short button label; a screen reader reads it as a button."
   },
-  "planKeepNote": "Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.",
+  "planKeepNote": "Kept Circles stay yours, with or without Premium. You’ll find this one in Yours, under You.",
   "@planKeepNote": {
     "description": "The Keep list: where a kept Circle goes and that it stays the person's own. Yours and You are names in the app (the Yours list under the You tab). Frozen launch copy (ADR-024 §4): keep its meaning exactly."
   },

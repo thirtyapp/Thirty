@@ -75,8 +75,8 @@ void main() {
   test('the all-set-aside line names all three reasons, exactly', () {
     expect(
       PlanCopy.allSetAside,
-      'Every stage of this Plan uses parts you’ve left out, asked THIRTY not '
-      'to suggest, or that are resting for now.',
+      'Every stage of this Plan uses parts you’ve left out, parts you’ve '
+      'asked THIRTY not to suggest, or parts that are resting for now.',
     );
   });
 

@@ -63,8 +63,8 @@ abstract final class InsightCopy {
 
   static const keepCircle = 'Keep this Circle';
   static const usefulAlreadyWeighted =
-      'Nothing to change — THIRTY already gives parts you’ve rated useful '
-      'more weight.';
+      'Nothing to change. THIRTY already gives more weight to parts you’ve '
+      'rated useful.';
 
   // I5 — the Plan review (its words are the review's own, in Plans).
   static String planReview(String plan, String endedOn) =>
@@ -87,7 +87,7 @@ abstract final class InsightCopy {
       '$recentOf).';
 
   static String alreadyYourPlan(String plan) =>
-      'Nothing to change — $plan is already your Plan.';
+      'Nothing to change. $plan is already your Plan.';
 
   // ---------------------------------------------------------------------
   // The Insights page (B6). ADR-024 §12's maturity lines are frozen.

@@ -154,11 +154,11 @@ void main() {
       );
       expect(
         PlanCopy.card['making_room'],
-        'Paper, then a space, then one thing — in five Circles.',
+        'Paper, then a space, then one thing. Five Circles.',
       );
       expect(
         PlanCopy.card['slowing_down'],
-        'Hands, body, quiet, then a slower place — in five Circles.',
+        'Hands, body, quiet, then a slower place. Five Circles.',
       );
       expect(PlanCopy.todayLine, hasLength(12));
       expect(

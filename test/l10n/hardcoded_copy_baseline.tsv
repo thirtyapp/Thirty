@@ -635,8 +635,8 @@ copy	lib/features/insights/domain/insight_copy.dart	1	Music
 copy	lib/features/insights/domain/insight_copy.dart	1	New Insights are part of Premium. What THIRTY showed you before stays here, and your calendar is always yours.
 copy	lib/features/insights/domain/insight_copy.dart	1	Not now
 copy	lib/features/insights/domain/insight_copy.dart	1	Nothing new stands out in your Circles now.
-copy	lib/features/insights/domain/insight_copy.dart	1	Nothing to change — $plan is already your Plan.
-copy	lib/features/insights/domain/insight_copy.dart	1	Nothing to change — THIRTY already gives parts you’ve rated useful more weight.
+copy	lib/features/insights/domain/insight_copy.dart	1	Nothing to change. $plan is already your Plan.
+copy	lib/features/insights/domain/insight_copy.dart	1	Nothing to change. THIRTY already gives more weight to parts you’ve rated useful.
 copy	lib/features/insights/domain/insight_copy.dart	1	November
 copy	lib/features/insights/domain/insight_copy.dart	1	Now
 copy	lib/features/insights/domain/insight_copy.dart	1	No longer current.

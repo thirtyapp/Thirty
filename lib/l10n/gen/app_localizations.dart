@@ -361,7 +361,7 @@ abstract class AppLocalizations {
   /// Plans tab: the short note at the top of the page explaining a Plan: it steers the next few Circles for one need and waits on other days. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.'**
+  /// **'A Plan guides a few Circles around one need. It waits on days you choose something else.'**
   String get plansPageIntro;
 
   /// Plans tab: the heading of the section with the person's own Plan (the active one, else a paused one, else the latest one that reached its end). A short section heading.
@@ -406,28 +406,28 @@ abstract class AppLocalizations {
   /// **'From a stretch at home to time outside, in five Circles.'**
   String get planGettingGoingCard;
 
-  /// A Plan's page: the purpose of the Making room Plan (Plan id making_room), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  /// A Plan's page: the purpose of the Making room Plan (Plan id making_room), under its name. Two sentences. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.'**
+  /// **'A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.'**
   String get planMakingRoomPurpose;
 
-  /// Plans tab: the Making room Plan's one-line card text (Plan id making_room), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  /// Plans tab: the Making room Plan's one-line card text (Plan id making_room), under its name; also part of the card's spoken label. One short line. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'Paper, then a space, then one thing — in five Circles.'**
+  /// **'Paper, then a space, then one thing. Five Circles.'**
   String get planMakingRoomCard;
 
-  /// A Plan's page: the purpose of the Slowing down Plan (Plan id slowing_down), under its name. One sentence. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  /// A Plan's page: the purpose of the Slowing down Plan (Plan id slowing_down), under its name. Two sentences. Plans count Circles on the days the person chooses this need; never days, streaks, scores, "done" or "completed". Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.'**
+  /// **'A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.'**
   String get planSlowingDownPurpose;
 
-  /// Plans tab: the Slowing down Plan's one-line card text (Plan id slowing_down), under its name; also part of the card's spoken label. One short sentence. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
+  /// Plans tab: the Slowing down Plan's one-line card text (Plan id slowing_down), under its name; also part of the card's spoken label. One short line. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'Hands, body, quiet, then a slower place — in five Circles.'**
+  /// **'Hands, body, quiet, then a slower place. Five Circles.'**
   String get planSlowingDownCard;
 
   /// Today and a Plan's page: the line for stage 1 of the Getting going Plan (stage id getting_going.1, "Loosen up"): what today's Circle in this stage is about. One short line, an invitation, never an instruction to exert or a promised outcome. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
@@ -553,7 +553,7 @@ abstract class AppLocalizations {
   /// A Plan's page: today's Circle could not be built from this stage within today's time and the person's choices, so the stage waits. Typographic apostrophes (’). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'Today’s Circle couldn’t follow this stage honestly, so it waits.'**
+  /// **'Today’s Circle couldn’t follow this stage. The stage will wait.'**
   String get planWaitingFitLine;
 
   /// A Plan's page and Plans tab: a Plan the person paused. {stage} is the stage number (1–5) as digits. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
@@ -595,7 +595,7 @@ abstract class AppLocalizations {
   /// A Plan's page: every stage was set aside, and why: the three ways a part can be unavailable, all named (left out, not to be suggested, resting). Never blames the person. THIRTY is the product name. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.'**
+  /// **'Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now.'**
   String get planAllSetAsideLine;
 
   /// A Plan's page: the person asked for this stage again next time. {stage} is the stage's name. Frozen launch copy (ADR-024 §4): keep its meaning exactly.
@@ -907,7 +907,7 @@ abstract class AppLocalizations {
   /// The Keep list: where a kept Circle goes and that it stays the person's own. Yours and You are names in the app (the Yours list under the You tab). Frozen launch copy (ADR-024 §4): keep its meaning exactly.
   ///
   /// In en, this message translates to:
-  /// **'Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.'**
+  /// **'Kept Circles stay yours, with or without Premium. You’ll find this one in Yours, under You.'**
   String get planKeepNote;
 
   /// The Keep list: a Circle the person already kept (it is in Yours, under You). A short status.

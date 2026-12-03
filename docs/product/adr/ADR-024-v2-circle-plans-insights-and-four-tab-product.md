@@ -5,6 +5,7 @@
 - **Founder approval of the design:** 2026-10-17 — the product contract, the content freeze and the launch copy.
 - **Implementation:** B1–B9 complete (2026-10-17 to 2026-10-21, §14); founder approval of the B9 closure 2026-10-21.
 - **Acceptance:** accepted only together with the D2 closure — done in the D2 closure commit (2026-10-21).
+- **Amendment 2026-12-03 (E2):** ten founder-approved English wording changes to Plans and Insights lines; behaviour unchanged. See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).
 
 **Product authority:** [PRODUCT_V2_CONTRACT.md](../PRODUCT_V2_CONTRACT.md), Amendment 2 (2026-10-17).
 
@@ -115,7 +116,9 @@ This replaces Today | Toolkit | You. It is the founder-approved IA of 2026-09-09
 #### Making room — Clearer Head
 
 - **Purpose:** "A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).*
 - **Card:** "Paper, then a space, then one thing — in five Circles."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “Paper, then a space, then one thing. Five Circles.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).*
 
 | # | Role | Stage | Today line |
 |---|---|---|---|
@@ -128,7 +131,9 @@ This replaces Today | Toolkit | You. It is the founder-approved IA of 2026-09-09
 #### Slowing down — Gentler Pace
 
 - **Purpose:** "A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).*
 - **Card:** "Hands, body, quiet, then a slower place — in five Circles."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “Hands, body, quiet, then a slower place. Five Circles.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).*
 
 | # | Role | Stage | Today line |
 |---|---|---|---|
@@ -148,6 +153,7 @@ This replaces Today | Toolkit | You. It is the founder-approved IA of 2026-09-09
 - **Active:** "Stage 2 of 5 · <Stage>. Next time you choose <Need>, your Circle follows this stage."
 - **Waiting (other need):** "Waiting for your next <Need> day."
 - **Waiting (couldn't fit):** "Today's Circle couldn't follow this stage honestly, so it waits."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “Today’s Circle couldn’t follow this stage. The stage will wait.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).*
 - **Set aside:** "Set aside this time: it's built around <part>, which you've asked THIRTY to leave out." (For a rest: "…which is resting after you said it wasn't useful on <date>." For Don't suggest: "…which you asked THIRTY not to suggest.")
 - **Paused:** "Paused at stage 3. It stays here until you carry on."
 - **Lapsed:** "Saved at stage 3. It carries on with Premium."
@@ -217,6 +223,7 @@ A StageBrief is a pure condition, applied on top of the existing composer (`Comp
   - **Edge case:** if stages 1–4 are all set aside, the Plan ends at its review: "Every stage of this Plan uses parts you've left out or asked THIRTY not to suggest."
     - *Amendment 2026-11-03 (audit remediation R6/R6c, Audit #1 m1; founder-approved wording):*
       - **All set aside:** the line now names all three reasons THIRTY sets a stage aside: "Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now."
+        - *Amendment 2026-12-03 (E2, founder-approved): now “Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).* The three reasons are unchanged.
       - **Mixed (some Not useful, the others set aside):** "Some stages didn’t feel useful, and THIRTY set the others aside. It hasn’t made a last Circle from them."
       - **All Not useful:** unchanged.
       - The line is chosen from the cycle's own stage records. No action changes.
@@ -448,6 +455,7 @@ The Today lines are in §4. Counts are gate-passing shapes / distinct main piece
   - The composer already raises positively rated parts' exposure, so the guard is conservative.
   - Small samples are a description, not significance. That is acceptable because the only applications are Keep or "Nothing to change".
 - **Application:** Keep the most recent of those Circles (if it isn't kept and there's room), or "Nothing to change — THIRTY already gives parts you've rated useful more weight."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “Nothing to change. THIRTY already gives more weight to parts you’ve rated useful.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).* Insights shown before keep the words they were shown with.
 - **Forbidden:** "helps your focus", "works for you".
 
 **I5 `insight.plan_review` — the Plan review**
@@ -466,6 +474,7 @@ The Today lines are in §4. Counts are gate-passing shapes / distinct main piece
   - possible from about Month 3.
 - **Example:** "From 1 to 28 July you chose Gentler Pace most (9 of 16). In the last four weeks it's been More Energy (11 of 18)."
 - **Application:** the Plan for the recent need, or "Nothing to change — <Plan> is already your Plan."
+  - *Amendment 2026-12-03 (E2, founder-approved): now “Nothing to change. <Plan> is already your Plan.” See [the E2 amendment](#amendment-2026-12-03--e2-plans-and-insights-copy).* Insights shown before keep the words they were shown with.
 - **When stale:** withdrawn.
 - **Forbidden:** explanations from season, weather, life events or mood.
 
@@ -554,3 +563,35 @@ Identical to the contract's section [Free / Premium / after lapse](../PRODUCT_V2
 - **More Energy stays thin at ≈10** until the safety review widens its library honestly.
 - **Accepted only with D2 closure:** this ADR becomes Accepted only in the single D2 closure commit.
 - **After closure:** two independent audits of the same pushed SHA are mandatory. A material blocker from either restarts both on a new SHA. Phase E stays on hold until then.
+
+## Amendment 2026-12-03 — E2 Plans and Insights copy
+
+**Status:** founder-approved (explicit E2 editorial approval, 2026-12-03). It changes the English wording of ten lines and nothing else. The wording recorded in §4, §6 and §11 is the wording approved on 2026-10-17 and amended on 2026-11-03; it is left as it was, and each changed line there points here.
+
+**Source:** proposals C-24 to C-29 of the English copy audit of 2026-12-01 (batch E2). Where the founder's approved wording differs from the audit's suggestion, the founder's wording is the one adopted.
+
+**The ten changes (exact English as shipped):**
+
+| # | Audit | Where | Message | Before | Now |
+|---|---|---|---|---|---|
+| 1 | C-24 | Plans, Making room page (§4) | `planMakingRoomPurpose` | A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you. | A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you. |
+| 2 | C-24 | Plans, Slowing down page (§4) | `planSlowingDownPurpose` | A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you. | A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you. |
+| 3 | C-24 | Plans tab, Making room card (§4) | `planMakingRoomCard` | Paper, then a space, then one thing — in five Circles. | Paper, then a space, then one thing. Five Circles. |
+| 4 | C-24 | Plans tab, Slowing down card (§4) | `planSlowingDownCard` | Hands, body, quiet, then a slower place — in five Circles. | Hands, body, quiet, then a slower place. Five Circles. |
+| 5 | C-26 | A Plan's page, waiting (couldn't fit) (§4) | `planWaitingFitLine` | Today’s Circle couldn’t follow this stage honestly, so it waits. | Today’s Circle couldn’t follow this stage. The stage will wait. |
+| 6 | C-27 | A Plan's page, all stages set aside (§6, R6 amendment) | `planAllSetAsideLine` | Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now. | Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now. |
+| 7 | C-28 | Plans tab, intro | `plansPageIntro` | A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits. | A Plan guides a few Circles around one need. It waits on days you choose something else. |
+| 8 | C-29 | The Keep list | `planKeepNote` | Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You. | Kept Circles stay yours, with or without Premium. You’ll find this one in Yours, under You. |
+| 9 | C-25 | I4 "Nothing to change" (§11) | `InsightCopy.usefulAlreadyWeighted` | Nothing to change — THIRTY already gives parts you’ve rated useful more weight. | Nothing to change. THIRTY already gives more weight to parts you’ve rated useful. |
+| 10 | C-25 | I6 "Nothing to change" (§11) | `InsightCopy.alreadyYourPlan` | Nothing to change — <Plan> is already your Plan. | Nothing to change. <Plan> is already your Plan. |
+
+Lines 7 and 8 were Plan-page copy, not among the lines §4 records; they are listed here so the record is complete. In line 10, <Plan> is the Plan's name, filled in when the Insight is made.
+
+**Unchanged:**
+- **Product behaviour.** No code path, condition or state changed, only the words.
+- **The Plans.** The three Plan identities, their fifteen stages, stage names and Today lines, and all stage semantics (§6): progression, waiting, set-aside, revisit and repeat-cycle rules. Line 5 still means the stage waits and the place does not move. Line 6 still names the same three reasons.
+- **Insights.** Eligibility, evidence, scoring, application and persistence (§11).
+- **Everything else.** Safety gates and stop instructions, Premium entitlement, billing and pricing, privacy and analytics. The E1-A and E1-B wording is also unchanged.
+- **C-30.** It was not approved and stays frozen: "Use usual pacing" and "Circles in this cycle are being kept gentler." are unchanged.
+- **Insight snapshots already shown.** A snapshot stores the text it was shown with, including a "Nothing to change" line. It is read back as stored and never re-rendered, so Insights shown before this amendment keep their exact words. `insightWordingVersion` stays 1: no code reads it to choose or re-render text, the R6 wording change of 2026-11-03 kept it at 1, and changing it would alter stored metadata for families whose words did not change.
+- **Recorded audio.** None of the ten lines is spoken. No voice file or voice script changed.

@@ -145,7 +145,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get plansPageIntro =>
-      'A Plan gives your next few Circles for one need a direction. On days you choose something else, it waits.';
+      'A Plan guides a few Circles around one need. It waits on days you choose something else.';
 
   @override
   String get plansYourPlanSectionTitle => 'Your Plan';
@@ -173,19 +173,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planMakingRoomPurpose =>
-      'A few Circles that make a little room — on paper, around you and in what comes in — and end with a mix of what suited you.';
+      'A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.';
 
   @override
   String get planMakingRoomCard =>
-      'Paper, then a space, then one thing — in five Circles.';
+      'Paper, then a space, then one thing. Five Circles.';
 
   @override
   String get planSlowingDownPurpose =>
-      'A few unhurried Circles — something in your hands, an easy stretch, something quiet, a slower place — that end with a mix of what suited you.';
+      'A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.';
 
   @override
   String get planSlowingDownCard =>
-      'Hands, body, quiet, then a slower place — in five Circles.';
+      'Hands, body, quiet, then a slower place. Five Circles.';
 
   @override
   String get planGettingGoingStage1TodayLine =>
@@ -270,7 +270,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planWaitingFitLine =>
-      'Today’s Circle couldn’t follow this stage honestly, so it waits.';
+      'Today’s Circle couldn’t follow this stage. The stage will wait.';
 
   @override
   String planPausedLine(int stage) {
@@ -325,7 +325,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planAllSetAsideLine =>
-      'Every stage of this Plan uses parts you’ve left out, asked THIRTY not to suggest, or that are resting for now.';
+      'Every stage of this Plan uses parts you’ve left out, parts you’ve asked THIRTY not to suggest, or parts that are resting for now.';
 
   @override
   String planRevisitPendingLine(String stage) {
@@ -541,7 +541,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get planKeepNote =>
-      'Kept Circles stay yours, with or without Premium. You’ll find it in Yours, under You.';
+      'Kept Circles stay yours, with or without Premium. You’ll find this one in Yours, under You.';
 
   @override
   String get planInYoursStatus => 'In Yours';
