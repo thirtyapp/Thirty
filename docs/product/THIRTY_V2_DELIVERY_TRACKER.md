@@ -461,6 +461,23 @@ Public launch requires **all** of the following:
   - **Depends on:** this review's device-migration decisions, a buildable signed release (RevenueCat release configuration and keystore), and Premium restore via RevenueCat.
   - **Not a substitute:** "Copy as text" is a one-way clipboard export; it is not device migration.
   - **Allowed meanwhile:** internal engineering and closed tests may proceed before this gate.
+  - *Amendment 2026-12-04 (A2-07 decision and configuration; the conditions above are unchanged):*
+    - **Founder decision, 2026-12-04: Option A. Exclude THIRTY application data from automatic Android cloud backup and device transfer. No automatic migration or restoration.**
+      - **Applies to:** Free and Premium alike.
+      - **No exemption:** not for subscription state, preferences or any other THIRTY-owned data.
+      - **Unchanged:** Copy as text, which is not a restore facility.
+      - **Not introduced:** any cloud account, sync, import or migration workflow.
+    - **Configuration implementation: IMPLEMENTED; pending independent review.**
+      - `allowBackup="false"` kept.
+      - `dataExtractionRules` (Android 12+) excludes all nine storage domains from `<cloud-backup>`, `<device-transfer>` and `<cross-platform-transfer platform="ios">`.
+      - `fullBackupContent` (Android 11 and earlier) applies the same exclusions.
+      - The incorrect manifest comment is corrected.
+      - Detail: gap register §4, "A2-07 status, 2026-12-04".
+    - **Automated verification: PASS.** This covers repository guards, the full suite, analyze, the merged debug and profile manifests and the packaged XML. The release merged manifest was not built (signing and billing configuration absent; the guard is not bypassed).
+    - **Signed release verification: OPEN.**
+    - **Physical device-transfer test: OPEN.** S25 and one other manufacturer or emulator image, on the signed release.
+      - Supplementary emulator evidence on debug builds only: before this change, device-to-device mode carried all of THIRTY's data; after it, nothing. See the gap register.
+    - **The gate remains OPEN** until the verification above passes. It is a T3 release gate, not a new blocker for T2 closed testing.
 
 ## Log
 

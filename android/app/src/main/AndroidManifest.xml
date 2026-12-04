@@ -45,14 +45,32 @@
          let Android's Auto Backup silently restore this same local state
          (SharedPreferences) onto another device via the user's Google
          account — a de facto cloud restore, contradicting that promise.
-         Disabling it here is the whole fix: on API 31+, allowBackup=false
-         also disables Android 12's separate device-to-device transfer
-         flow, so no XML backup/data-extraction rules file is needed. -->
+         A2-07 (founder decision 2026-12-04, Option A): no THIRTY data is
+         carried off the device by Android backup or transfer, Free or
+         Premium alike.
+         - allowBackup="false" turns off cloud backup and restore. On
+           Android 11 (API 30) and earlier it turns off device-to-device
+           transfer too.
+         - It does NOT reliably turn off device-to-device transfer for an
+           app targeting Android 12 (API 31) or later: Android's Auto Backup
+           guide says that on some manufacturers' devices the transfer
+           still happens, and AOSP ignores allowBackup for that transfer
+           once an app targets API 31+. THIRTY targets API 36, so
+           dataExtractionRules (read on Android 12+) excludes every storage
+           domain from cloud backup, device-to-device transfer and
+           cross-platform transfer.
+         - fullBackupContent applies the same exclusions on Android 11 and
+           earlier, as defence in depth.
+         These rules govern Android's own backup and transfer only; a
+         manufacturer's migration tool that bypasses them is outside what
+         this configuration can promise. -->
     <application
         android:label="THIRTY"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
-        android:allowBackup="false">
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"

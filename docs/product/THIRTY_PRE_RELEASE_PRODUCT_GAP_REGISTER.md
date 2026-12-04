@@ -611,7 +611,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 | PRV-2 | Play Data Safety + foreground-service declaration (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, with video evidence) | **OPEN** | tracker Phase E | — | **required** (Play Console enforces declarations before a release can roll out; confirm per track) | required |
 | MEA-1 | Consent-gated V2 measurement + A2-06 server side | **OPEN** (the in-app copy is done) | tracker Phase E; §3 | — | **required** | required |
 | SAF-1 | Safety review of live breathing and exertion content, and of any gated activity proposed (with the G-07 proportionality standard) | **OPEN.** Gated content stays gated until cleared | FROZEN Safety gate; release gate | — | **clearance decisions that affect launch content: completed review + founder approval before the English copy freeze** (so before T2); uncleared content stays gated; each external build verified against the review | formal record **required** (documents the review and verification; never substitutes for them) |
-| A2-07 | Android backup and device transfer: decision, configuration (`dataExtractionRules`), test on the signed release | **OPEN.** Only `allowBackup="false"` | tracker release gate (R6b) | — | not required (tracker: closed tests may proceed) | **required** |
+| A2-07 | Android backup and device transfer: decision, configuration (`dataExtractionRules`), test on the signed release | **OPEN.** Only `allowBackup="false"` *(Update 2026-12-04: decided, Option A; configuration implemented; release-gate verification OPEN. See "A2-07 status, 2026-12-04" below this table)* | tracker release gate (R6b) | — | not required (tracker: closed tests may proceed) | **required** |
 | SEC-1 | Premium security & local device migration review | **REGISTERED, NOT STARTED** | tracker 2026-11-01 | — | recommended before T2 for APK tampering and QA-override removal | **required** |
 | RL-4 | Offset-free timestamps: founder chooses option 1 or 2 | **ACCEPTED limitation;** the pre-commercial decision is owed | `artifacts/r8_1_consolidated_remediation_2026-11-05/LIMITATION_RL4_OFFSET_FREE_TIMESTAMPS.md` | — | decision before the export-format freeze (L-ID) | **required** |
 | DEV-1 | Signed-build device validation: S25 TalkBack, 200 % text, process kill, real storage, offline, performance and start-up, background voice | **PARTIAL.** D2-era S25 and TalkBack PASS (B4/B6/B7/B9-A); R8.x and L-1 automated or simulated only | tracker; `artifacts/l1_option_b_2026-11-11/LIMITATIONS_L1.md` | smoke | **required** on the T2 candidate | full matrix **required** |
@@ -619,6 +619,36 @@ The full table is §4. Statuses there are verified against the records; old acce
 | AUD-1 | Final independent release audit, bounded to the release candidate | **NOT STARTED** | tracker release gate | — | — | **required** |
 | STO-1 | Store listing in **English** (Amendment 4; until 2026-11-24 "in six languages"), screenshots, ASO, slogan; no "AI" positioning. Each further language's listing belongs to its `L-UPD` | **OPEN** | tracker Phase E; release gate; Amendment 4 | — | a minimal closed-test listing | **required** (English) |
 | GOV-1 | The tracker reflects R8.1 → L-1 and this register | **OPEN.** The tracker log ends at R8 (2026-11-04) | CLAUDE.md §0 | required | required | required |
+
+**A2-07 status, 2026-12-04** (this update was implemented on top of `1e2adb18`; the earlier rows and entries stay as history):
+- **Founder decision, 2026-12-04: Option A. Exclude THIRTY application data from automatic Android cloud backup and device transfer. No automatic migration or restoration.**
+  - **Applies to:** Free and Premium alike.
+  - **Covers:** Circle History and journal records, kept Circles, Plans with their positions and reviews, Insights and saved snapshots, Memory and suggestion preferences, and every other app-private file, database and preference.
+  - **No exemption:** not for subscription state, preferences or any other THIRTY-owned data.
+  - **Unchanged:** Copy as text, which is not a restore facility.
+  - **Not introduced:** any cloud account, sync, import or migration workflow.
+- **Configuration implementation: IMPLEMENTED; pending independent review.**
+  - `allowBackup="false"` kept.
+  - `android:dataExtractionRules="@xml/data_extraction_rules"` (Android 12+): `<cloud-backup>`, `<device-transfer>` and `<cross-platform-transfer platform="ios">` each exclude all nine storage domains (`root`, `file`, `database`, `sharedpref`, `external`, `device_root`, `device_file`, `device_database`, `device_sharedpref`), with no include rule.
+  - `android:fullBackupContent="@xml/backup_rules"` (Android 11 and earlier, defence in depth): the same nine exclusions.
+  - The incorrect manifest comment (it claimed `allowBackup=false` alone disables Android 12+ device-to-device transfer) is corrected.
+- **Automated verification: PASS.**
+  - The repository guards pass (`test/core/android_backup_rules_test.dart`).
+  - The full suite and `flutter analyze` pass.
+  - The merged debug and profile manifests and the packaged XML in the built APKs were checked.
+  - The **release** variant's merged manifest was not built: that needs the signing secrets and RevenueCat release configuration, and the release-build guard is deliberately not bypassed.
+- **Signed release verification: OPEN.** No signed release artifact was built or inspected.
+- **Physical device-transfer test: OPEN.**
+  - Required: backup/restore and device-to-device transfer on the signed release, on the Samsung S25 and one other manufacturer or emulator image.
+  - Data-safety rule: tests on the founder's own phone need separate approval and a documented safe procedure.
+  - Supplementary evidence only (not the gate): on a disposable Android 17 emulator (API 37.1, Play image) with **debug** builds, the platform's local backup transport was run in device-to-device mode.
+    - With the baseline (`allowBackup="false"` alone), THIRTY's data, including `FlutterSharedPreferences.xml`, was backed up and restored in full.
+    - With this configuration, the platform parsed all nine exclusions with no include, nothing was backed up and nothing was restored.
+    - In cloud mode both builds were refused ("Backup is not allowed").
+- **Limitations:**
+  - Manufacturer migration tools that bypass Android's backup framework, and the Android 16 QPR2 iOS cross-platform transfer, cannot be shown excluded by configuration alone. The cross-platform transfer was not exercised.
+  - So there is no claim of universal transfer prevention.
+- **Gate:** A2-07 stays **OPEN** at the release-gate level until the device verification passes. It is a **T3** gate, not a new T2 blocker.
 
 **Not reopened (accepted or resolved):**
 - the R8–R8.3.4.1 integrity findings (baseline FROZEN);
@@ -657,7 +687,7 @@ This table is a reconciliation aid. It does not replace §4 or §5.
 | DEV-1 | PARTIAL; T2 candidate, T3 full matrix | unchanged | No | shared quality | tracker | signed-candidate device pass |
 | S-12 | **NOT RUN** (the L-INF slice's Samsung S25 physical smoke; defined in the G-02 decision package, file 09, outside the tree) | unchanged: **NOT RUN**, outstanding | No | device evidence | L-INF slice record | physical S25 run |
 | SIG-1 | enrolment UNKNOWN; T1/T2/T3 | unchanged | No | shared | `build.gradle.kts` | Play App Signing enrolment |
-| A2-07 backup/transfer | OPEN; T3 | unchanged; **T3**: decision, configuration, verification | No | shared data trust | tracker release gate | D-B; signed-release tests |
+| A2-07 backup/transfer | OPEN; T3 | unchanged; **T3**: decision, configuration, verification *(Update 2026-12-04: decision made, Option A; configuration implemented; verification OPEN)* | No | shared data trust | tracker release gate | ~~D-B~~ (decided 2026-12-04); signed-release tests |
 | D-RL4 / RL-4 | HOLD; decision before T3 | unchanged: **HOLD** | No | shared data correctness | R8.1 record | founder option 1 or 2 |
 | STO-1 | OPEN; six-language listing at T3 | **English** listing at T3; each other language at its `L-UPD` | Partly (non-English listings) | language-specific part only | Amendment 4 | D-S (English wording) |
 | AUD-1 | NOT STARTED; T3 (six-language candidate) | **T3**, on the English release candidate | No | release assurance | release gate; Amendment 4 | positive bounded audit on one SHA |
@@ -699,7 +729,7 @@ Priority is not order; see §6.
 | SAF-1 (verify) | Each external build's content, gating and safety wording = what the review cleared | — | FROZEN Safety gate | P0 | safety | the decisions above | verified per external build (T1 pilots outside the team, T2) | — | per build | T2 |
 | SAF-1 (record) | Formal release-gate record of the review and its verification; documents them, never substitutes for them | — | release gate | P1 | release assurance | the review and verification | signed record | — | yes | T3 |
 | G-07 | Safety proportionality review (standard for SAF-1; the founder's concern about disproportionate restriction) | review strategy approved 2026-11-12 (D-SAF-1); preliminary analyses completed; formal per-activity clearance reviews pending; no activity cleared | founder (2026-11-11; 2026-11-12) | **P0** | avoids over- and under-restriction; depth | — | per-activity risk assessment of the 4 gated activities against their live comparables, one standard; no ungating without SAF-1 | **D-SAF-1, D-SAF-2** | yes | T2 (via the copy freeze) |
-| A2-07 | Backup and transfer | not decided | tracker | P1 | data trust | SIG-1, signed release | per tracker gate | **D-B** | yes | T3 |
+| A2-07 | Backup and transfer | not decided *(2026-12-04: decided, Option A; configuration implemented; device verification OPEN)* | tracker | P1 | data trust | SIG-1, signed release | per tracker gate | **D-B** | yes | T3 |
 | RL-4 | Timestamp disposition | accepted limitation | R8.1 record | P1 (decide early: affects export) | edge-case correctness | — | decision recorded; implemented if option 1 | **D-RL4** | yes | T3 |
 | BIL-2 | Full lifecycle | not proven | tracker | P1 | revenue, support | BIL-1 | evidence per case | — | yes | T3 |
 | STO-1 | **English** listing, slogan, ASO *(until 2026-11-24: six-language listing; each other language's listing is `L-UPD`)* | none | tracker; Amendment 4 | P1 | acquisition | English copy; **D-S** (English wording) | English listing approved | **D-S** | yes | T3 |
@@ -847,7 +877,7 @@ This roadmap is kept unchanged as history. It is not operative.
 | D-SAF-1 | Safety reviewer and scope, including the G-07 proportionality standard. **DECIDED 2026-11-12:** the risk-based review strategy (G-07 *Reviewer route*); scope as G-07; no clearance | Stage 1 |
 | D-SAF-2 | Per-activity clearance outcome (clear / clear with wording / keep gated / retire) for the 4 gated activities and their live comparables | **before the English copy freeze** (Stage 2) |
 | D-RL4 | RL-4 option 1 (UTC or offset + versioned export) or option 2 (accept) | Stage 1 (it affects the export format) |
-| D-B | A2-07 backup and transfer behaviour | Stage 5 |
+| D-B | A2-07 backup and transfer behaviour. **DECIDED 2026-12-04: Option A.** Exclude THIRTY application data from automatic Android cloud backup and device transfer. No automatic migration or restoration | Stage 5 |
 | D-C-1 | Price and cadence for the test products | BIL-1 |
 | D-C-2 / D-C-3 | Trial or introductory offer; annual; regional pricing | before T3 |
 | D-S | Slogan and tagline across languages. The Brand Book holds the flagship slogan; the Product Family Strategy §D defers specialist-app slogans. *Split by Amendment 4 (2026-11-24):* **D-S (EN)**, the approved English store wording, slogan and tagline, is needed for STO-1 at T3. **D-S (locale)**, each language's local slogan, terminology and glossary (with D-L-3), is decided when that language is scoped (`L-UPD`) | STO-1 (EN); `L-UPD` (locale) |

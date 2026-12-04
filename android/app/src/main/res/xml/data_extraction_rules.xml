@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A2-07 — founder decision 2026-12-04, Option A: THIRTY's local data is
+     not carried off the device by Android's own backup and transfer
+     facilities. Read on Android 12 (API 31) and later; Android 11 and
+     earlier read backup_rules.xml instead.
+
+     Each section names every storage domain the platform recognises and
+     excludes it whole (path "." is the domain's own directory, so the
+     exclusion covers everything beneath it). Nothing is included. A
+     section that is left out is NOT a denial: the platform then treats
+     that mode as fully enabled, so each mode is spelled out here.
+
+     The platform walks each domain separately, so excluding "root" alone
+     would not cover "file", "database" or "sharedpref"; every domain is
+     listed. getCacheDir(), getCodeCacheDir() and getNoBackupFilesDir() are
+     never backed up by the platform in any case. -->
+<data-extraction-rules>
+    <!-- Cloud backup and restore (for example Google's backup of the
+         user's apps). -->
+    <cloud-backup>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </cloud-backup>
+    <!-- Device-to-device transfer when the user sets up a new Android
+         phone. For an app targeting Android 12 or later the platform does
+         not honour android:allowBackup="false" for this mode, so these
+         rules are what keep THIRTY's data on the old phone. -->
+    <device-transfer>
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </device-transfer>
+    <!-- Cross-platform transfer to iOS (Android 16 QPR2, API 36.1, and
+         later; earlier releases ignore this section). THIRTY has no iOS
+         app, so no platform-specific-params element is given: there is no
+         app on the other side to match. Every domain is still excluded,
+         so nothing would be offered if the platform ever treated THIRTY
+         as eligible. -->
+    <cross-platform-transfer platform="ios">
+        <exclude domain="root" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="external" path="." />
+        <exclude domain="device_root" path="." />
+        <exclude domain="device_file" path="." />
+        <exclude domain="device_database" path="." />
+        <exclude domain="device_sharedpref" path="." />
+    </cross-platform-transfer>
+</data-extraction-rules>
