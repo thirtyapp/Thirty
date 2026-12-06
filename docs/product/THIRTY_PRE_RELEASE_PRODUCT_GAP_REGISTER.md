@@ -15,6 +15,9 @@
   - **The five other languages** (fr, nl, es-ES, de, it) are deferred to separately governed language updates (`L-UPD`). They are not cancelled, and they are indexed in the [Future Opportunities Register](../strategy/THIRTY_FUTURE_OPPORTUNITIES_REGISTER.md) (LANG-01…07).
   - **Not changed:** no non-language gate is removed or demoted. The 2026-11-12 decision records stay exactly as they were recorded, each with a dated Amendment 4 note beside it.
   - **Rationale:** [THIRTY_ENGLISH_FIRST_RELEASE_SCOPE_AMENDMENT_2026-11-24.md](THIRTY_ENGLISH_FIRST_RELEASE_SCOPE_AMENDMENT_2026-11-24.md).
+- **Amended 2026-12-06 (founder decisions D-SAF-1b, D-SAF-2 T2 dispositions, D-CD-1 Option A and D-PACED-1 P-0; [V2 Contract Amendment 5](PRODUCT_V2_CONTRACT.md#status)).**
+  - **Sections changed:** CD-1, G-07, §4 (new status block "SAF-1 / CD-1 / Paced founder decisions, 2026-12-06"), §4a, §5, §6.1 and §7, by dated notes. Earlier entries stay as recorded.
+  - **Not changed:** no release gate is closed by these decisions except where the block says so; SAF-1 overall, PRV-1, PRV-2, STO-1 and every T2/T3 gate stay **OPEN**.
 
 **Authority and scope:**
 - This is the canonical *planning* register for what THIRTY still needs before a full-product Google Play pre-release and a commercial launch.
@@ -433,7 +436,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 
 **External catalogue (IMPL, `lib/features/home/application/activity_catalog.dart`):**
 - 21 activities: **16 live**, **4 `safetyReviewPending`** (Stairs or a slope, Movement snack, Counted breathing, Slow breathing pause), **1 retired** (Standing breath reset). *(Update 2026-12-06, local implementation candidate: 17 live and 3 `safetyReviewPending`; Movement snack is conditionally cleared, pending independent acceptance and per-external-build verification.)*
-- **Paced mode:** every Paced activity is gated or retired, so **Paced is never offered in an external build**, although the contract lists three modes.
+- **Paced mode:** every Paced activity is gated or retired, so **Paced is never offered in an external build**, although the contract lists three modes. *(Update 2026-12-06: founder decision D-PACED-1, P-0, recorded as V2 Contract Amendment 5: the initial English T2/T3 may contain no offerable Paced activity; the mode, its standards and the safety gate stay.)*
 
 **Free coverage, live activities that fit each time** (P = primary, S = secondary; IMPL; minimum minutes):
 
@@ -459,7 +462,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 - **Ordering consequence:** any content added after the voice production and copy freeze multiplies cost: English recordings now, and every later language. **The content-depth decision must come before the English copy freeze, which is also the voice-script freeze.** This rule is unchanged by Amendment 4.
 
 **Gate:**
-- **Decision D-CD-1, before the copy freeze:** accept the current depth for T2, or require more (via SAF-1 and/or optional additions).
+- **Decision D-CD-1, before the copy freeze:** accept the current depth for T2, or require more (via SAF-1 and/or optional additions). *(Update 2026-12-06: **DECIDED, Option A**: FOUNDER-APPROVED — ACCEPT CURRENT CONTENT DEPTH FOR ENGLISH T2, WITH DOCUMENTED LIMITATIONS, and a mandatory pre-T3 reassessment on T2 evidence. See "SAF-1 / CD-1 / Paced founder decisions, 2026-12-06" in §4.)*
 - **Re-check after T2** on real-use evidence: feedback response, repeat and replacement rates, and early retention.
 
 ### G-07: Safety proportionality review (PROPOSED pre-release product-safety assessment)
@@ -506,7 +509,8 @@ The full table is §4. Statuses there are verified against the records; old acce
     - An Open redesign of Counted breathing, without an imposed rhythm, is to be investigated. No implementation is authorized.
     - Slow breathing pause stays gated.
     - The Standing breath reset stays retired.
-    - Whether Paced is available at commercial launch stays **OPEN**.
+    - Whether Paced is available at commercial launch stays **OPEN**. *(Update 2026-12-06: decided for the initial English T2/T3 by D-PACED-1, P-0; V2 Contract Amendment 5.)*
+    - *(Update 2026-12-06: the founder decided the D-SAF-2 T2 dispositions for every activity above and for the live content: Stairs or a slope and Slow breathing pause KEEP GATED; Counted breathing KEEP GATED through T2; Standing breath reset RETIRED. See "SAF-1 / CD-1 / Paced founder decisions, 2026-12-06" in §4.)*
   - **Regulatory position (provisional, not a statement of compliance):**
     - THIRTY is treated as a non-medical wellbeing app, subject to claim verification across all channels.
     - The GPSR duties (internal risk analysis, technical file) are applied conservatively while their application to stand-alone software, and Belgian law, remain uncertain.
@@ -610,7 +614,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 | PRV-1 | Privacy policy, GDPR basis (including the GDPR Art. 9 classification carried from G-07; see MEA-1), support contact, in-app links | **OPEN.** None exists (`you_about_card.dart`) | tracker Phase E | — | **required** | required |
 | PRV-2 | Play Data Safety + foreground-service declaration (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, with video evidence) | **OPEN** | tracker Phase E | — | **required** (Play Console enforces declarations before a release can roll out; confirm per track) | required |
 | MEA-1 | Consent-gated V2 measurement + A2-06 server side | **OPEN** (the in-app copy is done) | tracker Phase E; §3 | — | **required** | required |
-| SAF-1 | Safety review of live breathing and exertion content, and of any gated activity proposed (with the G-07 proportionality standard) | **OPEN.** Gated content stays gated until cleared *(Update 2026-12-06: Movement snack conditionally cleared (D-SAF-2) and implemented locally; SAF-1 overall stays OPEN. See "SAF-1 / Movement snack status, 2026-12-06" below this table)* | FROZEN Safety gate; release gate | — | **clearance decisions that affect launch content: completed review + founder approval before the English copy freeze** (so before T2); uncleared content stays gated; each external build verified against the review | formal record **required** (documents the review and verification; never substitutes for them) |
+| SAF-1 | Safety review of live breathing and exertion content, and of any gated activity proposed (with the G-07 proportionality standard) | **OPEN.** Gated content stays gated until cleared *(Update 2026-12-06: Movement snack conditionally cleared (D-SAF-2) and implemented locally; SAF-1 overall stays OPEN. See "SAF-1 / Movement snack status, 2026-12-06" below this table. Later on 2026-12-06: the T2 content dispositions and the audience were decided; SAF-1 overall stays OPEN. See "SAF-1 / CD-1 / Paced founder decisions, 2026-12-06")* | FROZEN Safety gate; release gate | — | **clearance decisions that affect launch content: completed review + founder approval before the English copy freeze** (so before T2); uncleared content stays gated; each external build verified against the review | formal record **required** (documents the review and verification; never substitutes for them) |
 | A2-07 | Android backup and device transfer: decision, configuration (`dataExtractionRules`), test on the signed release | **OPEN.** Only `allowBackup="false"` *(Update 2026-12-04: decided, Option A; configuration implemented; release-gate verification OPEN. See "A2-07 status, 2026-12-04" below this table)* | tracker release gate (R6b) | — | not required (tracker: closed tests may proceed) | **required** |
 | SEC-1 | Premium security & local device migration review | **REGISTERED, NOT STARTED** | tracker 2026-11-01 | — | recommended before T2 for APK tampering and QA-override removal | **required** |
 | RL-4 | Offset-free timestamps: founder chooses option 1 or 2 | **ACCEPTED limitation;** the pre-commercial decision is owed | `artifacts/r8_1_consolidated_remediation_2026-11-05/LIMITATION_RL4_OFFSET_FREE_TIMESTAMPS.md` | — | decision before the export-format freeze (L-ID) | **required** |
@@ -672,8 +676,74 @@ The full table is §4. Statuses there are verified against the records; old acce
   - **per-external-build verification** (shipped content, gating and safety wording exactly as cleared);
   - **physical-device TalkBack and large-text checks** of the changed screens (automated semantics and 2× text checks pass);
   - **SAF-1 overall** (the three gated activities, the formal record);
-  - **D-SAF-1b** (the audience the records assume), separately;
-  - **CD-1**, a separate founder acceptance decision.
+  - **D-SAF-1b** (the audience the records assume), separately; *(decided later on 2026-12-06; see the next block)*
+  - **CD-1**, a separate founder acceptance decision. *(decided later on 2026-12-06, Option A for T2; see the next block)*
+
+**SAF-1 / CD-1 / Paced founder decisions, 2026-12-06** (documentation recorded on top of `1ce4ba3b`; the earlier rows and entries stay as history):
+- **Decision source:** the founder's explicit four-part approval of 2026-12-06 of the T2 decision dossier (`THIRTY_SAF1_G07_CD1_T2_DECISION_PACKAGE_2026-12-06`, outside the tree). Basis: the D-SAF-1 internal route. **None of this is a clinical certification, proof of zero risk or proof of regulatory compliance.**
+- **D-SAF-1b, intended audience: DECIDED.**
+  - **Adults aged 18 and over who independently choose to use THIRTY as a non-medical everyday wellbeing app, without supervision or health screening.** The safety assumption includes older adults and adults with health conditions they may not know about.
+  - Being 18 or over does not itself reduce fall or exertion risk. THIRTY does not verify users' ages and does not medically screen users. It does not diagnose, treat, cure or prevent any medical condition. Activity-specific preparation, step and stop wording remains essential.
+  - **Linked obligations (PRV-1, PRV-2, STO-1), to be prepared and verified for the English T2 candidate; not done by this decision:**
+    - the Google Play target age group and content declarations, consistent with 18+;
+    - the Health apps declaration, including what closed testing requires;
+    - an appropriate non-medical disclaimer in the store description;
+    - a reminder to consult a qualified health professional for medical advice;
+    - an accessible in-app reminder, separately authored and approved **before the English copy freeze**.
+  - No age-verification or health-screening flow is introduced.
+- **D-SAF-2, T2 content dispositions: DECIDED.**
+
+  | Content | Founder-approved disposition |
+  |---|---|
+  | `briskStepBurst` — Stairs or a slope | KEEP GATED |
+  | `restfulBreathingPause` — Slow breathing pause | KEEP GATED |
+  | `focusedBreathingCount` — Counted breathing | KEEP GATED through T2; a possible Open redesign is investigated after T2 only if real use justifies it |
+  | `activeMovementSnack` — Movement snack | The conditional clearance of 2026-12-06 is unchanged. It is not unconditional distribution approval |
+  | `energisingBreathReset` — Standing breath reset | RETIRED |
+  | L-W1 — A brisk walk | CLEAR AS IS for T2; no additional wording |
+  | L-W4 — Gentle stretch pause | CLEAR AS IS |
+  | The remaining reviewed live activities | CLEAR AS IS for T2, subject to the recorded residual risks and the per-build checks |
+  | The 38 existing Premium composer elements | CLEAR AS IS for T2, with the limitations below |
+
+  - **Premium residual risks, accepted by the founder for T2** under the documented internal assessment:
+    - `briskWalk` carries the talk-test intensity anchor ("at a pace you can still talk at"), but its source activity, A brisk walk, has no `safetyNote`.
+    - `activeJob` carries a comfortable-pace instruction ("at a pace that feels comfortable"), but not the Free L-W2 caution about lifting and carrying.
+    - The Premium `moveToMusic` element does not carry the Free L-W3 clear-space instruction.
+    - Elements have no safety note of their own, and no claim is made that every Premium element has one. A composed Circle shows the first `safetyNote` supplied by its parts' source activities, in the how-to sheet only and never spoken; when no source supplies one, it shows none.
+  - The optional `safetyNote` proposals for L-W1, L-W2 and L-W3 stay **deferred, not implemented**.
+  - No activity status, safety copy, composer behaviour or voice guidance is changed by this decision.
+- **SAF-1:** the content dispositions are founder-decided. **SAF-1 overall stays OPEN** until each applicable external build is verified and the formal T3 record exists. **Per-external-build checks, for every external build starting with the T2 candidate:**
+  - the exact source commit and build identity;
+  - a non-debug build, so the safety gate is closed;
+  - the approved safety wording, unchanged;
+  - S25 TalkBack and 200 % text checks of the changed screens;
+  - the integrity of the 180 bundled English guidance files and their manifest;
+  - a review that no medical claim, and no Paced or paced-breathing promise, is made;
+  - a dated per-build SAF-1 evidence note.
+- **D-CD-1: DECIDED. FOUNDER-APPROVED — ACCEPT CURRENT CONTENT DEPTH FOR ENGLISH T2, WITH DOCUMENTED LIMITATIONS.**
+  - **Scope:** the 17 live Free activities; the three gated and one retired activity stay unavailable; the existing Premium Personal Guided Circle composer, Plans, Insights and the frozen 180-file English guidance pack. No additional activity, element, Plan, Insight or voice recording is authorized. Under D-PACED-1, no offerable Paced activity is required for the initial T2.
+  - **Limitations, as measured and reported** (accepted 2026-12-06 implementation evidence and the 2026-11-26 package; daily same-cell simulations):
+    - More Energy ≈10: primary-fit days 45 → 59 of 60;
+    - Clearer Head ≈10: 32 of 60 primary-fit days;
+    - Free repetition starts around days 3–6;
+    - Premium structural saturation around day 30 in three scenarios (More Energy ≈10, More Energy up to 30, Gentler Pace ≈10);
+    - SIM 3: after a single "Not useful", Move to music returns on day 93 rather than day 18, consistent with the engine's 90-day evidence window in that scenario;
+    - no stalled or fallback sessions in the accepted coverage simulations.
+  - **Simulated structure does not prove** retention, willingness to subscribe, perceived value or commercial profitability. No recommendation policy or recorded test outcome is changed.
+  - **Mandatory pre-T3 reassessment on actual T2 evidence**, within the approved consent and measurement rules: need and time use; feedback and replacement rates; early and month-two retention; Plan engagement; Insight engagement.
+  - New content after the English copy freeze needs its own authorization and re-review. **No automatic expansion.**
+  - D-CD-1 is decided for T2. It is not a permanent guarantee of commercial content adequacy.
+- **D-PACED-1: DECIDED, P-0.** Recorded as [V2 Contract Amendment 5](PRODUCT_V2_CONTRACT.md#status): the initial English T2 and T3 may contain no offerable Paced activity. The mode, its runtime and standards, and the safety gate stay. No Paced experience or paced breathing may be promised while none is offered.
+- **Decided or accepted:** D-SAF-1b; the D-SAF-2 T2 content dispositions; D-CD-1 Option A for T2; D-PACED-1 P-0; and, earlier the same day, the Movement snack implementation (`1ce4ba3b`), its independent acceptance and its independently verified fast-forward push.
+- **Still OPEN:**
+  - SAF-1 per-external-build checks and the formal T3 SAF-1 record;
+  - S25 TalkBack and 200 % text testing;
+  - PRV-1, PRV-2 and STO-1;
+  - English legal and compliance copy approval;
+  - T2 signed-candidate and device checks;
+  - real billing, measurement, consent and every other applicable T2 gate;
+  - the commercial-readiness and product-depth reassessment before T3.
+- **Not authorized:** T2 distribution, T3, or any commercial release.
 
 **Not reopened (accepted or resolved):**
 - the R8–R8.3.4.1 integrity findings (baseline FROZEN);
@@ -701,8 +771,8 @@ This table is a reconciliation aid. It does not replace §4 or §5.
 | G-04 Free/Premium value | OPEN (risks R-a…R-e); T2/T3 | unchanged; R-d becomes post-launch per language | No | shared | §2 G-04; Amendment 2 | founder release review gates (tracker) |
 | G-05 UX and design | OPEN; T2 | unchanged; longer-language layout moves to `L-UPD` | Partly (longer-language layout only) | language-specific part only | §2 G-05 | DEV-1 visual pass |
 | G-06 technical/commercial | OPEN; §4 | unchanged | No | shared | §4 | as in §4 |
-| CD-1 content depth | OPEN decision; before the copy freeze (T2 prerequisite) | unchanged: **before the English copy freeze** | No | shared | §2 CD-1 | D-CD-1 |
-| SAF-1 safety | OPEN; clearances before the copy freeze; verification per external build; record T3 | unchanged *(Update 2026-12-06: Movement snack conditionally cleared; SAF-1 overall OPEN)* | No | shared safety | FROZEN Safety gate | D-SAF-2; completed reviews |
+| CD-1 content depth | OPEN decision; before the copy freeze (T2 prerequisite) | unchanged: **before the English copy freeze** *(2026-12-06: DECIDED, Option A for T2; pre-T3 reassessment mandatory)* | No | shared | §2 CD-1 | D-CD-1 |
+| SAF-1 safety | OPEN; clearances before the copy freeze; verification per external build; record T3 | unchanged *(Update 2026-12-06: Movement snack conditionally cleared; later the same day, T2 content dispositions and D-SAF-1b decided; SAF-1 overall OPEN)* | No | shared safety | FROZEN Safety gate | D-SAF-2; completed reviews |
 | G-07 proportional review | strategy approved; reviews pending | unchanged; mandatory | No | shared safety | §2 G-07 | per-activity records |
 | BIL-1 real billing | OPEN; T2 | unchanged; **T2** | No | shared commercial | ADR-017 | Play + RevenueCat on a signed build |
 | BIL-2 lifecycle | OPEN; T3 | unchanged; **T3** | No | shared commercial | tracker Phase E | evidence per case |
@@ -736,7 +806,7 @@ Priority is not order; see §6.
 | ID | Gap | Current state | Authority | Pri | Impact (user / business) | Depends on | Acceptance | Founder decision | Parallel? | Blocks |
 |---|---|---|---|---|---|---|---|---|---|---|
 | GOV-1 | Tracker and register reconciled | tracker stale after R8 | CLAUDE.md §0 | P0 | planning integrity | approval of this register | tracker states the live baseline and links the register | approve | yes | T2 |
-| CD-1 | Content-depth acceptance | 16 live; Paced absent; More Energy WEAK | contract Catalogue (optional additions); founder | P0 (decision) | first-session and month-2 value / retention, churn | SAF-1 scope; before the copy freeze | decision recorded; any additions approved and in the catalogue before translation | **D-CD-1** | yes | T2 (decision) |
+| CD-1 | Content-depth acceptance | 16 live; Paced absent; More Energy WEAK *(2026-12-06: 17 live; D-CD-1 DECIDED, Option A for T2; Paced absence decided by D-PACED-1)* | contract Catalogue (optional additions); founder | P0 (decision) | first-session and month-2 value / retention, churn | SAF-1 scope; before the copy freeze | decision recorded; any additions approved and in the catalogue before translation | **D-CD-1** | yes | T2 (decision) |
 | G-01 | Onboarding journey | name question only | onboarding-principles; ADR-006/007; founder | P0 | activation, trust / conversion funnel | D-ON-1/2; L-INF for copy | §2 G-01 acceptance 1–6 | **D-ON-1, D-ON-2** | design yes; build after L-INF | T2 |
 | L-INF | Localization infrastructure | English slice implemented (L-INF, 2026-11-12); further guards before the English copy freeze | founder; ADR-025 | P0 | prerequisite for all localized copy | D-L-1 (decided) | guard green; fallback; locale formats | — | yes, first | T2 |
 | L-EN | **English copy coverage** *(row added 2026-11-24)*: extraction of every user-facing literal into the English ARB, English accessibility, notification and native copy, English copy review, English copy freeze | 24 ARB messages at `d8cd6765`; extraction incomplete; Batch 9 not authorized | Amendment 3 (no hard-coded text); Amendment 4 | **P0** | launch quality; the freeze that gates voice scripts | L-INF; CD-1; SAF-1 content decisions; G-01 copy | zero unapproved hard-coded user-facing text (guards global fail); English copy approved | content decisions before the freeze | per surface | T2 |
@@ -750,10 +820,10 @@ Priority is not order; see §6.
 | PRV-1/2 | Privacy policy, support, Data Safety, foreground-service declaration | none | tracker Phase E | P0 | trust, store compliance | MEA-1 definition | published URLs; console forms match the code | **D-P-1** controller and support channel | yes | T2 |
 | DEV-1 (T2) | Signed release-candidate device pass | partial | tracker | P0 | quality | all P0 build items | S25 + one other device: TalkBack, 200 %, kill, offline, background voice | — | at the end | T2 |
 | SEC-1 | Premium security & migration review (T2 subset: QA-override removal, APK tampering) | not started | tracker | P0 subset / P1 full | revenue protection | BIL-1 | review report; findings fixed or accepted | — | yes | T2 subset; T3 |
-| SAF-1 | Safety review: the content-affecting clearance decisions | not started | FROZEN | **P0** (before the copy freeze) | safety, trust; depth, retention | the D-SAF-1 reviewer route (internal by default; outside expertise on a G-07 escalation trigger); G-07 standard | each activity cleared, cleared with wording, kept gated or retired; founder-approved | **D-SAF-1** reviewer and scope; **D-SAF-2** per-activity outcomes | **start first** | T2 (via the copy freeze) |
+| SAF-1 | Safety review: the content-affecting clearance decisions | not started *(2026-12-06: the T2 content dispositions are founder-decided; per-build verification and the formal record OPEN)* | FROZEN | **P0** (before the copy freeze) | safety, trust; depth, retention | the D-SAF-1 reviewer route (internal by default; outside expertise on a G-07 escalation trigger); G-07 standard | each activity cleared, cleared with wording, kept gated or retired; founder-approved | **D-SAF-1** reviewer and scope; **D-SAF-2** per-activity outcomes | **start first** | T2 (via the copy freeze) |
 | SAF-1 (verify) | Each external build's content, gating and safety wording = what the review cleared | — | FROZEN Safety gate | P0 | safety | the decisions above | verified per external build (T1 pilots outside the team, T2) | — | per build | T2 |
 | SAF-1 (record) | Formal release-gate record of the review and its verification; documents them, never substitutes for them | — | release gate | P1 | release assurance | the review and verification | signed record | — | yes | T3 |
-| G-07 | Safety proportionality review (standard for SAF-1; the founder's concern about disproportionate restriction) | review strategy approved 2026-11-12 (D-SAF-1); preliminary analyses completed; formal per-activity clearance reviews pending; no activity cleared *(2026-12-06: Movement snack conditionally cleared, D-SAF-2; the other three still pending)* | founder (2026-11-11; 2026-11-12) | **P0** | avoids over- and under-restriction; depth | — | per-activity risk assessment of the 4 gated activities against their live comparables, one standard; no ungating without SAF-1 | **D-SAF-1, D-SAF-2** | yes | T2 (via the copy freeze) |
+| G-07 | Safety proportionality review (standard for SAF-1; the founder's concern about disproportionate restriction) | review strategy approved 2026-11-12 (D-SAF-1); preliminary analyses completed; formal per-activity clearance reviews pending; no activity cleared *(2026-12-06: Movement snack conditionally cleared, D-SAF-2; the other three still pending. Later the same day: the T2 dispositions were decided, and the other three stay gated or retired)* | founder (2026-11-11; 2026-11-12) | **P0** | avoids over- and under-restriction; depth | — | per-activity risk assessment of the 4 gated activities against their live comparables, one standard; no ungating without SAF-1 | **D-SAF-1, D-SAF-2** | yes | T2 (via the copy freeze) |
 | A2-07 | Backup and transfer | not decided *(2026-12-04: decided, Option A; configuration implemented; device verification OPEN)* | tracker | P1 | data trust | SIG-1, signed release | per tracker gate | **D-B** | yes | T3 |
 | RL-4 | Timestamp disposition | accepted limitation | R8.1 record | P1 (decide early: affects export) | edge-case correctness | — | decision recorded; implemented if option 1 | **D-RL4** | yes | T3 |
 | BIL-2 | Full lifecycle | not proven | tracker | P1 | revenue, support | BIL-1 | evidence per case | — | yes | T3 |
@@ -785,7 +855,7 @@ No stage has a date, and no current blocker is implied to be resolved. Founder d
 
 **Stage 0: governance and mandatory founder decisions.** Not code.
 - Amendment 4 recorded. Its independent acceptance is pending.
-- Decide D-ON-1/2, D-CD-1, D-SAF-2, D-M-1, D-P-1, D-RL4, D-C-1 and D-S (English wording).
+- Decide D-ON-1/2, D-CD-1, D-SAF-2, D-M-1, D-P-1, D-RL4, D-C-1 and D-S (English wording). *(2026-12-06: D-CD-1 and the D-SAF-2 T2 dispositions are decided, together with D-SAF-1b and D-PACED-1.)*
 
 **Stage 1: foundations, in parallel:**
 
@@ -877,6 +947,7 @@ This roadmap is kept unchanged as history. It is not operative.
 - **Changed on 2026-11-24:** D-EN-1 (Amendment 4) changes only the initial release's language scheduling.
 - **Still operative:** every 2026-11-12 rule except Q-1's six-language T2 scope. Q-1's native-quality rule now applies to each further language before it ships.
 - **Postponed to each language's `L-UPD`:** D-L-3, D-L-4, D-V-1, D-V-2, D-V-4, D-V-5 and the non-English part of D-S.
+- **Decided on 2026-12-06:** D-SAF-2 for Movement snack, then the D-SAF-2 T2 dispositions; D-SAF-1b; D-CD-1 (Option A for T2); D-PACED-1 (P-0, V2 Contract Amendment 5).
 - **Still open:** every decision not marked DECIDED.
 
 | ID | Decision | Needed before |
@@ -891,7 +962,7 @@ This roadmap is kept unchanged as history. It is not operative.
 | D-L-4 | Native reviewers per language (who, budget) | Stage 3 *(from 2026-11-24: that language's `L-UPD`)* |
 | D-L-5 | Accept ADR-026 (origin and locale metadata; legacy shown as saved). **DECIDED 2026-11-12 in part:** Part A (export-neutral, non-migrating principles) approved; Part B on HOLD: persisted `sourceLocale` (D-L-5c), journal schema 3 and export envelope, pending D-RL4 and an explicit export-format decision. *Unchanged by Amendment 4: Part B HOLD; G-5C active.* | Stage 1 *(D-L-5c: before any non-English build against a real store)* |
 | D-L-6 … D-L-9 | ADR-025 sub-decisions: Spanish outside Spain (D-L-6), date style (D-L-7), the running-Circle language (D-L-8, **OPEN**), Android `LocaleManager` mirroring (D-L-9). Pending *(row added 2026-11-24; the decisions themselves are unchanged)* | D-L-7: before date extraction. D-L-6, D-L-8, D-L-9: before the first further language (`L-UPD`) |
-| D-CD-1 | Content depth for T2: accept as is, or require additions or SAF-1 outcomes first | before the copy freeze |
+| D-CD-1 | Content depth for T2: accept as is, or require additions or SAF-1 outcomes first. **DECIDED 2026-12-06: Option A** — accept the current content depth for English T2, with documented limitations and a mandatory pre-T3 reassessment on T2 evidence | before the copy freeze |
 | D-V-1 | Voice option A / B / C (recommended B; **not approved**) | Stage 2 *(from 2026-11-24: the first further language's `L-UPD`; the English voices are fixed)* |
 | D-V-2 | Persona model: same names with per-language renditions, or per-language names | Stage 3 *(from 2026-11-24: `L-UPD`)* |
 | D-V-3 | Mismatch and legacy rule (one spoken language per session; D-A (a)). **DECIDED 2026-11-12:** no mismatched spoken language and no substitute voice; a legacy or unverified Circle is voiced only on a byte-exact match with the recordings of its established language, otherwise unvoiced (ADR-026 A-5) | Stage 2 |
@@ -900,7 +971,9 @@ This roadmap is kept unchanged as history. It is not operative.
 | D-M-1 | Event set, identity, retention, hosting (draft ADR-028) | Stage 1 |
 | D-P-1 | Data controller details, support channel, privacy policy owner | Stage 1 |
 | D-SAF-1 | Safety reviewer and scope, including the G-07 proportionality standard. **DECIDED 2026-11-12:** the risk-based review strategy (G-07 *Reviewer route*); scope as G-07; no clearance | Stage 1 |
-| D-SAF-2 | Per-activity clearance outcome (clear / clear with wording / keep gated / retire) for the 4 gated activities and their live comparables. **Movement snack DECIDED 2026-12-06: CONDITIONAL CLEAR WITH APPROVED CONTENT CORRECTIONS** (C1–C9, C5 amended); L-W2 and L-W3 approved. Stairs or a slope, Counted breathing and Slow breathing pause: OPEN | **before the English copy freeze** (Stage 2) |
+| D-SAF-2 | Per-activity clearance outcome (clear / clear with wording / keep gated / retire) for the 4 gated activities and their live comparables. **Movement snack DECIDED 2026-12-06: CONDITIONAL CLEAR WITH APPROVED CONTENT CORRECTIONS** (C1–C9, C5 amended); L-W2 and L-W3 approved. Stairs or a slope, Counted breathing and Slow breathing pause: OPEN **T2 dispositions DECIDED later on 2026-12-06:** Stairs or a slope and Slow breathing pause KEEP GATED; Counted breathing KEEP GATED through T2; Standing breath reset RETIRED; L-W1, L-W4, the remaining live activities and the 38 Premium elements CLEAR AS IS for T2, with recorded residual risks | **before the English copy freeze** (Stage 2) |
+| D-SAF-1b | The audience the safety records assume. **DECIDED 2026-12-06:** adults aged 18 and over who independently choose to use THIRTY as a non-medical everyday wellbeing app, without supervision or health screening; obligations under PRV-1, PRV-2 and STO-1 | before the English copy freeze |
+| D-PACED-1 | Paced availability at the initial release. **DECIDED 2026-12-06: P-0** (V2 Contract Amendment 5): the initial English T2/T3 may contain no offerable Paced activity; the mode and its standards stay | before the English copy freeze |
 | D-RL4 | RL-4 option 1 (UTC or offset + versioned export) or option 2 (accept) | Stage 1 (it affects the export format) |
 | D-B | A2-07 backup and transfer behaviour. **DECIDED 2026-12-04: Option A.** Exclude THIRTY application data from automatic Android cloud backup and device transfer. No automatic migration or restoration | Stage 5 |
 | D-C-1 | Price and cadence for the test products | BIL-1 |

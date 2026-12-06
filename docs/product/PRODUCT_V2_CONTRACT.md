@@ -11,6 +11,21 @@
 
 Where any older THIRTY document conflicts with this contract, **this contract is authoritative** (see [Authority](#authority)).
 
+> **Amendment 5 — D-PACED-1: Paced availability at the initial English release (founder decision 2026-12-06).**
+>
+> **D-PACED-1 — Paced availability at the initial English release (founder decision, 2026-12-06).** Paced remains one of THIRTY's three approved Circle modes. Its existing runtime, background-pause behaviour, reduced-motion alternative and frozen content standards remain part of the product. Offering a Paced activity always requires safe, reviewed pacing parameters and the separate SAF-1 safety clearance. The initial English T2 closed test and T3 commercial release are permitted to contain no offerable Paced activity. While none is offered, the app, onboarding, Premium offer and store listing must not promise a Paced experience or paced breathing. Any later activation requires an explicit content decision and its applicable safety, accessibility, copy and release checks. Where an imposed breathing rhythm is proposed, its parameters require an appropriate qualified external clinician under D-SAF-1. This amendment narrows only the interpretation of initial-release Paced availability; it neither removes the Paced mode nor relaxes the remaining Free/Premium or release requirements.
+>
+> - **Option chosen:** P-0 (no offerable Paced activity at the initial English T2 and T3; the capability, content standards and safety gate are kept). Analysis: the 2026-11-26 SAF-1 / G-07 / CD-1 decision package, file 06.
+> - **Precedence (narrow).** Amendment 5 prevails over the provisions below **only** on one question: whether the initial English T2 and T3 must contain an offerable Paced activity. On every other point each provision keeps its meaning, and each carries a dated pointer to this amendment:
+>   1. **Free V2 contract**, "The Circle runs in one of three modes (Open / Guided Steps / Paced)": still true of the product. At the initial release every offered activity runs as Open or Guided Steps; a Paced activity runs Paced only once it has a reviewed pattern and SAF-1 clearance.
+>   2. **FREE**, "Circle guidance in all three modes": Free receives the guidance of whichever mode an offered activity has. At the initial release that is Open and Guided Steps. If a Paced activity is later cleared and offered, its guidance is Free.
+>   3. **Content contract**, the Paced minimum ("Safe, reviewed pacing parameters; setup; duration; stop and safety guidance; a reduced-motion equivalent"): unchanged; it governs any Paced activity ever offered.
+>   4. **Circle V2 contract**, the Paced runtime semantics (bounded duration, controlled visual pacing, reduced-motion text alternative, pausing in the background, "Only reviewed content"): unchanged and kept in the product.
+>   5. **Frozen product rules**, "the three modes and their content standards": unchanged. No mode is removed.
+>   6. **Amendment 4**, T2 "carrying the full Free and Premium contract" and "Nothing is removed from the launch product": a T2 or T3 without an offerable Paced activity still carries the full contract as clarified here. This is a recorded founder decision, not a silent feature removal. Amendment 4 is otherwise unchanged.
+> - **Not changed:** the Safety gate; SAF-1 and G-07; D-SAF-1 and its escalation criteria; the gated or retired status of every Paced activity (Counted breathing and Slow breathing pause gated; Standing breath reset retired); the English-first scope and the later-language obligations of Amendment 4.
+> - **Not prohibited:** a separately reviewed and approved Paced activity may become available later, under its own content decision and checks.
+
 > **Amendment 4 — English-first initial release and deferred multilingual expansion (founder decision 2026-11-24).**
 >
 > The founder approved an English-first release strategy. It changes the order of delivery. It does **not** reduce the approved product's completeness, safety, quality or commercial obligations. This amendment is the operative rule. The decision record [THIRTY_ENGLISH_FIRST_RELEASE_SCOPE_AMENDMENT_2026-11-24.md](THIRTY_ENGLISH_FIRST_RELEASE_SCOPE_AMENDMENT_2026-11-24.md) holds the rationale and traceability; it adds no rule and does not compete with this text. Approval of this amendment is not implementation.
@@ -34,14 +49,14 @@ Where any older THIRTY document conflicts with this contract, **this contract is
 > - **Test tiers.** The existing taxonomy stays; there is **no T4**.
 >   - **T0, engineering testing:** automated tests, developer builds, emulator, QA and device smoke tests. Passing T0 is never, on its own, evidence of release readiness.
 >   - **T1, controlled pilots:** bounded signed tests of a specific feature or condition. A billing, onboarding or other pilot is **never** a substitute for the complete product's T2.
->   - **T2, full-product Google Play pre-release:** a complete approved **English** release candidate, carrying the full Free and Premium contract, tested through Google Play's appropriate closed-testing process. Every applicable T2 gate stays mandatory: functional, safety, privacy, billing, accessibility, English audio, consent, analytics, security and device verification.
+>   - **T2, full-product Google Play pre-release:** a complete approved **English** release candidate, carrying the full Free and Premium contract, tested through Google Play's appropriate closed-testing process. *(2026-12-06: on Paced availability at the initial release, see Amendment 5, D-PACED-1.)* Every applicable T2 gate stays mandatory: functional, safety, privacy, billing, accessibility, English audio, consent, analytics, security and device verification.
 >   - **T3, first public commercial release:** the English product, only after:
 >     - successful T2 evidence;
 >     - every remaining commercial and release gate;
 >     - a successful final independent release audit (AUD-1, on the English release candidate);
 >     - explicit founder authorization.
 >   - **Future language updates (`L-UPD`):** a separately governed post-launch rollout stream, **not a test tier**. Each language has its own release brief, gates, implementation approval and final acceptance.
-> - **Nothing is removed from the launch product.** English-first keeps:
+> - **Nothing is removed from the launch product.** *(2026-12-06: initial-release Paced availability is clarified by Amendment 5, D-PACED-1; the Paced mode is not removed.)* English-first keeps:
 >   - Free: the core Circle experience, user-owned kept Circles, History and the calendar, export and Delete, Memory and the existing accessibility;
 >   - Premium: the Personal Guided Circle, the three Circle Plans, the six evidence-aware Insight families and the approved Premium voice guidance (the 180 bundled English files: the frozen 172 plus 8 framing files);
 >   - lapse and resume with retained ownership;
@@ -184,7 +199,7 @@ TODAY NEED + TIME + LOCAL EXPLICIT EVIDENCE + ACTIVITY FIT + RECENCY / VARIETY
 - The user states today's **need** — More Energy, Clearer Head or Gentler Pace — and a **time window**.
 - THIRTY offers **one** activity, chosen locally and deterministically. It weighs multi-direction fit, time fit, the user's explicit evidence, recency, variety and today's constraint.
 - **Not this one today:** one bounded replacement per day (see [below](#not-this-one-today)).
-- The Circle runs in one of three modes (Open / Guided Steps / Paced), at the activity's natural length of up to about 30 minutes, with the guidance it needs.
+- The Circle runs in one of three modes (Open / Guided Steps / Paced), at the activity's natural length of up to about 30 minutes, with the guidance it needs. *(2026-12-06: the initial English T2/T3 may offer no Paced activity; see Amendment 5, D-PACED-1.)*
 - **Close** brings a calm completion moment with **inline feedback**, and the effect of that feedback is acknowledged.
 - Feedback **changes later recommendations** — bounded, decaying, never an inferred permanent ban.
 - Truthful recommendation reasons appear only when evidence supports them.
@@ -211,7 +226,7 @@ This table supersedes the 2026-10-08 boundary table and the Premium column of Am
 
 ### FREE
 - Today: Engine V2's one activity, its normal recommendation, feedback and learning, reasons, time fit, and Not this one today.
-- Circle guidance in all three modes.
+- Circle guidance in all three modes. *(2026-12-06: the guidance of each offered activity's mode; at the initial English T2/T3 no Paced activity need be offered. See Amendment 5, D-PACED-1.)*
 - Memory and all its controls.
 - History: the list, the calendar and record detail.
 - Export and delete; reminders; Worlds.
@@ -287,7 +302,7 @@ Every activity must read as a designed experience. The V1 pattern of title + for
 |---|---|
 | **Open** | Meaningful title; human reason; natural duration; first action; preparation if needed; optional in-session suggestions; ending line; lighter or shorter treatment where useful. |
 | **Guided Steps** | Everything in Open, plus 3–6 named steps, each with an instruction and timing or repetitions, a lighter step set, and safety wording where required. |
-| **Paced** | Safe, reviewed pacing parameters; setup; duration; stop and safety guidance; a reduced-motion equivalent. |
+| **Paced** | Safe, reviewed pacing parameters; setup; duration; stop and safety guidance; a reduced-motion equivalent. *(Unchanged by Amendment 5, D-PACED-1, 2026-12-06.)* |
 
 **Authoring workflow (founder decision 2):** Claude drafts content to this standard. The founder reviews and approves the user-facing experience. Claude never self-certifies health or safety content.
 
@@ -436,7 +451,7 @@ A Circle is **the activity-specific experience chosen for today**, not a generic
 
 - **Open.** A strong first action; optional how-to one tap away; a quiet session timed to the activity's length; a gentle end cue; continuing past the cue is fine.
 - **Guided Steps.** 3–6 bounded steps, one clear instruction at a time; an optional lighter variant; pause where needed; resumes correctly after backgrounding.
-- **Paced.** A bounded short duration with controlled visual pacing; a reduced-motion text alternative; safety-appropriate background behaviour (it pauses). Only reviewed content.
+- **Paced.** A bounded short duration with controlled visual pacing; a reduced-motion text alternative; safety-appropriate background behaviour (it pauses). Only reviewed content. *(Kept by Amendment 5, D-PACED-1, 2026-12-06; the initial English T2/T3 may offer no Paced activity.)*
 - **Completion (all modes).**
   - Early exit is always allowed, with neutral wording.
   - A calm completion moment, which the World may support.
@@ -718,7 +733,7 @@ Everything above marked FROZEN, and every contract section not explicitly marked
 - feedback that matters, with no inferred permanent bans;
 - one-replacement recourse;
 - natural duration up to about 30 minutes;
-- the three modes and their content standards;
+- the three modes and their content standards *(2026-12-06: no mode is removed; initial-release Paced availability per Amendment 5, D-PACED-1)*;
 - Close ≠ completion;
 - the memory page;
 - historical-learning compatibility;
