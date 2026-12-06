@@ -23,7 +23,11 @@ void main() {
   });
 
   test('Move to music — first action and a step', () {
-    expect(music.firstAction, 'Put on a song you really like.');
+    // L-W3 (SAF-1, 2026-12-06): the point-of-use space line.
+    expect(
+      music.firstAction,
+      'Clear a little space, then put on a song you really like.',
+    );
     expect(
       music.whileYoureThere,
       contains('Let the next song be one you feel like moving to.'),

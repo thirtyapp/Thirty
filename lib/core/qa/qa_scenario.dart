@@ -502,6 +502,8 @@ List<QaPreference> qaPreferencesFor(QaScenario scenario) => switch (scenario) {
       ActivityId.activeHouseholdTask,
       ActivityId.tidyOneSurface,
       ActivityId.gentleStretchPause,
+      // Live since SAF-1 D-SAF-2 (2026-12-06).
+      ActivityId.activeMovementSnack,
     ])
       (activity: activity, need: _energy, restLifted: false, daysAgo: 1),
   ],
@@ -855,6 +857,16 @@ List<QaScenarioDay> qaScenarioDays(QaScenario scenario) => switch (scenario) {
       seeded: ActivityId.gentleStretchPause,
       attempt: _yes,
       usefulness: _very,
+    ),
+    // Live since SAF-1 D-SAF-2 (2026-12-06): a fourth More Energy primary,
+    // resting, so the primaries are still all tired.
+    QaScenarioDay(
+      -4,
+      _energy,
+      entitled: false,
+      seeded: ActivityId.activeMovementSnack,
+      attempt: _yes,
+      usefulness: _not,
     ),
     QaScenarioDay(
       -3,

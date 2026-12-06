@@ -104,13 +104,14 @@ const _reviewed =
         LearningCompatibility.reset,
         ActivityStatus.live,
       ),
+      // SAF-1 D-SAF-2 (2026-12-06): conditionally cleared, live.
       ActivityId.activeMovementSnack: (
         'P--',
         5,
         8,
         CircleMode.guidedSteps,
         LearningCompatibility.reset,
-        ActivityStatus.safetyReviewPending,
+        ActivityStatus.live,
       ),
       ActivityId.energisingBreathReset: (
         '---',
@@ -413,9 +414,11 @@ void main() {
   });
 
   group('safety gate (PRODUCT_V2_CONTRACT — Safety gate)', () {
+    // Movement snack left this set on 2026-12-06 (SAF-1 D-SAF-2,
+    // conditional clearance; test/features/saf1/). The other three stay
+    // gated.
     const gated = {
       ActivityId.briskStepBurst,
-      ActivityId.activeMovementSnack,
       ActivityId.focusedBreathingCount,
       ActivityId.restfulBreathingPause,
     };

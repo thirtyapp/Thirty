@@ -61,6 +61,8 @@ const _tenMinuteEnergy = [
   ActivityId.activeHouseholdTask,
   ActivityId.tidyOneSurface,
   ActivityId.gentleStretchPause,
+  // Live since SAF-1 D-SAF-2 (2026-12-06).
+  ActivityId.activeMovementSnack,
 ];
 
 void main() {

@@ -2,8 +2,8 @@
   "artifact": "CONTENT_REVIEW_PACK.md",
   "kind": "REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY",
   "canonicalAuthority": false,
-  "generatedAtUtc": "2026-12-03T21:24:22.719474Z",
-  "gitHead": "0223d450700f2831dba82e4bdb530e2aabd02908",
+  "generatedAtUtc": "2026-12-06T13:15:49.977143Z",
+  "gitHead": "1ac8e6c6cf11a605fb6803a78968c36bf720e1df",
   "workingTree": "intentionally uncommitted (B0–B8 for founder review); the pack reflects the working tree, not HEAD",
   "generator": "test/features/b8/b8_review_pack_test.dart",
   "extractor": "test/features/b8/support/live_copy.dart",
@@ -215,6 +215,6 @@
     "welcomeBody",
     "welcomeContinueAction"
   ],
-  "contentHashFnv64": "-254a2aa3619b66a5",
+  "contentHashFnv64": "-783dd68cc9326713",
   "founderFlags": 4
 }

@@ -432,7 +432,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 ### CD-1: Content-depth acceptance (founder product-acceptance gate)
 
 **External catalogue (IMPL, `lib/features/home/application/activity_catalog.dart`):**
-- 21 activities: **16 live**, **4 `safetyReviewPending`** (Stairs or a slope, Movement snack, Counted breathing, Slow breathing pause), **1 retired** (Standing breath reset).
+- 21 activities: **16 live**, **4 `safetyReviewPending`** (Stairs or a slope, Movement snack, Counted breathing, Slow breathing pause), **1 retired** (Standing breath reset). *(Update 2026-12-06, local implementation candidate: 17 live and 3 `safetyReviewPending`; Movement snack is conditionally cleared, pending independent acceptance and per-external-build verification.)*
 - **Paced mode:** every Paced activity is gated or retired, so **Paced is never offered in an external build**, although the contract lists three modes.
 
 **Free coverage, live activities that fit each time** (P = primary, S = secondary; IMPL; minimum minutes):
@@ -501,7 +501,7 @@ The full table is §4. Statuses there are verified against the records; old acce
     - proposed activity **designs** (for example Counted breathing as Open) are proposals only;
     - every activity's **clearance** (D-SAF-2) stays OPEN until its own completed record and a separate founder approval.
   - **Activity directions (2026-11-12; not clearances):**
-    - Movement snack proceeds toward internal review.
+    - Movement snack proceeds toward internal review. *(Update 2026-12-06: founder decision D-SAF-2, CONDITIONAL CLEAR WITH APPROVED CONTENT CORRECTIONS; see "SAF-1 / Movement snack status, 2026-12-06" in §4. The other directions below are unchanged.)*
     - Stairs or a slope stays gated, and no external review is commissioned.
     - An Open redesign of Counted breathing, without an imposed rhythm, is to be investigated. No implementation is authorized.
     - Slow breathing pause stays gated.
@@ -610,7 +610,7 @@ The full table is §4. Statuses there are verified against the records; old acce
 | PRV-1 | Privacy policy, GDPR basis (including the GDPR Art. 9 classification carried from G-07; see MEA-1), support contact, in-app links | **OPEN.** None exists (`you_about_card.dart`) | tracker Phase E | — | **required** | required |
 | PRV-2 | Play Data Safety + foreground-service declaration (`FOREGROUND_SERVICE_MEDIA_PLAYBACK`, with video evidence) | **OPEN** | tracker Phase E | — | **required** (Play Console enforces declarations before a release can roll out; confirm per track) | required |
 | MEA-1 | Consent-gated V2 measurement + A2-06 server side | **OPEN** (the in-app copy is done) | tracker Phase E; §3 | — | **required** | required |
-| SAF-1 | Safety review of live breathing and exertion content, and of any gated activity proposed (with the G-07 proportionality standard) | **OPEN.** Gated content stays gated until cleared | FROZEN Safety gate; release gate | — | **clearance decisions that affect launch content: completed review + founder approval before the English copy freeze** (so before T2); uncleared content stays gated; each external build verified against the review | formal record **required** (documents the review and verification; never substitutes for them) |
+| SAF-1 | Safety review of live breathing and exertion content, and of any gated activity proposed (with the G-07 proportionality standard) | **OPEN.** Gated content stays gated until cleared *(Update 2026-12-06: Movement snack conditionally cleared (D-SAF-2) and implemented locally; SAF-1 overall stays OPEN. See "SAF-1 / Movement snack status, 2026-12-06" below this table)* | FROZEN Safety gate; release gate | — | **clearance decisions that affect launch content: completed review + founder approval before the English copy freeze** (so before T2); uncleared content stays gated; each external build verified against the review | formal record **required** (documents the review and verification; never substitutes for them) |
 | A2-07 | Android backup and device transfer: decision, configuration (`dataExtractionRules`), test on the signed release | **OPEN.** Only `allowBackup="false"` *(Update 2026-12-04: decided, Option A; configuration implemented; release-gate verification OPEN. See "A2-07 status, 2026-12-04" below this table)* | tracker release gate (R6b) | — | not required (tracker: closed tests may proceed) | **required** |
 | SEC-1 | Premium security & local device migration review | **REGISTERED, NOT STARTED** | tracker 2026-11-01 | — | recommended before T2 for APK tampering and QA-override removal | **required** |
 | RL-4 | Offset-free timestamps: founder chooses option 1 or 2 | **ACCEPTED limitation;** the pre-commercial decision is owed | `artifacts/r8_1_consolidated_remediation_2026-11-05/LIMITATION_RL4_OFFSET_FREE_TIMESTAMPS.md` | — | decision before the export-format freeze (L-ID) | **required** |
@@ -650,6 +650,31 @@ The full table is §4. Statuses there are verified against the records; old acce
   - So there is no claim of universal transfer prevention.
 - **Gate:** A2-07 stays **OPEN** at the release-gate level until the device verification passes. It is a **T3** gate, not a new T2 blocker.
 
+**SAF-1 / Movement snack status, 2026-12-06** (implemented on top of `1ac8e6c6`; the earlier rows and entries stay as history):
+- **Founder decision D-SAF-2, 2026-12-06, for Movement snack (`activeMovementSnack`): CONDITIONAL CLEAR WITH APPROVED CONTENT CORRECTIONS.**
+  - **Basis:** the internal SAF-1 / G-07 bounded review of 2026-12-06 (D-SAF-1 route: AI-assisted, founder-decided; **not** a clinical certification and not a statement of legal compliance).
+  - **Corrections C1–C9** to its first action, preparation, Wall push and Sit to stand instructions and cues, optional second round, lighter version and safety note. **C5 was amended by the founder the same day:** the Sit to stand step itself now carries "Use a sturdy chair with no wheels, against the wall.", because a Guided session never shows the first action and the how-to sheet is optional. C8 uses the house curly apostrophe (founder decision).
+  - **Unchanged:** identity, title, fit (More Energy only), effort, setting, family, mode, 5/8 minutes, step names and count, March and Rest steps, ending, learning class. No Premium element, no voice clip, no new step loop.
+  - **Conditional on:** this implementation, regression testing, **independent acceptance** and **per-external-build verification**. Until all hold, no external build may ship it.
+- **L-W2 and L-W3: targeted point-of-use wording corrections, APPROVED.**
+  - L-W2, One active household task: its first in-session idea is now "Keep a comfortable pace, especially if you need to lift or carry anything."
+  - L-W3, Move to music: its first action is now "Clear a little space, then put on a song you really like." It is shown first when the session starts and in the how-to sheet; the Today card shows the reason before Start (founder accepted, 2026-12-06).
+  - **Deferred, no new decision cycle:** the optional `safetyNote` lines for these two activities proposed in the review dossier.
+- **Implementation: IMPLEMENTED in one local candidate; not pushed.**
+  - Catalogue status: Movement snack `live`. Stairs or a slope, Counted breathing and Slow breathing pause stay `safetyReviewPending`; Standing breath reset stays retired.
+  - Tests: the gate guards were narrowed to the three still-gated activities, with an explicit guard that no Premium element comes from Movement snack. More Energy fixtures that listed "every fit" now include Movement snack. A new suite pins the approved words, the unchanged fields, the closed gates and where each line is seen.
+  - **Automated verification: PASS** (full suite and `flutter analyze`). The 180 bundled English guidance files and the voice manifests are byte-identical.
+- **Measured effects (structure only; 60-day simulation, gate closed as shipped):**
+  - More Energy ≈ 10, Free: days with a primary-fit offer 45 → 59 of 60. More Energy ≈ 20 and ≈ 30, Free: distinct activities 8 → 9. Premium cells and the other needs unchanged. No stalls or fallbacks.
+  - Phase B SIM 3 (founder decision, 2026-12-06): with four More Energy primaries answered "Somewhat useful", a once-"Not useful" Move to music returns on day 93 instead of day 18. Its rest and "no permanent ban" still hold; the return is checked over 120 days. Recorded for CD-1 and independent acceptance.
+- **Still OPEN:**
+  - **Independent acceptance** of this implementation;
+  - **per-external-build verification** (shipped content, gating and safety wording exactly as cleared);
+  - **physical-device TalkBack and large-text checks** of the changed screens (automated semantics and 2× text checks pass);
+  - **SAF-1 overall** (the three gated activities, the formal record);
+  - **D-SAF-1b** (the audience the records assume), separately;
+  - **CD-1**, a separate founder acceptance decision.
+
 **Not reopened (accepted or resolved):**
 - the R8–R8.3.4.1 integrity findings (baseline FROZEN);
 - L-1 (ENGINEERING ACCEPTED, with its documented limitation);
@@ -677,7 +702,7 @@ This table is a reconciliation aid. It does not replace §4 or §5.
 | G-05 UX and design | OPEN; T2 | unchanged; longer-language layout moves to `L-UPD` | Partly (longer-language layout only) | language-specific part only | §2 G-05 | DEV-1 visual pass |
 | G-06 technical/commercial | OPEN; §4 | unchanged | No | shared | §4 | as in §4 |
 | CD-1 content depth | OPEN decision; before the copy freeze (T2 prerequisite) | unchanged: **before the English copy freeze** | No | shared | §2 CD-1 | D-CD-1 |
-| SAF-1 safety | OPEN; clearances before the copy freeze; verification per external build; record T3 | unchanged | No | shared safety | FROZEN Safety gate | D-SAF-2; completed reviews |
+| SAF-1 safety | OPEN; clearances before the copy freeze; verification per external build; record T3 | unchanged *(Update 2026-12-06: Movement snack conditionally cleared; SAF-1 overall OPEN)* | No | shared safety | FROZEN Safety gate | D-SAF-2; completed reviews |
 | G-07 proportional review | strategy approved; reviews pending | unchanged; mandatory | No | shared safety | §2 G-07 | per-activity records |
 | BIL-1 real billing | OPEN; T2 | unchanged; **T2** | No | shared commercial | ADR-017 | Play + RevenueCat on a signed build |
 | BIL-2 lifecycle | OPEN; T3 | unchanged; **T3** | No | shared commercial | tracker Phase E | evidence per case |
@@ -728,7 +753,7 @@ Priority is not order; see §6.
 | SAF-1 | Safety review: the content-affecting clearance decisions | not started | FROZEN | **P0** (before the copy freeze) | safety, trust; depth, retention | the D-SAF-1 reviewer route (internal by default; outside expertise on a G-07 escalation trigger); G-07 standard | each activity cleared, cleared with wording, kept gated or retired; founder-approved | **D-SAF-1** reviewer and scope; **D-SAF-2** per-activity outcomes | **start first** | T2 (via the copy freeze) |
 | SAF-1 (verify) | Each external build's content, gating and safety wording = what the review cleared | — | FROZEN Safety gate | P0 | safety | the decisions above | verified per external build (T1 pilots outside the team, T2) | — | per build | T2 |
 | SAF-1 (record) | Formal release-gate record of the review and its verification; documents them, never substitutes for them | — | release gate | P1 | release assurance | the review and verification | signed record | — | yes | T3 |
-| G-07 | Safety proportionality review (standard for SAF-1; the founder's concern about disproportionate restriction) | review strategy approved 2026-11-12 (D-SAF-1); preliminary analyses completed; formal per-activity clearance reviews pending; no activity cleared | founder (2026-11-11; 2026-11-12) | **P0** | avoids over- and under-restriction; depth | — | per-activity risk assessment of the 4 gated activities against their live comparables, one standard; no ungating without SAF-1 | **D-SAF-1, D-SAF-2** | yes | T2 (via the copy freeze) |
+| G-07 | Safety proportionality review (standard for SAF-1; the founder's concern about disproportionate restriction) | review strategy approved 2026-11-12 (D-SAF-1); preliminary analyses completed; formal per-activity clearance reviews pending; no activity cleared *(2026-12-06: Movement snack conditionally cleared, D-SAF-2; the other three still pending)* | founder (2026-11-11; 2026-11-12) | **P0** | avoids over- and under-restriction; depth | — | per-activity risk assessment of the 4 gated activities against their live comparables, one standard; no ungating without SAF-1 | **D-SAF-1, D-SAF-2** | yes | T2 (via the copy freeze) |
 | A2-07 | Backup and transfer | not decided *(2026-12-04: decided, Option A; configuration implemented; device verification OPEN)* | tracker | P1 | data trust | SIG-1, signed release | per tracker gate | **D-B** | yes | T3 |
 | RL-4 | Timestamp disposition | accepted limitation | R8.1 record | P1 (decide early: affects export) | edge-case correctness | — | decision recorded; implemented if option 1 | **D-RL4** | yes | T3 |
 | BIL-2 | Full lifecycle | not proven | tracker | P1 | revenue, support | BIL-1 | evidence per case | — | yes | T3 |
@@ -875,7 +900,7 @@ This roadmap is kept unchanged as history. It is not operative.
 | D-M-1 | Event set, identity, retention, hosting (draft ADR-028) | Stage 1 |
 | D-P-1 | Data controller details, support channel, privacy policy owner | Stage 1 |
 | D-SAF-1 | Safety reviewer and scope, including the G-07 proportionality standard. **DECIDED 2026-11-12:** the risk-based review strategy (G-07 *Reviewer route*); scope as G-07; no clearance | Stage 1 |
-| D-SAF-2 | Per-activity clearance outcome (clear / clear with wording / keep gated / retire) for the 4 gated activities and their live comparables | **before the English copy freeze** (Stage 2) |
+| D-SAF-2 | Per-activity clearance outcome (clear / clear with wording / keep gated / retire) for the 4 gated activities and their live comparables. **Movement snack DECIDED 2026-12-06: CONDITIONAL CLEAR WITH APPROVED CONTENT CORRECTIONS** (C1–C9, C5 amended); L-W2 and L-W3 approved. Stairs or a slope, Counted breathing and Slow breathing pause: OPEN | **before the English copy freeze** (Stage 2) |
 | D-RL4 | RL-4 option 1 (UTC or offset + versioned export) or option 2 (accept) | Stage 1 (it affects the export format) |
 | D-B | A2-07 backup and transfer behaviour. **DECIDED 2026-12-04: Option A.** Exclude THIRTY application data from automatic Android cloud backup and device transfer. No automatic migration or restoration | Stage 5 |
 | D-C-1 | Price and cadence for the test products | BIL-1 |

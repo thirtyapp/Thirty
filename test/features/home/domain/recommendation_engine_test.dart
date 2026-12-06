@@ -364,6 +364,8 @@ void main() {
         window: TimeWindow.about10,
         history: [
           _past(9, _gentler, ActivityId.gentleStretchPause, answer: _very),
+          // Live since SAF-1 D-SAF-2 (2026-12-06): a fourth primary, resting.
+          _past(4, _energy, ActivityId.activeMovementSnack, answer: _not),
           _past(3, _energy, ActivityId.activeHouseholdTask, answer: _not),
           _past(2, _energy, ActivityId.energisingStretchFlow),
           _past(1, _energy, ActivityId.moveToMusic),
@@ -375,13 +377,15 @@ void main() {
   });
 
   group('"Not useful" outranks variety', () {
-    // At ≈ 10, More Energy has exactly five fits.
+    // At ≈ 10, More Energy has exactly six fits (Movement snack is live
+    // since SAF-1 D-SAF-2, 2026-12-06).
     const tenMinuteFits = [
       ActivityId.moveToMusic,
       ActivityId.energisingStretchFlow,
       ActivityId.activeHouseholdTask,
       ActivityId.tidyOneSurface,
       ActivityId.gentleStretchPause,
+      ActivityId.activeMovementSnack,
     ];
 
     test('yesterday\'s activity repeats before a resting one is offered', () {
@@ -389,6 +393,7 @@ void main() {
         _energy,
         window: TimeWindow.about10,
         history: [
+          _past(7, _energy, ActivityId.activeMovementSnack, answer: _not),
           _past(6, _energy, ActivityId.energisingStretchFlow, answer: _not),
           _past(5, _energy, ActivityId.activeHouseholdTask, answer: _not),
           _past(4, _energy, ActivityId.tidyOneSurface, answer: _not),
@@ -408,6 +413,7 @@ void main() {
         _energy,
         window: TimeWindow.about10,
         history: [
+          _past(7, _energy, ActivityId.activeMovementSnack, answer: _not),
           _past(6, _energy, ActivityId.moveToMusic, answer: _very),
           _past(5, _energy, ActivityId.energisingStretchFlow, answer: _not),
           _past(4, _energy, ActivityId.moveToMusic, answer: _very),
@@ -424,10 +430,15 @@ void main() {
         'way, without a personal reason, and is not shortened', () {
       final history = [
         for (var i = 0; i < tenMinuteFits.length; i++)
-          _past(5 - i, _energy, tenMinuteFits[i], answer: _not),
+          _past(
+            tenMinuteFits.length - i,
+            _energy,
+            tenMinuteFits[i],
+            answer: _not,
+          ),
       ];
       final d = _pick(_energy, window: TimeWindow.about10, history: history);
-      expect(d.activityId, ActivityId.moveToMusic); // rested 5 days ago
+      expect(d.activityId, ActivityId.moveToMusic); // rested 6 days ago
       expect(d.reason, RecommendationReason.fallback);
       expect(d.reason.visibleCopy, isNull);
       // Deterministic, whatever order the journal is read in.
@@ -448,7 +459,10 @@ void main() {
         after,
         RecommendationPolicy.initial,
       );
-      expect(memory.daysSinceNotUseful(d.activityId, _energy), 6);
+      expect(
+        memory.daysSinceNotUseful(d.activityId, _energy),
+        tenMinuteFits.length + 1,
+      );
     });
 
     test('among equally old rests, the weaker evidence gives way first', () {

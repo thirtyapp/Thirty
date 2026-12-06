@@ -742,6 +742,8 @@ void main() {
         ActivityId.activeHouseholdTask,
         ActivityId.tidyOneSurface,
         ActivityId.gentleStretchPause,
+        // Live since SAF-1 D-SAF-2 (2026-12-06).
+        ActivityId.activeMovementSnack,
       ]) {
         await prefs.dontSuggest(id, Intention.moreEnergy);
       }
@@ -798,6 +800,8 @@ void main() {
         ActivityId.activeHouseholdTask,
         ActivityId.tidyOneSurface,
         ActivityId.gentleStretchPause,
+        // Live since SAF-1 D-SAF-2 (2026-12-06).
+        ActivityId.activeMovementSnack,
       ]) {
         await preferences.dontSuggest(id, Intention.moreEnergy);
       }
@@ -840,6 +844,8 @@ void main() {
         ActivityId.activeHouseholdTask,
         ActivityId.tidyOneSurface,
         ActivityId.gentleStretchPause,
+        // Live since SAF-1 D-SAF-2 (2026-12-06).
+        ActivityId.activeMovementSnack,
       ]) {
         await prefs.dontSuggest(id, Intention.moreEnergy);
       }

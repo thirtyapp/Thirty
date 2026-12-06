@@ -200,9 +200,14 @@ void main() {
 
     test('breathing and exertion stay gated; the breath reset stays '
         'retired', () {
+      // Movement snack was conditionally cleared on 2026-12-06 (SAF-1
+      // D-SAF-2); the other three stay gated.
+      expect(
+        activityDefinition(ActivityId.activeMovementSnack).status,
+        ActivityStatus.live,
+      );
       for (final id in [
         ActivityId.briskStepBurst,
-        ActivityId.activeMovementSnack,
         ActivityId.focusedBreathingCount,
         ActivityId.restfulBreathingPause,
       ]) {

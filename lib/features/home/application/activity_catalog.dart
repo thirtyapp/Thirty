@@ -327,7 +327,8 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
     status: ActivityStatus.live,
     v1Learning: LearningCompatibility.compatible,
     reasons: {_energy: 'A few songs you like, and moving however feels good.'},
-    firstAction: 'Put on a song you really like.',
+    // L-W3 (founder decision 2026-12-06): point-of-use space line.
+    firstAction: 'Clear a little space, then put on a song you really like.',
     preparation: 'Something that plays music.',
     whileYoureThere: [
       'Start small — sway, tap, walk around the room.',
@@ -571,18 +572,25 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
     setting: ActivitySetting.either,
     effort: ActivityEffort.low,
   ),
+  // SAF-1 / G-07, founder decision D-SAF-2 (2026-12-06): conditionally
+  // cleared with the approved content corrections C1–C9. The clearance
+  // holds only after independent acceptance and per-external-build
+  // verification (gap register, G-07 Condition for clearance).
   ActivityId.activeMovementSnack: ActivityDefinition(
     title: 'Movement snack',
     fit: {_energy: _p},
     minMinutes: 5,
     typicalMinutes: 8,
     mode: CircleMode.guidedSteps,
-    status: ActivityStatus.safetyReviewPending,
+    status: ActivityStatus.live,
     v1Learning: LearningCompatibility.reset,
     reasons: {_energy: 'A few simple moves at home, with rests in between.'},
-    firstAction: 'Clear a small space near a wall and a sturdy chair.',
+    firstAction:
+        'Clear a small space by a wall. Put a sturdy chair with no wheels '
+        'against the wall.',
     preparation:
-        'A clear patch of floor, a wall, and a chair that won’t slide.',
+        'A clear, non-slip patch of floor, a wall, and a sturdy chair with no '
+        'wheels. Avoid slippery socks.',
     steps: [
       GuidedStep(
         name: 'March',
@@ -592,9 +600,9 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
       GuidedStep(
         name: 'Wall push',
         instruction:
-            'Hands on the wall at shoulder height. Bend your elbows, then '
-            'push back.',
-        cue: '8 to 10 slow ones',
+            'Stand an arm’s length from the wall, hands flat on it at chest '
+            'height. Slowly bend your elbows, then push back.',
+        cue: '5 to 10 slow ones',
       ),
       GuidedStep(
         name: 'Rest',
@@ -603,19 +611,32 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
       ),
       GuidedStep(
         name: 'Sit to stand',
-        instruction: 'From the chair, stand up slowly, then sit back down.',
-        cue: '8 to 10 slow ones',
+        // C5 as amended by the founder (2026-12-06): the chair line runs
+        // here, on the running card. A Guided session never shows the
+        // first action, and the how-to sheet is optional.
+        instruction:
+            'Use a sturdy chair with no wheels, against the wall. Sit near the '
+            'front of the chair, feet flat. Stand up slowly, then slowly sit '
+            'back down. If you feel light-headed, stop. Sit or stay seated and '
+            'rest.',
+        cue: '5 to 10 slow ones',
       ),
       GuidedStep(
         name: 'Again, if you like',
-        instruction: 'Go through the moves once more, or stop here.',
+        instruction:
+            'Rest for a moment. If you feel comfortable, repeat the march, '
+            'wall pushes and sit-to-stands at your own pace, with a rest '
+            'between. Or stop here.',
         cue: 'optional',
       ),
     ],
-    lighter: 'One round only.',
+    lighter:
+        'One round. Start with 5 wall pushes and 5 sit-to-stands. Use your '
+        'hands to help you stand if needed, or skip that move if you don’t '
+        'feel steady.',
     safetyNote:
-        'Stop if you feel pain, dizziness or chest discomfort. Use a chair '
-        'that won’t slide.',
+        'Stop if you feel pain, dizziness or chest discomfort. Use a sturdy '
+        'chair with no wheels, against a wall.',
     ending: 'Finish with a minute of easy marching, slowing down.',
     family: ActivitySemanticFamily.bodyweightMovement,
     category: ActivityCategory.movement,
@@ -661,7 +682,9 @@ const Map<ActivityId, ActivityDefinition> activityCatalog = {
         'carrying, or some gardening.',
     preparation: 'Whatever that one task needs.',
     whileYoureThere: [
-      'Move a little quicker than you normally would.',
+      // L-W2 (founder decision 2026-12-06): point-of-use pace line.
+      'Keep a comfortable pace, especially if you need to lift or carry '
+          'anything.',
       'Put some music on if it helps.',
       'Stop when your time is up, even if the job isn’t finished.',
     ],

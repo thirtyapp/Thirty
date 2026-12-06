@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-03T21:24:22.719474Z from the working tree at HEAD `0223d450700f2831dba82e4bdb530e2aabd02908` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-06T13:15:49.977143Z from the working tree at HEAD `1ac8e6c6cf11a605fb6803a78968c36bf720e1df` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -22,7 +22,7 @@
 
 - Needs: moreEnergy (primary), clearerHead (secondary) · 5–10 min · open
 - Why (moreEnergy): A few songs you like, and moving however feels good.
-- First action: Put on a song you really like.
+- First action: Clear a little space, then put on a song you really like.
 - Preparation: Something that plays music.
 - While you’re there: Start small — sway, tap, walk around the room.
 - While you’re there: Let the next song be one you feel like moving to.
@@ -103,13 +103,28 @@
 - Safety: Move only as far as is comfortable. Skip anything that hurts.
 - Ending: Finish with one more long reach, then let your arms drop.
 
+#### Movement snack
+
+- Needs: moreEnergy (primary) · 5–8 min · guidedSteps
+- Why (moreEnergy): A few simple moves at home, with rests in between.
+- First action: Clear a small space by a wall. Put a sturdy chair with no wheels against the wall.
+- Preparation: A clear, non-slip patch of floor, a wall, and a sturdy chair with no wheels. Avoid slippery socks.
+- Step — March: March on the spot at an easy pace.
+- Step — Wall push: Stand an arm’s length from the wall, hands flat on it at chest height. Slowly bend your elbows, then push back.
+- Step — Rest: Stand easy and let your breathing settle.
+- Step — Sit to stand: Use a sturdy chair with no wheels, against the wall. Sit near the front of the chair, feet flat. Stand up slowly, then slowly sit back down. If you feel light-headed, stop. Sit or stay seated and rest.
+- Step — Again, if you like: Rest for a moment. If you feel comfortable, repeat the march, wall pushes and sit-to-stands at your own pace, with a rest between. Or stop here.
+- Lighter: One round. Start with 5 wall pushes and 5 sit-to-stands. Use your hands to help you stand if needed, or skip that move if you don’t feel steady.
+- Safety: Stop if you feel pain, dizziness or chest discomfort. Use a sturdy chair with no wheels, against a wall.
+- Ending: Finish with a minute of easy marching, slowing down.
+
 #### One active household task
 
 - Needs: moreEnergy (primary), clearerHead (secondary) · 10–15 min · open
 - Why (moreEnergy): A job you’d do anyway, done on your feet.
 - First action: Pick one task that keeps you on your feet: sweeping, hoovering, carrying, or some gardening.
 - Preparation: Whatever that one task needs.
-- While you’re there: Move a little quicker than you normally would.
+- While you’re there: Keep a comfortable pace, especially if you need to lift or carry anything.
 - While you’re there: Put some music on if it helps.
 - While you’re there: Stop when your time is up, even if the job isn’t finished.
 - Ending: Put things away and leave the rest for another day.

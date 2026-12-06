@@ -429,6 +429,7 @@ Public launch requires **all** of the following:
 
 - Phases A–E accepted on device.
 - The safety review completed for every live breathing and exertion activity.
+  - *Amendment 2026-12-06 (SAF-1; this condition is unchanged):* Movement snack is **conditionally cleared** (founder decision D-SAF-2, with approved content corrections), and two point-of-use lines were approved for One active household task and Move to music. Implemented in one local candidate; **independent acceptance and per-external-build verification are pending**. SAF-1 overall stays **OPEN**; Stairs or a slope, Counted breathing and Slow breathing pause stay gated. Detail: gap register §4, "SAF-1 / Movement snack status, 2026-12-06".
 - The founder can defend each review gate below. These are review gates, not automated scores.
 
 | Area | Gate |

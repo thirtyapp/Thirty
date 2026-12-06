@@ -9,7 +9,6 @@ import 'package:thirty/features/personal_circle/domain/circle_elements.dart';
 void main() {
   const gated = {
     ActivityId.briskStepBurst,
-    ActivityId.activeMovementSnack,
     ActivityId.focusedBreathingCount,
     ActivityId.restfulBreathingPause,
   };
@@ -21,6 +20,9 @@ void main() {
         if (from == null) continue;
         expect(gated, isNot(contains(from)), reason: element.id.name);
         expect(from, isNot(ActivityId.energisingBreathReset));
+        // SAF-1 D-SAF-2 (2026-12-06): Movement snack is cleared for its
+        // own Guided Circle only, never as a Premium element.
+        expect(from, isNot(ActivityId.activeMovementSnack));
         expect(
           activityDefinition(from).status,
           ActivityStatus.live,

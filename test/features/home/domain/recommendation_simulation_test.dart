@@ -340,17 +340,15 @@ void main() {
 
     test('3 · negative: one "Not useful" rests that activity, then it '
         'returns', () {
-      final days = simulate(
-        (day) => (
-          need: _e,
-          window: _t20,
-          replace: null,
-          answer: (activity, need) => activity == ActivityId.moveToMusic
-              ? (day < 20 ? PastUsefulness.notUseful : null)
-              : PastUsefulness.somewhatUseful,
-        ),
-        label: 'SIM 3 negative',
+      DayScript script(int day) => (
+        need: _e,
+        window: _t20,
+        replace: null,
+        answer: (activity, need) => activity == ActivityId.moveToMusic
+            ? (day < 20 ? PastUsefulness.notUseful : null)
+            : PastUsefulness.somewhatUseful,
       );
+      final days = simulate(script, label: 'SIM 3 negative');
       expectInvariants(days);
       expectNoFallbackRepeats(days);
       final music = days
@@ -364,8 +362,25 @@ void main() {
         music.where((d) => d > firstNotUseful && d <= firstNotUseful + 14),
         isEmpty,
       );
-      // …but no permanent ban.
-      expect(music.where((d) => d > firstNotUseful + 14), isNotEmpty);
+      // …but no permanent ban. SAF-1 D-SAF-2 (2026-12-06, founder decision):
+      // with Movement snack live, four More Energy primaries answered
+      // "Somewhat useful" fill every day under the twice-a-week cap, so the
+      // rested activity is not needed within these 40 days. Measured for
+      // this script: on 1ac8e6c6 Move to music returned on day 18; with
+      // Movement snack live it returns on day 93 (then day 114). The return
+      // is therefore checked over 120 days of the same script, whose first
+      // 40 days are exactly the run above.
+      final long = simulate(script, days: 120);
+      expect(
+        [for (final d in long.take(40)) d.offered.activityId],
+        [for (final d in days) d.offered.activityId],
+      );
+      final musicLong = [
+        for (final d in long)
+          if (d.offered.activityId == ActivityId.moveToMusic) d.day,
+      ];
+      expect(musicLong.first, firstNotUseful);
+      expect(musicLong.where((d) => d > firstNotUseful + 14), isNotEmpty);
       // The rest of its need is unharmed: other primaries keep coming.
       for (final id in [
         ActivityId.thirtyMinuteWalk,

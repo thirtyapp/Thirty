@@ -391,12 +391,14 @@ void main() {
         ActivityId.activeHouseholdTask,
         ActivityId.tidyOneSurface,
         ActivityId.gentleStretchPause,
+        // Live since SAF-1 D-SAF-2 (2026-12-06).
+        ActivityId.activeMovementSnack,
       ]) {
         await prefs.dontSuggest(id, Intention.moreEnergy);
       }
       expect(
         _open().read(suggestionPreferencesProvider).notSuggested,
-        hasLength(5),
+        hasLength(6),
       );
 
       final notifier = c.read(recommendationProvider.notifier);

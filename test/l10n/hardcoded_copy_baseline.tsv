@@ -162,7 +162,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	5 slow reaches
 copy	lib/features/home/application/activity_catalog.dart	1	5 times
 copy	lib/features/home/application/activity_catalog.dart	1	A book or e-reader is easier than a phone, if you have one.
 copy	lib/features/home/application/activity_catalog.dart	1	A brisk walk
-copy	lib/features/home/application/activity_catalog.dart	1	A clear patch of floor, a wall, and a chair that won’t slide.
+copy	lib/features/home/application/activity_catalog.dart	1	A clear, non-slip patch of floor, a wall, and a sturdy chair with no wheels. Avoid slippery socks.
 copy	lib/features/home/application/activity_catalog.dart	1	A few quiet songs, with nothing else to do.
 copy	lib/features/home/application/activity_catalog.dart	1	A few simple moves at home, with rests in between.
 copy	lib/features/home/application/activity_catalog.dart	1	A few songs you like, and moving however feels good.
@@ -183,7 +183,8 @@ copy	lib/features/home/application/activity_catalog.dart	1	Caring for one small 
 copy	lib/features/home/application/activity_catalog.dart	1	Choose one album, podcast episode or recording, and press play.
 copy	lib/features/home/application/activity_catalog.dart	1	Choose one task that’s been on your mind, and close everything that isn’t it.
 copy	lib/features/home/application/activity_catalog.dart	1	Circle the one thing that matters most next, then put the list away.
-copy	lib/features/home/application/activity_catalog.dart	1	Clear a small space near a wall and a sturdy chair.
+copy	lib/features/home/application/activity_catalog.dart	1	Clear a little space, then put on a song you really like.
+copy	lib/features/home/application/activity_catalog.dart	1	Clear a small space by a wall. Put a sturdy chair with no wheels against the wall.
 copy	lib/features/home/application/activity_catalog.dart	1	Clearer Head
 copy	lib/features/home/application/activity_catalog.dart	1	Climb
 copy	lib/features/home/application/activity_catalog.dart	1	Climb and rest again.
@@ -205,17 +206,14 @@ copy	lib/features/home/application/activity_catalog.dart	1	Finish with one more 
 copy	lib/features/home/application/activity_catalog.dart	1	Fold forward
 copy	lib/features/home/application/activity_catalog.dart	1	For more energy: an upright posture and a brisk breathing pattern, nothing more.
 copy	lib/features/home/application/activity_catalog.dart	1	Fresh air and a quicker pace to get you moving.
-copy	lib/features/home/application/activity_catalog.dart	1	From the chair, stand up slowly, then sit back down.
 copy	lib/features/home/application/activity_catalog.dart	1	Gentle stretch pause
 copy	lib/features/home/application/activity_catalog.dart	1	Gentle twist
 copy	lib/features/home/application/activity_catalog.dart	1	Gentler Pace
 copy	lib/features/home/application/activity_catalog.dart	1	Get it onto paper so you don’t have to hold it all.
 copy	lib/features/home/application/activity_catalog.dart	1	Go slower than you would if you were in a hurry.
-copy	lib/features/home/application/activity_catalog.dart	1	Go through the moves once more, or stop here.
 copy	lib/features/home/application/activity_catalog.dart	1	Go up at a pace that makes you breathe a little harder.
 copy	lib/features/home/application/activity_catalog.dart	1	Grab paper or a blank note and write the first thing on your mind.
 copy	lib/features/home/application/activity_catalog.dart	1	Hands on hips, turn your upper body slowly left, then right.
-copy	lib/features/home/application/activity_catalog.dart	1	Hands on the wall at shoulder height. Bend your elbows, then push back.
 copy	lib/features/home/application/activity_catalog.dart	1	Headphones or a speaker.
 copy	lib/features/home/application/activity_catalog.dart	1	Hold the cup in both hands for a moment.
 copy	lib/features/home/application/activity_catalog.dart	1	Hold the sides of the chair, or clasp your hands behind you, and gently open your chest.
@@ -229,6 +227,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	If your mind wanders,
 copy	lib/features/home/application/activity_catalog.dart	1	It doesn’t need to be finished.
 copy	lib/features/home/application/activity_catalog.dart	1	Just the neck and shoulders.
 copy	lib/features/home/application/activity_catalog.dart	1	Just the reaches and the shoulder rolls.
+copy	lib/features/home/application/activity_catalog.dart	1	Keep a comfortable pace, especially if you need to lift or carry anything.
 copy	lib/features/home/application/activity_catalog.dart	1	Keep the pace easy enough to take things in.
 copy	lib/features/home/application/activity_catalog.dart	1	Keep writing without sorting: tasks, worries, reminders, anything.
 copy	lib/features/home/application/activity_catalog.dart	1	Keep your phone out of reach while you drink.
@@ -249,7 +248,6 @@ copy	lib/features/home/application/activity_catalog.dart	1	March on the spot at 
 copy	lib/features/home/application/activity_catalog.dart	1	March on the spot, lifting your knees a little.
 copy	lib/features/home/application/activity_catalog.dart	1	Mark your place and look up for a moment before you move on.
 copy	lib/features/home/application/activity_catalog.dart	1	More Energy
-copy	lib/features/home/application/activity_catalog.dart	1	Move a little quicker than you normally would.
 copy	lib/features/home/application/activity_catalog.dart	1	Move only as far as is comfortable. Skip anything that hurts.
 copy	lib/features/home/application/activity_catalog.dart	1	Move to music
 copy	lib/features/home/application/activity_catalog.dart	1	Movement snack
@@ -260,7 +258,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Nothing to check, so 
 copy	lib/features/home/application/activity_catalog.dart	1	Notice three things you haven’t noticed before.
 copy	lib/features/home/application/activity_catalog.dart	1	One active household task
 copy	lib/features/home/application/activity_catalog.dart	1	One arm overhead, lean gently to the other side. Then switch.
-copy	lib/features/home/application/activity_catalog.dart	1	One round only.
+copy	lib/features/home/application/activity_catalog.dart	1	One round. Start with 5 wall pushes and 5 sit-to-stands. Use your hands to help you stand if needed, or skip that move if you don’t feel steady.
 copy	lib/features/home/application/activity_catalog.dart	1	One small space you can actually finish.
 copy	lib/features/home/application/activity_catalog.dart	1	One task, full attention
 copy	lib/features/home/application/activity_catalog.dart	1	One thing to listen to, with your phone face down.
@@ -274,7 +272,6 @@ copy	lib/features/home/application/activity_catalog.dart	1	Pick one small thing 
 copy	lib/features/home/application/activity_catalog.dart	1	Pick one task that keeps you on your feet: sweeping, hoovering, carrying, or some gardening.
 copy	lib/features/home/application/activity_catalog.dart	1	Pick up what you’re already reading, or anything nearby.
 copy	lib/features/home/application/activity_catalog.dart	1	Put back only what belongs there.
-copy	lib/features/home/application/activity_catalog.dart	1	Put on a song you really like.
 copy	lib/features/home/application/activity_catalog.dart	1	Put on shoes you can walk in and head out the door.
 copy	lib/features/home/application/activity_catalog.dart	1	Put some music on if it helps.
 copy	lib/features/home/application/activity_catalog.dart	1	Put the kettle on and make a drink you’d enjoy.
@@ -285,6 +282,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Quiet reading
 copy	lib/features/home/application/activity_catalog.dart	1	Reach both arms overhead and stretch tall, then lower.
 copy	lib/features/home/application/activity_catalog.dart	1	Reach up
 copy	lib/features/home/application/activity_catalog.dart	1	Repeat
+copy	lib/features/home/application/activity_catalog.dart	1	Rest for a moment. If you feel comfortable, repeat the march, wall pushes and sit-to-stands at your own pace, with a rest between. Or stop here.
 copy	lib/features/home/application/activity_catalog.dart	1	Rinse the cup, and take your time getting back to things.
 copy	lib/features/home/application/activity_catalog.dart	1	Roll your shoulders back in slow circles, then forward.
 copy	lib/features/home/application/activity_catalog.dart	1	Seated twist
@@ -312,6 +310,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Something that plays 
 copy	lib/features/home/application/activity_catalog.dart	1	Something to read, and notifications out of reach.
 copy	lib/features/home/application/activity_catalog.dart	1	Somewhere outside to sit, with nowhere to be.
 copy	lib/features/home/application/activity_catalog.dart	1	Stairs or a slope
+copy	lib/features/home/application/activity_catalog.dart	1	Stand an arm’s length from the wall, hands flat on it at chest height. Slowly bend your elbows, then push back.
 copy	lib/features/home/application/activity_catalog.dart	1	Stand back and look at it for a moment.
 copy	lib/features/home/application/activity_catalog.dart	1	Stand easy and let your breathing settle.
 copy	lib/features/home/application/activity_catalog.dart	1	Stand up and reach both arms overhead.
@@ -321,7 +320,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Start small — sway,
 copy	lib/features/home/application/activity_catalog.dart	1	Stay still for a moment before you get up.
 copy	lib/features/home/application/activity_catalog.dart	1	Stay well within what feels comfortable. Skip anything that hurts.
 copy	lib/features/home/application/activity_catalog.dart	1	Step outside and start walking, without picking a route.
-copy	lib/features/home/application/activity_catalog.dart	1	Stop if you feel pain, dizziness or chest discomfort. Use a chair that won’t slide.
+copy	lib/features/home/application/activity_catalog.dart	1	Stop if you feel pain, dizziness or chest discomfort. Use a sturdy chair with no wheels, against a wall.
 copy	lib/features/home/application/activity_catalog.dart	1	Stop if you feel pain, dizziness or chest discomfort. Use the handrail.
 copy	lib/features/home/application/activity_catalog.dart	1	Stop to look at anything that catches your eye.
 copy	lib/features/home/application/activity_catalog.dart	1	Stop when that one surface is clear. The rest can wait.
@@ -336,6 +335,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	Tidy one surface
 copy	lib/features/home/application/activity_catalog.dart	1	Turn back about halfway through your time.
 copy	lib/features/home/application/activity_catalog.dart	1	Two slow rounds are plenty.
 copy	lib/features/home/application/activity_catalog.dart	1	Two songs are enough.
+copy	lib/features/home/application/activity_catalog.dart	1	Use a sturdy chair with no wheels, against the wall. Sit near the front of the chair, feet flat. Stand up slowly, then slowly sit back down. If you feel light-headed, stop. Sit or stay seated and rest.
 copy	lib/features/home/application/activity_catalog.dart	1	Wait for it at the counter, instead of doing something else.
 copy	lib/features/home/application/activity_catalog.dart	1	Walk back down slowly and let your breathing settle.
 copy	lib/features/home/application/activity_catalog.dart	1	Walk easily for a minute before you sit down.
@@ -357,7 +357,7 @@ copy	lib/features/home/application/activity_catalog.dart	1	as long as you need
 copy	lib/features/home/application/activity_catalog.dart	1	one flight or one stretch of slope
 copy	lib/features/home/application/activity_catalog.dart	2	3 each side
 copy	lib/features/home/application/activity_catalog.dart	2	5 slow breaths
-copy	lib/features/home/application/activity_catalog.dart	2	8 to 10 slow ones
+copy	lib/features/home/application/activity_catalog.dart	2	5 to 10 slow ones
 copy	lib/features/home/application/activity_catalog.dart	2	Breathe gently, at a pace that feels comfortable. If you feel light-headed, breathe normally and stop.
 copy	lib/features/home/application/activity_catalog.dart	2	March
 copy	lib/features/home/application/activity_catalog.dart	2	Once round the block is enough.
