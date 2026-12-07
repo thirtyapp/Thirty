@@ -11,11 +11,19 @@ import 'package:thirty/features/settings/presentation/widgets/you_about_card.dar
 import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
+import 'support/p3_1_disclaimer_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 1 (You → About): the About words come from
 /// THIRTY's English catalogue — `youAboutSectionTitle`, `youAboutVersion`
 /// (with the version from [ReleaseInfo.appVersion]) and the existing
 /// `brandName` — and say exactly what they said before. The rendered page
 /// itself is pinned against the baseline by `you_about_en_golden_test.dart`.
+///
+/// P3-1 (founder decision, 2026-12-06) adds the wellbeing disclaimer under
+/// them: `youAboutWellbeingTitle`, `youAboutWellbeingBody` and
+/// `youAboutWellbeingConsult`, read from the same catalogue, in English on
+/// every device language, and held to the founder-approved text pinned in
+/// `support/p3_1_disclaimer_keys.dart` (group "P3-1" below).
 void main() {
   const arbPath = 'lib/l10n/arb/app_en.arb';
   Map<String, Object?> arb() =>
@@ -158,5 +166,136 @@ void main() {
     expect(english, contains("String get youAboutSectionTitle => 'About';"));
     expect(english, contains("return 'Version \$version';"));
     expect(AppLocalizations.supportedLocales, const [Locale('en')]);
+  });
+
+  group('P3-1: the wellbeing disclaimer', () {
+    test('the catalogue holds the three messages last, with exactly the '
+        'founder-approved English, a description each and no placeholder', () {
+      final c = arb();
+      final keys = [
+        for (final k in c.keys)
+          if (!k.startsWith('@')) k,
+      ];
+      expect(keys.skip(keys.length - 3).toList(), p31DisclaimerKeys);
+      expect(p31DisclaimerEnglish.keys.toList(), p31DisclaimerKeys);
+      for (final MapEntry(:key, :value) in p31DisclaimerEnglish.entries) {
+        expect(c[key], value, reason: key);
+        final meta = c['@$key']! as Map<String, Object?>;
+        expect(meta.keys, ['description'], reason: key);
+        expect(
+          (meta['description']! as String).length,
+          greaterThan(60),
+          reason: '$key needs a description a translator can act on',
+        );
+        expect(value, isNot(contains('{')), reason: key);
+      }
+      // The earlier About words are untouched.
+      expect(c['youAboutSectionTitle'], 'About');
+      expect(c['youAboutVersion'], 'Version {version}');
+      expect(c['brandName'], 'THIRTY');
+    });
+
+    test('every device language gets the same English words (G-5C)', () {
+      for (final locale in const [
+        Locale('en'),
+        Locale('en', 'GB'),
+        Locale('fr'),
+        Locale('nl', 'BE'),
+        Locale('es', 'ES'),
+        Locale('de'),
+        Locale('it'),
+        Locale('ja'),
+        Locale('ar'),
+      ]) {
+        final l = thirtyLocalizationsFor(locale);
+        expect(l, isA<AppLocalizationsEn>(), reason: '$locale');
+        expect(
+          l.youAboutWellbeingTitle,
+          p31DisclaimerEnglish['youAboutWellbeingTitle'],
+          reason: '$locale',
+        );
+        expect(
+          l.youAboutWellbeingBody,
+          p31DisclaimerEnglish['youAboutWellbeingBody'],
+          reason: '$locale',
+        );
+        expect(
+          l.youAboutWellbeingConsult,
+          p31DisclaimerEnglish['youAboutWellbeingConsult'],
+          reason: '$locale',
+        );
+      }
+    });
+
+    testWidgets('the card reads the three from the catalogue, each its own '
+        'node after the brand and version, the title a heading, none '
+        'actionable', (tester) async {
+      final semantics = tester.ensureSemantics();
+      tester.platformDispatcher.localesTestValue = const [Locale('fr', 'FR')];
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: thirtyLocalizationsDelegates,
+          supportedLocales: thirtyReleaseLocales,
+          localeListResolutionCallback: thirtyLocaleListResolution,
+          home: const Scaffold(body: YouAboutCard()),
+        ),
+      );
+      final l10n = AppLocalizations.of(
+        tester.element(find.byType(YouAboutCard)),
+      );
+      expect(l10n, isA<AppLocalizationsEn>());
+      for (final text in [
+        l10n.youAboutWellbeingTitle,
+        l10n.youAboutWellbeingBody,
+        l10n.youAboutWellbeingConsult,
+      ]) {
+        expect(find.text(text), findsOneWidget, reason: text);
+        final node = tester.getSemantics(find.text(text));
+        expect(node.label, text, reason: text);
+        expect(node.getSemanticsData().actions, 0, reason: text);
+      }
+      expect(
+        tester
+            .getSemantics(find.text(l10n.youAboutWellbeingTitle))
+            .getSemanticsData()
+            .flagsCollection
+            .isHeader,
+        isTrue,
+      );
+      // The brand and version are still one merged node, first.
+      expect(
+        tester
+            .getSemantics(find.text('Version ${ReleaseInfo.appVersion}'))
+            .label,
+        'THIRTY\nVersion ${ReleaseInfo.appVersion}',
+      );
+      semantics.dispose();
+    });
+
+    test('the generated code declares the three getters, with the approved '
+        'English', () {
+      final generated = File(
+        'lib/l10n/gen/app_localizations.dart',
+      ).readAsStringSync();
+      final english = File(
+        'lib/l10n/gen/app_localizations_en.dart',
+      ).readAsStringSync();
+      for (final key in p31DisclaimerKeys) {
+        expect(generated, contains('String get $key;'), reason: key);
+        expect(english, contains('String get $key =>'), reason: key);
+      }
+      final en = lookupAppLocalizations(const Locale('en'));
+      expect(en.youAboutWellbeingTitle, 'About your wellbeing');
+      expect(
+        en.youAboutWellbeingBody,
+        p31DisclaimerEnglish['youAboutWellbeingBody'],
+      );
+      expect(
+        en.youAboutWellbeingConsult,
+        p31DisclaimerEnglish['youAboutWellbeingConsult'],
+      );
+    });
   });
 }

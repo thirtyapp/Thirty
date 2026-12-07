@@ -1,6 +1,7 @@
 /// G-01 onboarding's English catalogue keys, in catalogue order: the
-/// Welcome's heading, body and action. They follow Batch 9's 128 Plans keys,
-/// and nothing follows them.
+/// Welcome's heading, body and action. They follow Batch 9's 128 Plans keys;
+/// only P3-1's three wellbeing disclaimer keys (`p3_1_disclaimer_keys.dart`)
+/// follow them.
 const onboardingG01Keys = <String>[
   'welcomeHeading',
   'welcomeBody',

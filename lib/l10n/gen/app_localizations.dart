@@ -1028,6 +1028,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Continue'**
   String get welcomeContinueAction;
+
+  /// You tab, About card: the title of the wellbeing disclaimer, below the product name and version, and announced as a heading. It introduces the two paragraphs that follow it (youAboutWellbeingBody, then youAboutWellbeingConsult). Founder-approved wording (P3-1, 2026-12-06), always shown in full.
+  ///
+  /// In en, this message translates to:
+  /// **'About your wellbeing'**
+  String get youAboutWellbeingTitle;
+
+  /// You tab, About card: the first paragraph of the wellbeing disclaimer, under its title (youAboutWellbeingTitle). It says who the app is for (adults aged 18 and over) and that it is not a medical device and makes no medical claim. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out. THIRTY is the product name (see brandName) and is never translated.
+  ///
+  /// In en, this message translates to:
+  /// **'THIRTY is designed for everyday wellbeing for adults aged 18 and over. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition.'**
+  String get youAboutWellbeingBody;
+
+  /// You tab, About card: the second and last paragraph of the wellbeing disclaimer, under youAboutWellbeingBody. It directs the person to a qualified healthcare professional for any medical question. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out.
+  ///
+  /// In en, this message translates to:
+  /// **'For medical advice, diagnosis or treatment, please consult a qualified healthcare professional.'**
+  String get youAboutWellbeingConsult;
 }
 
 class _AppLocalizationsDelegate

@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-06T13:15:49.977143Z from the working tree at HEAD `1ac8e6c6cf11a605fb6803a78968c36bf720e1df` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-07T17:55:07.307941Z from the working tree at HEAD `3bf5435910ee1451c38e8a74a08de20772ac1d6c` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -1459,3 +1459,12 @@ Every user-facing message in `lib/l10n/arb/app_en.arb`, in catalogue order — i
 - **`welcomeContinueAction`**: Continue
   - Source: `lib/l10n/arb/app_en.arb`
   - Description: Welcome: the one button, at the bottom of the screen. It moves on to the optional name question; nothing is chosen or saved by the user here. A short action label.
+- **`youAboutWellbeingTitle`**: About your wellbeing
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: You tab, About card: the title of the wellbeing disclaimer, below the product name and version, and announced as a heading. It introduces the two paragraphs that follow it (youAboutWellbeingBody, then youAboutWellbeingConsult). Founder-approved wording (P3-1, 2026-12-06), always shown in full.
+- **`youAboutWellbeingBody`**: THIRTY is designed for everyday wellbeing for adults aged 18 and over. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: You tab, About card: the first paragraph of the wellbeing disclaimer, under its title (youAboutWellbeingTitle). It says who the app is for (adults aged 18 and over) and that it is not a medical device and makes no medical claim. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out. THIRTY is the product name (see brandName) and is never translated.
+- **`youAboutWellbeingConsult`**: For medical advice, diagnosis or treatment, please consult a qualified healthcare professional.
+  - Source: `lib/l10n/arb/app_en.arb`
+  - Description: You tab, About card: the second and last paragraph of the wellbeing disclaimer, under youAboutWellbeingBody. It directs the person to a qualified healthcare professional for any medical question. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out.

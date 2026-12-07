@@ -633,4 +633,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get welcomeContinueAction => 'Continue';
+
+  @override
+  String get youAboutWellbeingTitle => 'About your wellbeing';
+
+  @override
+  String get youAboutWellbeingBody =>
+      'THIRTY is designed for everyday wellbeing for adults aged 18 and over. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition.';
+
+  @override
+  String get youAboutWellbeingConsult =>
+      'For medical advice, diagnosis or treatment, please consult a qualified healthcare professional.';
 }

@@ -16,6 +16,8 @@ import 'package:thirty/features/plans/domain/circle_plan.dart';
 import 'package:thirty/features/plans/domain/plan_copy.dart';
 import 'package:thirty/l10n/gen/app_localizations.dart';
 
+import '../../l10n/support/p3_1_disclaimer_keys.dart';
+
 /// E2 (founder-approved frozen Plans and Insights copy, 2026-12-03;
 /// ADR-024 "Amendment 2026-12-03 — E2 Plans and Insights copy"): exactly
 /// ten English lines change, and nothing else.
@@ -27,6 +29,8 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 /// - Insight snapshots shown before E2 keep the words they were shown with.
 /// - Everything else in the catalogue and in `insight_copy.dart` is
 ///   byte-for-byte the baseline `391400c9` (fingerprints recorded from it).
+///   The only later catalogue change, P3-1's three appended messages, is
+///   checked and taken off exactly before the catalogue is compared.
 /// - Which line, application or Plan state is chosen is unchanged.
 
 /// The eight approved Plans messages: key → (before, now).
@@ -129,6 +133,25 @@ String _fnv64(String s) {
 const _baselineArb = 'a4f3ea4f9ce33feb';
 const _baselineInsightCopy = '7b9694ee3c95b748';
 
+/// P3-1 (2026-12-06, the About wellbeing disclaimer) appended three
+/// messages, with their metadata, after the catalogue's last message. They
+/// are not E2's: [arbText] without exactly them, once they are checked to be
+/// those three messages and nothing else.
+String _withoutP31(String arbText) {
+  final text = arbText.replaceAll('\r\n', '\n');
+  final at = text.indexOf(',\n  "${p31DisclaimerKeys.first}": ');
+  expect(at, isNonNegative, reason: 'P3-1 appended its messages last');
+  final block = text.substring(at + 1, text.lastIndexOf('}'));
+  final added = jsonDecode('{$block}') as Map<String, Object?>;
+  expect(added.keys, [
+    for (final key in p31DisclaimerKeys) ...[key, '@$key'],
+  ]);
+  for (final key in p31DisclaimerKeys) {
+    expect(added[key], p31DisclaimerEnglish[key], reason: key);
+  }
+  return '${text.substring(0, at)}\n}\n';
+}
+
 String _replaceOnce(String text, String from, String to) {
   expect(from.allMatches(text), hasLength(1), reason: from);
   return text.replaceFirst(from, to);
@@ -185,7 +208,7 @@ void main() {
     });
 
     test('every other catalogue byte is the baseline 391400c9', () {
-      var restored = arbText;
+      var restored = _withoutP31(arbText);
       for (final MapEntry(:key, value: (before, now)) in _plans.entries) {
         restored = _replaceOnce(
           restored,

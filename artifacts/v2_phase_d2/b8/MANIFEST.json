@@ -2,8 +2,8 @@
   "artifact": "CONTENT_REVIEW_PACK.md",
   "kind": "REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY",
   "canonicalAuthority": false,
-  "generatedAtUtc": "2026-12-06T13:15:49.977143Z",
-  "gitHead": "1ac8e6c6cf11a605fb6803a78968c36bf720e1df",
+  "generatedAtUtc": "2026-12-07T17:55:07.307941Z",
+  "gitHead": "3bf5435910ee1451c38e8a74a08de20772ac1d6c",
   "workingTree": "intentionally uncommitted (B0–B8 for founder review); the pack reflects the working tree, not HEAD",
   "generator": "test/features/b8/b8_review_pack_test.dart",
   "extractor": "test/features/b8/support/live_copy.dart",
@@ -57,7 +57,7 @@
   "catalogueFilesInPack": [
     "lib/l10n/arb/app_en.arb"
   ],
-  "catalogueMessagesListed": 155,
+  "catalogueMessagesListed": 158,
   "catalogueKeys": [
     "brandName",
     "youAboutSectionTitle",
@@ -213,8 +213,11 @@
     "planDetailStageRowTitle",
     "welcomeHeading",
     "welcomeBody",
-    "welcomeContinueAction"
+    "welcomeContinueAction",
+    "youAboutWellbeingTitle",
+    "youAboutWellbeingBody",
+    "youAboutWellbeingConsult"
   ],
-  "contentHashFnv64": "-783dd68cc9326713",
+  "contentHashFnv64": "78fc05f30916adea",
   "founderFlags": 4
 }

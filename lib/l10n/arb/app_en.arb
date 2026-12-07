@@ -866,5 +866,17 @@
   "welcomeContinueAction": "Continue",
   "@welcomeContinueAction": {
     "description": "Welcome: the one button, at the bottom of the screen. It moves on to the optional name question; nothing is chosen or saved by the user here. A short action label."
+  },
+  "youAboutWellbeingTitle": "About your wellbeing",
+  "@youAboutWellbeingTitle": {
+    "description": "You tab, About card: the title of the wellbeing disclaimer, below the product name and version, and announced as a heading. It introduces the two paragraphs that follow it (youAboutWellbeingBody, then youAboutWellbeingConsult). Founder-approved wording (P3-1, 2026-12-06), always shown in full."
+  },
+  "youAboutWellbeingBody": "THIRTY is designed for everyday wellbeing for adults aged 18 and over. It is not a medical device and does not diagnose, treat, cure or prevent any medical condition.",
+  "@youAboutWellbeingBody": {
+    "description": "You tab, About card: the first paragraph of the wellbeing disclaimer, under its title (youAboutWellbeingTitle). It says who the app is for (adults aged 18 and over) and that it is not a medical device and makes no medical claim. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out. THIRTY is the product name (see brandName) and is never translated."
+  },
+  "youAboutWellbeingConsult": "For medical advice, diagnosis or treatment, please consult a qualified healthcare professional.",
+  "@youAboutWellbeingConsult": {
+    "description": "You tab, About card: the second and last paragraph of the wellbeing disclaimer, under youAboutWellbeingBody. It directs the person to a qualified healthcare professional for any medical question. Founder-approved wording (P3-1, 2026-12-06), always shown in full: keep its meaning exactly, with nothing added, softened or left out."
   }
 }

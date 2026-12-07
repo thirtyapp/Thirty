@@ -21,6 +21,7 @@ import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
 import 'support/plans_batch9_keys.dart';
 import 'support/onboarding_g01_keys.dart';
+import 'support/p3_1_disclaimer_keys.dart';
 
 /// G-02 / L-CNT-EN / Batch 2 (You page chrome): the page heading, its
 /// subtitle and the Personal, Preferences and Data & privacy headings come
@@ -97,6 +98,7 @@ void main() {
         'firstNameEditorDismissBarrierLabel',
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       final c = arb();
       expect(c['brandName'], 'THIRTY');

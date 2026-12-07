@@ -19,6 +19,7 @@ import 'package:thirty/l10n/gen/app_localizations_en.dart';
 
 import 'support/plans_batch9_keys.dart';
 import 'support/onboarding_g01_keys.dart';
+import 'support/p3_1_disclaimer_keys.dart';
 
 /// G-02 / L-CNT-EN / Batch 3 (You → Personal: the Memory and History rows):
 /// the two rows' titles and supporting lines come from THIRTY's English
@@ -118,6 +119,7 @@ void main() {
         'firstNameEditorDismissBarrierLabel',
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(keys.take(16).toList(), hasLength(16));
       expect(keys.take(18).toList(), hasLength(18));
@@ -126,7 +128,12 @@ void main() {
       expect(keys.take(24).toList(), hasLength(24));
       expect(
         keys,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       for (final MapEntry(:key, :value) in earlier.entries) {
         expect(c[key], value, reason: key);

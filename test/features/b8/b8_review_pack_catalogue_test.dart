@@ -12,6 +12,7 @@ import 'b8_review_pack_test.dart'
         fnv64,
         surfaces;
 import '../../l10n/support/onboarding_g01_keys.dart';
+import '../../l10n/support/p3_1_disclaimer_keys.dart';
 import '../../l10n/support/plans_batch9_keys.dart';
 import 'support/live_copy.dart';
 
@@ -175,7 +176,12 @@ void main() {
       // two, follow (next tests).
       expect(
         real.messages,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       // The catalogue messages that add to H's curly-apostrophe count.
       expect(
@@ -198,7 +204,10 @@ void main() {
       );
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       // Only the card's own Dart copy left the review; the same words in
       // other files are still listed where they live.
@@ -313,6 +322,7 @@ void main() {
           ...batch8,
           ...plansBatch9Keys,
           ...onboardingG01Keys,
+          ...p31DisclaimerKeys,
         ],
       );
       // Batch 4 adds no apostrophe of either kind, so H is unchanged.
@@ -336,10 +346,14 @@ void main() {
         ...batch8,
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       expect(manifest['founderFlags'], 4);
       // Only the four words left the Dart-derived review; the theme
@@ -445,7 +459,12 @@ void main() {
       ];
       expect(
         real.messages,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       expect(
         [for (final m in real.messages) m.key],
@@ -457,6 +476,7 @@ void main() {
           ...batch8,
           ...plansBatch9Keys,
           ...onboardingG01Keys,
+          ...p31DisclaimerKeys,
         ],
       );
       // Batch 5 adds no apostrophe of either kind, so H is unchanged.
@@ -479,10 +499,14 @@ void main() {
         ...batch8,
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       expect(manifest['founderFlags'], 4);
       // Only the card's two words left the Dart-derived review: its Yours
@@ -591,7 +615,12 @@ void main() {
       );
       expect(
         real.messages,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       expect(
         [for (final m in real.messages) m.key],
@@ -602,6 +631,7 @@ void main() {
           ...batch8,
           ...plansBatch9Keys,
           ...onboardingG01Keys,
+          ...p31DisclaimerKeys,
         ],
       );
       // Batch 6 adds no apostrophe of either kind, so H is unchanged.
@@ -623,10 +653,14 @@ void main() {
         ...batch8,
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       expect(manifest['founderFlags'], 4);
       // Only the editor's two words left the Dart-derived review; its field
@@ -753,7 +787,12 @@ void main() {
       expect(save, contains('not a status message'));
       expect(
         real.messages,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       expect(
         [for (final m in real.messages) m.key],
@@ -763,6 +802,7 @@ void main() {
           ...batch8,
           ...plansBatch9Keys,
           ...onboardingG01Keys,
+          ...p31DisclaimerKeys,
         ],
       );
       // Batch 7 adds no apostrophe of either kind, so H is unchanged.
@@ -783,10 +823,14 @@ void main() {
         ...batch8,
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       expect(manifest['founderFlags'], 4);
       final d = realBody.substring(
@@ -917,11 +961,22 @@ void main() {
       expect(barrier, contains('firstNameEditorCancelAction'));
       expect(
         real.messages,
-        hasLength(24 + plansBatch9Keys.length + onboardingG01Keys.length),
+        hasLength(
+          24 +
+              plansBatch9Keys.length +
+              onboardingG01Keys.length +
+              p31DisclaimerKeys.length,
+        ),
       );
       expect(
         [for (final m in real.messages) m.key],
-        [...accepted, ...batch8.keys, ...plansBatch9Keys, ...onboardingG01Keys],
+        [
+          ...accepted,
+          ...batch8.keys,
+          ...plansBatch9Keys,
+          ...onboardingG01Keys,
+          ...p31DisclaimerKeys,
+        ],
       );
       // Batch 8 adds no apostrophe of either kind, so H is unchanged.
       for (final value in batch8.values) {
@@ -940,10 +995,14 @@ void main() {
         ...batch8.keys,
         ...plansBatch9Keys,
         ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
       ]);
       expect(
         manifest['catalogueMessagesListed'],
-        24 + plansBatch9Keys.length + onboardingG01Keys.length,
+        24 +
+            plansBatch9Keys.length +
+            onboardingG01Keys.length +
+            p31DisclaimerKeys.length,
       );
       expect(manifest['founderFlags'], 4);
       final d = realBody.substring(
@@ -1077,7 +1136,8 @@ void main() {
     });
 
     test('G-01 is visible: the Welcome\'s heading, body and action, three '
-        'keys after Batch 9 and last, each with its text, source and '
+        'keys after Batch 9, followed only by P3-1\'s, each with its text, '
+        'source and '
         'description and no placeholder; only the Welcome body\'s ’ reaches '
         'H, and no onboarding file holds copy', () {
       final section = sectionI(realBody);
@@ -1100,9 +1160,9 @@ void main() {
         expect(m.text, isNot(contains("'")), reason: key);
       }
       expect(
-        section.indexOf('\n- **`', previous + 1),
-        -1,
-        reason: 'G-01 ends the catalogue',
+        section.substring(section.indexOf('\n- **`', previous + 1)),
+        startsWith('\n- **`${p31DisclaimerKeys.first}`**: '),
+        reason: 'only P3-1 follows G-01',
       );
       expect(
         [
@@ -1119,7 +1179,10 @@ void main() {
               )
               as Map<String, Object?>;
       expect(
-        (manifest['catalogueKeys']! as List).skip(24 + 128).toList(),
+        (manifest['catalogueKeys']! as List)
+            .skip(24 + 128)
+            .take(onboardingG01Keys.length)
+            .toList(),
         onboardingG01Keys,
       );
       expect(manifest['founderFlags'], 4);
@@ -1129,6 +1192,66 @@ void main() {
         ),
         isEmpty,
         reason: 'the Welcome reads every word from the catalogue',
+      );
+    });
+
+    test('P3-1 is visible: the wellbeing disclaimer\'s title, body and '
+        'consultation statement, three keys after G-01 and last, each with '
+        'its founder-approved text, source and description and no '
+        'placeholder; no apostrophe reaches H, and the About card holds no '
+        'copy of its own', () {
+      final section = sectionI(realBody);
+      final byKey = {for (final m in real.messages) m.key: m};
+      expect(p31DisclaimerEnglish.keys.toList(), p31DisclaimerKeys);
+      var previous = section.indexOf('- **`${onboardingG01Keys.last}`**: ');
+      expect(previous, isNonNegative, reason: 'G-01 still listed');
+      for (final MapEntry(:key, :value) in p31DisclaimerEnglish.entries) {
+        final m = byKey[key]!;
+        expect(m.text, value, reason: key);
+        final at = section.indexOf('- **`$key`**: $value\n');
+        expect(at, greaterThan(previous), reason: '$key, in catalogue order');
+        previous = at;
+        final next = section.indexOf('\n- **`', at + 1);
+        final entry = section.substring(at, next < 0 ? null : next);
+        expect(entry, contains('  - Source: `$englishCatalogue`'));
+        expect(entry, contains('  - Description: ${m.description}'));
+        expect(m.description, startsWith('You tab, About card: '));
+        expect(m.description, contains('P3-1, 2026-12-06'));
+        expect(m.placeholders, isEmpty, reason: key);
+        expect(entry, isNot(contains('Placeholders:')), reason: key);
+        expect(m.text, isNot(contains("'")), reason: key);
+        expect(m.text, isNot(contains('’')), reason: key);
+        // Listed once, in section I only: the words live in the catalogue.
+        expect(value.allMatches(realBody), hasLength(1), reason: key);
+        expect(beforeI(realBody), isNot(contains(value)), reason: key);
+      }
+      expect(
+        section.indexOf('\n- **`', previous + 1),
+        -1,
+        reason: 'P3-1 ends the catalogue',
+      );
+      final manifest =
+          jsonDecode(
+                File(
+                  'artifacts/v2_phase_d2/b8/MANIFEST.json',
+                ).readAsStringSync(),
+              )
+              as Map<String, Object?>;
+      expect(
+        (manifest['catalogueKeys']! as List)
+            .skip(24 + 128 + onboardingG01Keys.length)
+            .toList(),
+        p31DisclaimerKeys,
+      );
+      expect(manifest['founderFlags'], 4);
+      expect(
+        manifest['sourceFilesInPack']! as List,
+        isNot(
+          contains(
+            'lib/features/settings/presentation/widgets/you_about_card.dart',
+          ),
+        ),
+        reason: 'the About card reads every word from the catalogue',
       );
     });
 

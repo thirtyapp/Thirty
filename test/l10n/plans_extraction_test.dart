@@ -23,6 +23,7 @@ import 'package:thirty/l10n/gen/app_localizations.dart';
 import 'support/copy_inventory.dart';
 import 'support/plans_batch9_keys.dart';
 import 'support/onboarding_g01_keys.dart';
+import 'support/p3_1_disclaimer_keys.dart';
 
 /// G-02 / L-CNT-EN / Batch 9: the whole Plans feature's words move from
 /// Dart into THIRTY's English catalogue — 136 copy records and 2
@@ -74,8 +75,7 @@ const _pinned = <String, String>{
       'From a stretch at home to time outside, in five Circles.',
   'planMakingRoomPurpose':
       'A few Circles that make a little room: on paper, around you and in what you let in. They end with a mix of what suited you.',
-  'planMakingRoomCard':
-      'Paper, then a space, then one thing. Five Circles.',
+  'planMakingRoomCard': 'Paper, then a space, then one thing. Five Circles.',
   'planSlowingDownPurpose':
       'A few unhurried Circles: something in your hands, an easy stretch, something quiet and a slower place. They end with a mix of what suited you.',
   'planSlowingDownCard':
@@ -287,12 +287,21 @@ void main() {
       ];
       expect(plansBatch9Keys, hasLength(128));
       expect(plansBatch9Keys.toSet(), hasLength(128));
-      expect(keys, hasLength(24 + 128 + onboardingG01Keys.length));
+      expect(
+        keys,
+        hasLength(
+          24 + 128 + onboardingG01Keys.length + p31DisclaimerKeys.length,
+        ),
+      );
       expect(keys[23], 'firstNameEditorDismissBarrierLabel');
       expect(keys.skip(24).take(128).toList(), plansBatch9Keys);
-      // Only G-01's onboarding keys (onboarding_catalogue_test.dart)
+      // Only G-01's onboarding keys (onboarding_catalogue_test.dart), then
+      // P3-1's wellbeing disclaimer keys (arb_content_guard_test.dart),
       // follow Batch 9.
-      expect(keys.skip(24 + 128).toList(), onboardingG01Keys);
+      expect(keys.skip(24 + 128).toList(), [
+        ...onboardingG01Keys,
+        ...p31DisclaimerKeys,
+      ]);
       expect(_pinned.keys.toList(), plansBatch9Keys);
       for (final MapEntry(:key, :value) in _pinned.entries) {
         expect(c[key], value, reason: key);

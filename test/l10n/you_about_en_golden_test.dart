@@ -21,6 +21,8 @@ import 'package:thirty/features/settings/presentation/settings_page.dart';
 import 'package:thirty/features/settings/presentation/widgets/you_about_card.dart';
 import 'package:thirty/features/settings/presentation/widgets/you_group_card.dart';
 
+import 'support/p3_1_disclaimer_keys.dart';
+
 /// G-02 / L-CNT-EN / Batch 1 (You → About): the English output freeze.
 ///
 /// Records, at the baseline `28827e73` and before any extraction, what You
@@ -33,6 +35,13 @@ import 'package:thirty/features/settings/presentation/widgets/you_group_card.dar
 ///
 /// Each device language is compared with the English capture while
 /// recording, and every capture with the golden afterwards.
+///
+/// Re-recorded once, for P3-1 (founder decision, 2026-12-06): the About
+/// card now ends with the approved wellbeing disclaimer (title, body and
+/// consultation statement), so its paragraphs, geometry and render tree,
+/// Restore's position and the page's semantics changed by exactly that
+/// addition; everything above the card, and the brand and version row
+/// itself, record as before. The file keeps its baseline name.
 ///
 /// Record (baseline only):
 /// `flutter test test/l10n/you_about_en_golden_test.dart
@@ -324,6 +333,8 @@ void main() {
           String.fromCharCode(Icons.info_outline.codePoint),
           'THIRTY',
           'Version {appVersion}',
+          // P3-1: the wellbeing disclaimer, founder-approved verbatim.
+          ...p31DisclaimerEnglish.values,
         ],
       );
     }
