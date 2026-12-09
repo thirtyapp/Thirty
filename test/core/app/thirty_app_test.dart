@@ -3,23 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_event_type.dart';
-import 'package:thirty/core/analytics/analytics_service.dart';
 import 'package:thirty/core/app/thirty_app.dart';
 import 'package:thirty/core/providers/clock_provider.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/features/home/application/recommendation_provider.dart';
 import 'package:thirty/features/settings/application/first_name_provider.dart';
-
-/// Records every [track] call instead of reaching Supabase.
-class _RecordingAnalyticsService implements AnalyticsService {
-  final List<AnalyticsEventType> events = [];
-
-  @override
-  void track(AnalyticsEventType type, {Map<String, Object?>? metadata}) {
-    events.add(type);
-  }
-}
 
 /// A mutable stand-in for "the real current time" — `nowProvider` is
 /// overridden with a function reading [value], so advancing it and then
@@ -31,58 +19,7 @@ class _MutableClock {
 }
 
 void main() {
-  group('ThirtyApp — Batch 1 daily-reset legibility + app-open '
-      'instrumentation (Phase D/E)', () {
-    testWidgets('fires an appOpened event on cold start', (
-      WidgetTester tester,
-    ) async {
-      SharedPreferences.setMockInitialValues({firstNamePromptSeenKey: true});
-      final prefs = await SharedPreferences.getInstance();
-      final analytics = _RecordingAnalyticsService();
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            sharedPreferencesProvider.overrideWithValue(prefs),
-            analyticsServiceProvider.overrideWithValue(analytics),
-          ],
-          child: const ThirtyApp(),
-        ),
-      );
-      await tester.pump();
-
-      expect(analytics.events, [AnalyticsEventType.appOpened]);
-    });
-
-    testWidgets('fires another appOpened event on every foreground resume', (
-      WidgetTester tester,
-    ) async {
-      SharedPreferences.setMockInitialValues({firstNamePromptSeenKey: true});
-      final prefs = await SharedPreferences.getInstance();
-      final analytics = _RecordingAnalyticsService();
-
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [
-            sharedPreferencesProvider.overrideWithValue(prefs),
-            analyticsServiceProvider.overrideWithValue(analytics),
-          ],
-          child: const ThirtyApp(),
-        ),
-      );
-      await tester.pump();
-      expect(analytics.events, [AnalyticsEventType.appOpened]);
-
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-
-      expect(analytics.events, [
-        AnalyticsEventType.appOpened,
-        AnalyticsEventType.appOpened,
-      ]);
-    });
-
+  group('ThirtyApp — Batch 1 daily-reset legibility (Phase D)', () {
     testWidgets(
       'a stale Circle/day state left over from before local midnight is '
       're-evaluated the moment the app resumes, correctly clearing to a '

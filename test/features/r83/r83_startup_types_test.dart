@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thirty/core/analytics/analytics_consent.dart';
-import 'package:thirty/core/analytics/tester_identity_provider.dart';
 import 'package:thirty/core/app/thirty_app.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/reminder/reminder_gateway.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/features/home/application/activity_catalog.dart';
 import 'package:thirty/features/home/application/first_breath_provider.dart';
 import 'package:thirty/features/home/application/recommendation_provider.dart';
@@ -27,8 +26,8 @@ import 'package:thirty/features/settings/application/first_name_provider.dart';
 /// - `main()` awaits [retireV1Premium] before `runApp`;
 /// - `main()` reads `reminderProvider.notifier` before `runApp`, which
 ///   builds the reminder state;
-/// - `ThirtyApp` tracks `appOpened` on its first frame, through the
-///   consent gate and, with consent, the tester identity;
+/// - `main()` awaits the retired telemetry's removal (I-1), which reads no
+///   value;
 /// - Today's first frame reads the First Breath date and the two
 ///   invitation flags.
 void main() {
@@ -124,25 +123,19 @@ void main() {
     });
   });
 
-  group('first frame: analytics, First Breath, invitations', () {
-    test('analytics consent of the wrong type means no consent, kept as '
-        'stored', () async {
-      final prefs = await prefsWith({analyticsConsentKey: 'true'});
-      expect(containerOn(prefs).read(analyticsConsentProvider), isFalse);
-      expect(prefs.get(analyticsConsentKey), 'true');
-    });
-
-    test('a tester id or cohort of the wrong type is never written over',
-        () async {
+  group('first frame: First Breath, invitations', () {
+    test('I-1: the retired telemetry keys, of any native type, never stop '
+        'the start-up retirement, which removes them unread', () async {
       final prefs = await prefsWith({
-        analyticsTesterIdKey: 42,
-        analyticsCohortKey: 7,
+        legacyTelemetryConsentKey: 'true',
+        legacyTelemetryIdentifierKey: 42,
+        legacyTelemetryLabelKey: 7,
       });
-      final identity = containerOn(prefs).read(testerIdentityProvider);
-      expect(identity.testerId, isNotEmpty);
-      await Future<void>.delayed(Duration.zero);
-      expect(prefs.get(analyticsTesterIdKey), 42);
-      expect(prefs.get(analyticsCohortKey), 7);
+      await expectLater(retireLegacyTelemetryHousekeeping(prefs), completes);
+      await expectLater(retireLegacyTelemetryChoice(prefs), completes);
+      for (final key in retiredLegacyTelemetryKeys) {
+        expect(prefs.containsKey(key), isFalse, reason: key);
+      }
     });
 
     test('a First Breath date of the wrong type reads as not played today',
@@ -165,11 +158,14 @@ void main() {
     });
 
     final cases = <String, Map<String, Object>>{
-      'analytics consent stored as text': {analyticsConsentKey: 'true'},
-      'consent given, tester id and cohort stored as numbers': {
-        analyticsConsentKey: true,
-        analyticsTesterIdKey: 42,
-        analyticsCohortKey: 7,
+      'retired telemetry consent stored as text': {
+        legacyTelemetryConsentKey: 'true',
+      },
+      'retired telemetry consent given, its identifier and label stored as '
+          'numbers': {
+        legacyTelemetryConsentKey: true,
+        legacyTelemetryIdentifierKey: 42,
+        legacyTelemetryLabelKey: 7,
       },
       'First Breath date and invitation flags of the wrong type': {
         firstBreathLastPlayedDateKey: 20261030,

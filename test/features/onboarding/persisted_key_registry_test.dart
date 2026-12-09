@@ -136,7 +136,8 @@ void main() {
     expect(b.where((k) => !k.startsWith('recommendation_')), hasLength(11));
   });
 
-  test('class C is the bootstrap markers, analytics identity housekeeping, '
+  test('class C is the bootstrap markers, the retired telemetry\'s '
+      'housekeeping (removed at start-up, I-1), '
       'the first-breath date and debug QA keys; onboarding\'s flag is its own '
       'class', () {
     Set<String> keysOf(PersistedKeyClass c) => {

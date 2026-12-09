@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thirty/core/analytics/analytics_consent.dart';
 import 'package:thirty/core/premium/premium_access.dart';
 import 'package:thirty/core/providers/clock_provider.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/core/providers/theme_mode_provider.dart';
 import 'package:thirty/core/qa/qa_container.dart';
 import 'package:thirty/core/qa/qa_entitlement_gateway.dart';
@@ -32,7 +32,7 @@ void main() {
       themeModeKey: 'dark',
       firstNameKey: 'Thomas',
       firstNamePromptSeenKey: true,
-      analyticsConsentKey: true,
+      legacyTelemetryConsentKey: true,
     });
     genuine = await SharedPreferences.getInstance();
     // A genuine user's own Circle, written by the real repository.
@@ -53,7 +53,6 @@ void main() {
       overrides: [
         ...qaContainerOverrides(
           genuinePreferences: genuine,
-          supabaseAvailable: false,
           session: QaSession(
             entitlement: QaEntitlement.active,
             scenario: QaScenario.d2Month,
@@ -110,7 +109,7 @@ void main() {
       );
       expect(store.getString(themeModeKey), 'dark');
       expect(store.getString(firstNameKey), 'Thomas');
-      expect(store.containsKey(analyticsConsentKey), isFalse);
+      expect(store.containsKey(legacyTelemetryConsentKey), isFalse);
     }
   });
 
@@ -158,10 +157,7 @@ void main() {
     await walkCircleIn(store);
 
     final reset = ProviderContainer(
-      overrides: qaContainerOverrides(
-        genuinePreferences: genuine,
-        supabaseAvailable: false,
-      ),
+      overrides: qaContainerOverrides(genuinePreferences: genuine),
     );
     addTearDown(reset.dispose);
 

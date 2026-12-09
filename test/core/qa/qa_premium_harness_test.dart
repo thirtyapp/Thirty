@@ -43,7 +43,6 @@ void main() {
     await tester.pumpWidget(
       QaPremiumHarnessApp(
         genuinePreferences: genuine,
-        supabaseAvailable: false,
         clock: () => DateTime(2026, 10, 8, 10),
       ),
     );

@@ -33,13 +33,11 @@ class QaPremiumHarnessApp extends StatefulWidget {
   const QaPremiumHarnessApp({
     super.key,
     required this.genuinePreferences,
-    required this.supabaseAvailable,
     this.guidanceVoices = const {},
     this.clock = DateTime.now,
   });
 
   final SharedPreferences genuinePreferences;
-  final bool supabaseAvailable;
   final Set<ThirtyVoice> guidanceVoices;
 
   /// The reference moment synthetic history is built back from.
@@ -75,7 +73,6 @@ class _QaPremiumHarnessAppState extends State<QaPremiumHarnessApp> {
     final container = ProviderContainer(
       overrides: qaContainerOverrides(
         genuinePreferences: widget.genuinePreferences,
-        supabaseAvailable: widget.supabaseAvailable,
         guidanceVoices: widget.guidanceVoices,
         session: session,
       ),

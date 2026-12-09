@@ -74,9 +74,6 @@ a11y	lib/features/settings/presentation/widgets/you_premium_card.dart	1	See Prem
 android	android/app/src/main/AndroidManifest.xml	1	THIRTY
 android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Daily reminder
 android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Your optional daily THIRTY reminder.
-copy	lib/core/analytics/cohort.dart	1	POST_FIX_BATCH_1
-copy	lib/core/analytics/cohort.dart	1	PRE_FIX
-copy	lib/core/analytics/tester_identity_provider.dart	1	${hex.substring(0, 8)}-${hex.substring(8, 12)}-${hex.substring(12, 16)}-${hex.substring(16, 20)}-${hex.substring(20)}
 copy	lib/core/branding/thirty_brand_lockup.dart	1	A BRIGHTER YOU IN SMALL STEPS
 copy	lib/core/branding/thirty_brand_lockup.dart	1	A brighter you in small steps
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY
@@ -86,8 +83,6 @@ copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY is sti
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID is missing.
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID is still the example placeholder.
-copy	lib/core/config/supabase_config.dart	1	SUPABASE_PUBLISHABLE_KEY
-copy	lib/core/config/supabase_config.dart	1	SUPABASE_URL
 copy	lib/core/routing/app_router.dart	1	THIRTY_DEBUG_ROUTE
 copy	lib/core/storage/confirmed_write.dart	1	not confirmed
 copy	lib/core/theme/app_typography.dart	1	Inter
@@ -915,8 +910,6 @@ copy	lib/features/settings/presentation/first_name_question_page.dart	1	What sho
 copy	lib/features/settings/presentation/first_name_question_page.dart	1	Your first name stays on this device and helps THIRTY feel a little more personal.
 copy	lib/features/settings/presentation/widgets/first_name_editor.dart	1	First name
 copy	lib/features/settings/presentation/widgets/first_name_editor.dart	1	Use $maxFirstNameLength characters or fewer.
-copy	lib/features/settings/presentation/widgets/you_data_card.dart	1	Off by default. It helps us understand what to improve. When on, THIRTY sends a few facts about your use: when you open the app, which need and activity it suggests, when you start and close a Circle, and your “Did you try it?” and “Was it useful?” answers — each with the date and time, the app version, a test-group label and a random ID made on this phone. Never your name, anything you type, or your History as a whole. Turning this off stops sending; what was already sent isn’t deleted.
-copy	lib/features/settings/presentation/widgets/you_data_card.dart	1	Share usage data
 copy	lib/features/settings/presentation/widgets/you_personal_card.dart	1	$kept Circles you kept
 copy	lib/features/settings/presentation/widgets/you_personal_card.dart	1	1 Circle you kept
 copy	lib/features/settings/presentation/widgets/you_personal_card.dart	1	Circles you keep appear here

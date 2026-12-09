@@ -37,9 +37,6 @@ import 'widgets/you_premium_card.dart';
 /// - Premium status/upgrade, restore, manage subscription (frozen
 ///   architecture §14);
 /// - theme (System/Light/Dark) — [themeModeProvider], persisted locally;
-/// - analytics consent (`AnalyticsConsentNotifier` — off by default, the
-///   sole gate `analyticsServiceProvider` checks before transmitting
-///   anything);
 /// - the local reminder's on/off state, permission state and one time
 ///   (`ReminderNotifier` — parent §27/§28), reusing the same
 ///   `showTimePicker` flow as `ReminderInvitationCard`;

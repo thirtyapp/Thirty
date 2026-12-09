@@ -1,8 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/analytics/analytics_consent.dart';
-import '../../../core/analytics/tester_identity_provider.dart';
 import '../../../core/providers/theme_mode_provider.dart';
+import '../../../core/storage/legacy_telemetry_retirement.dart';
 import '../../home/application/circle_history_deletion.dart';
 import '../../home/application/circle_journal.dart';
 import '../../home/application/first_breath_provider.dart';
@@ -77,7 +76,9 @@ const persistedKeyRegistry = <String, PersistedKeyClass>{
   themeModeKey: PersistedKeyClass.priorUse,
   spokenGuidanceEnabledKey: PersistedKeyClass.priorUse,
   thirtyVoiceKey: PersistedKeyClass.priorUse,
-  analyticsConsentKey: PersistedKeyClass.priorUse,
+  // The retired telemetry's usage-data choice (I-1): removed by the
+  // bootstrap, but an explicit choice while it exists.
+  legacyTelemetryConsentKey: PersistedKeyClass.priorUse,
   // Today's Circle: every key is first written by the user's own choice of
   // a need (then Start, Pause, Close and the reflection) — none by Today's
   // build or by start-up.
@@ -118,8 +119,9 @@ const persistedKeyRegistry = <String, PersistedKeyClass>{
   // C — written without a user action, a clean install included.
   v1PremiumRetiredKey: PersistedKeyClass.internal,
   phaseDPremiumRetiredKey: PersistedKeyClass.internal,
-  analyticsTesterIdKey: PersistedKeyClass.internal,
-  analyticsCohortKey: PersistedKeyClass.internal,
+  // The retired telemetry's housekeeping (I-1): removed by the bootstrap.
+  legacyTelemetryIdentifierKey: PersistedKeyClass.internal,
+  legacyTelemetryLabelKey: PersistedKeyClass.internal,
   firstBreathLastPlayedDateKey: PersistedKeyClass.internal,
   'qa_paced_started_at': PersistedKeyClass.internal,
   'qa_paced_paused_at': PersistedKeyClass.internal,

@@ -208,8 +208,6 @@ void main() {
         'Daily reminder',
         'Appearance',
         'Data & privacy',
-        // Founder decision (B7): analytics consent is a privacy control.
-        'Share usage data',
         'Copy as text',
         'Delete Circle history',
         'About',

@@ -2,13 +2,13 @@
   "artifact": "CONTENT_REVIEW_PACK.md",
   "kind": "REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY",
   "canonicalAuthority": false,
-  "generatedAtUtc": "2026-12-07T17:55:07.307941Z",
-  "gitHead": "3bf5435910ee1451c38e8a74a08de20772ac1d6c",
+  "generatedAtUtc": "2026-12-09T18:45:41.688059Z",
+  "gitHead": "a7047264849165453a4981d7889b33c8ab3c7c86",
   "workingTree": "intentionally uncommitted (B0–B8 for founder review); the pack reflects the working tree, not HEAD",
   "generator": "test/features/b8/b8_review_pack_test.dart",
   "extractor": "test/features/b8/support/live_copy.dart",
-  "productionFilesScanned": 166,
-  "copyStringsExtracted": 522,
+  "productionFilesScanned": 160,
+  "copyStringsExtracted": 520,
   "sourceFilesInPack": [
     "lib/core/routing/app_shell.dart",
     "lib/features/home/domain/recommendation_engine.dart",
@@ -218,6 +218,6 @@
     "youAboutWellbeingBody",
     "youAboutWellbeingConsult"
   ],
-  "contentHashFnv64": "78fc05f30916adea",
+  "contentHashFnv64": "39b85d32632d05f5",
   "founderFlags": 4
 }

@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_consent.dart';
 import 'package:thirty/core/app/thirty_app.dart';
 import 'package:thirty/core/branding/thirty_wordmark_view.dart';
 import 'package:thirty/core/config/release_info.dart';
@@ -34,6 +33,7 @@ import 'package:thirty/features/reminder/application/reminder_provider.dart';
 import 'package:thirty/features/settings/application/first_name_provider.dart';
 import 'package:thirty/features/settings/presentation/settings_page.dart';
 import 'package:thirty/features/settings/presentation/widgets/you_about_card.dart';
+import 'package:thirty/features/settings/presentation/widgets/you_data_card.dart';
 import 'package:thirty/features/settings/presentation/widgets/you_header_art.dart';
 import 'package:thirty/features/settings/presentation/widgets/you_premium_card.dart';
 
@@ -427,21 +427,24 @@ void main() {
       expect(find.bySemanticsLabel('Daily reminder'), findsOneWidget);
     });
 
-    testWidgets('the analytics row is one control: title, explanation and '
-        'switch state together; still opt-in and Free', (tester) async {
-      final (container, _) = await _pump(tester);
-      final node = tester.getSemantics(find.text('Share usage data'));
+    testWidgets('I-1 / COPY-1a: Data & privacy has no usage-data control; '
+        'its two actions keep their button semantics', (tester) async {
+      await _pump(tester, size: const Size(412, 3000), withJournal: true);
+      expect(find.text('Share usage data'), findsNothing);
       expect(
-        node,
-        isSemantics(
-          hasToggledState: true,
-          isToggled: false,
-          hasTapAction: true,
+        find.descendant(
+          of: find.byType(YouDataCard),
+          matching: find.byType(Switch),
         ),
+        findsNothing,
       );
-      expect(node.label, contains('Share usage data'));
-      expect(node.label, contains('what was already sent isn’t deleted.'));
-      expect(container.read(analyticsConsentProvider), isFalse);
+      for (final label in ['Copy as text', 'Delete Circle history']) {
+        expect(
+          tester.getSemantics(find.text(label)),
+          isSemantics(label: label, isButton: true, hasTapAction: true),
+          reason: label,
+        );
+      }
     });
 
     testWidgets('the selected theme is exposed as selected, in a '
@@ -477,8 +480,9 @@ void main() {
 
   group('Data & privacy', () {
     testWidgets('"Delete Circle history" deletes the journal only — the '
-        'kept Circles, reminder, appearance, analytics consent and other '
-        'preferences are kept', (tester) async {
+        'kept Circles, reminder, appearance and other preferences are kept', (
+      tester,
+    ) async {
       final (container, prefs) = await _pump(
         tester,
         size: const Size(412, 3000),
@@ -489,7 +493,6 @@ void main() {
           reminderHourKey: 18,
           reminderMinuteKey: 5,
           themeModeKey: 'dark',
-          analyticsConsentKey: true,
           'premium_offer_invitation_shown_v1': true,
         },
       );
@@ -514,10 +517,8 @@ void main() {
       expect(prefs.getInt(reminderHourKey), 18);
       expect(prefs.getInt(reminderMinuteKey), 5);
       expect(prefs.getString(themeModeKey), 'dark');
-      expect(prefs.getBool(analyticsConsentKey), isTrue);
       expect(prefs.getBool('premium_offer_invitation_shown_v1'), isTrue);
       expect(container.read(themeModeProvider), ThemeMode.dark);
-      expect(container.read(analyticsConsentProvider), isTrue);
     });
   });
 

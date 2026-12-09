@@ -5,8 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/activity_category.dart';
-import '../../../core/analytics/analytics_event_type.dart';
-import '../../../core/analytics/analytics_service.dart';
 
 import '../../../core/premium/entitlement_status.dart';
 import '../../../core/premium/premium_access.dart';
@@ -1362,9 +1360,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
   /// a day, and the decision is restored — never re-made — on rebuilds and
   /// restarts. The only re-selection is [replaceToday].
   ///
-  /// Records a [AnalyticsEventType.recommendationShown] event only on this
-  /// real, once-per-day resolution.
-  ///
   /// **V2 Phase D2:** with Premium, THIRTY composes today's Personal Guided
   /// Circle; when no honest composition exists, Free's one activity, said
   /// plainly. Phase D's Paths and routines are retired (ADR-024): neither
@@ -1452,15 +1447,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
         shownAt: now,
       ),
     );
-    ref
-        .read(analyticsServiceProvider)
-        .track(
-          AnalyticsEventType.recommendationShown,
-          metadata: {
-            'intention': intention.name,
-            'activity_id': recommendation.activityId.name,
-          },
-        );
   }
 
   /// Whether the Circle on show is an earlier day's, finished: closed, and
@@ -1807,11 +1793,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
       }
       await _persist(epoch, snapshot);
     });
-    // Fired only on a real transition — the two guard clauses above already
-    // make this method a no-op on a repeat call, so a double/duplicate
-    // start() can never record a duplicate circleStarted event either
-    // (Batch 1, Phase E instrumentation).
-    ref.read(analyticsServiceProvider).track(AnalyticsEventType.circleStarted);
   }
 
   /// Whether [recommendation] can start at once (R8.2, founder decision B):
@@ -1949,9 +1930,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
       );
       _notePlanActions(state);
       final snapshot = state;
-      ref
-          .read(analyticsServiceProvider)
-          .track(AnalyticsEventType.circleStarted);
       ref.read(storeSaveFailuresProvider.notifier).saved(UserStore.todaysCircle);
       await _persist(epoch, snapshot);
     }, forCircle: circleId);
@@ -2182,11 +2160,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
       _ensureCurrent(epoch);
       await _creditGuided(snapshot);
     });
-    // Fired only on a real transition, for the same reason start() above
-    // only fires once per Circle — this is also the frozen post-fix
-    // measurement protocol's "Daily Check-In completed" (see
-    // AnalyticsEventType.circleClosed's own doc comment).
-    ref.read(analyticsServiceProvider).track(AnalyticsEventType.circleClosed);
   }
 
   /// Records the user's optional "Did you try this activity?" answer
@@ -2200,9 +2173,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
   /// [CircleAttemptResponse.aLittle] clears any previously recorded
   /// [RecommendationState.usefulnessResponse] for today, since usefulness
   /// may only ever follow an affirmative attempt.
-  ///
-  /// Fires [AnalyticsEventType.circleAttemptReported] with the response as
-  /// allowlisted metadata — never free text, never a health claim.
   void reportAttempt(CircleAttemptResponse response) {
     final recommendation = state.recommendation;
     if (recommendation == null) return;
@@ -2219,12 +2189,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
       await _persist(epoch, snapshot);
       _openNewDayAfter(snapshot);
     });
-    ref
-        .read(analyticsServiceProvider)
-        .track(
-          AnalyticsEventType.circleAttemptReported,
-          metadata: {'response': response.wireName},
-        );
   }
 
   /// Records the user's optional self-reported usefulness rating (ADR-013
@@ -2250,12 +2214,6 @@ class RecommendationNotifier extends Notifier<RecommendationState> {
       await _persist(epoch, snapshot);
       _openNewDayAfter(snapshot);
     });
-    ref
-        .read(analyticsServiceProvider)
-        .track(
-          AnalyticsEventType.circleUsefulnessReported,
-          metadata: {'response': response.wireName},
-        );
   }
 
   /// Once [finished] — an earlier day's Circle, carried over, its

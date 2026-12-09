@@ -1,6 +1,6 @@
 # THIRTY — D2 content review pack (B8)
 
-> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-07T17:55:07.307941Z from the working tree at HEAD `3bf5435910ee1451c38e8a74a08de20772ac1d6c` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
+> **REVIEW ARTIFACT — DERIVED FROM CURRENT PRODUCTION COPY.** Not canonical authority: the product contract, ADR-024 and the code are. Generated 2026-12-09T18:45:41.688059Z from the working tree at HEAD `a7047264849165453a4981d7889b33c8ab3c7c86` (intentionally uncommitted B0–B8 work). Manifest: `MANIFEST.json`.
 
 ## A. Today
 
@@ -799,8 +799,6 @@ Voices: Locke, Heather, Milo, Brittney
 
 **`features/settings/presentation/widgets/you_data_card.dart`**
 
-- Share usage data
-- Off by default. It helps us understand what to improve. When on, THIRTY sends a few facts about your use: when you open the app, which need and activity it suggests, when you start and close a Circle, and your “Did you try it?” and “Was it useful?” answers — each with the date and time, the app version, a test-group label and a random ID made on this phone. Never your name, anything you type, or your History as a whole. Turning this off stops sending; what was already sent isn’t deleted.
 - Delete Circle history
 
 **`features/settings/presentation/widgets/you_personal_card.dart`**
@@ -952,7 +950,7 @@ Voices: Locke, Heather, Milo, Brittney
 - Thin: moreEnergy at ≈10 has 19 materially distinct sessions and 6 main pieces (ADR-024 §10 known risk).
 - Thin: moreEnergy at ≈30 has 19 materially distinct sessions and 7 main pieces (ADR-024 §10 known risk).
 - “Your routine” is still shown for History records from retired routines (development devices only; ADR-024 §3 keeps such records readable).
-- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 108 use ’.
+- Apostrophes are mixed: 1 live strings use a straight one (e.g. “Your reminder time is saved, but we couldn't confirm your device's timezone just now, so it isn't scheduled yet. This will resolve on its own the next time you open THIRTY.”) while 107 use ’.
 
 ## I. English catalogue (ARB)
 

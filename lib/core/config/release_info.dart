@@ -6,16 +6,16 @@
 /// `docs/product/adr/ADR-011-batch-1-post-fix-retention-cohort.md`).
 ///
 /// "THIRTY — BATCH 2 / RECOMMENDATION DIVERSITY" (`1.2.0+3`): the build
-/// under which the recommendation anti-repetition guard and the
-/// `recommendation_shown` analytics event shipped (see
+/// under which the recommendation anti-repetition guard and its
+/// recommendation analytics event (retired in I-1) shipped (see
 /// `docs/product/adr/ADR-012-batch-2-recommendation-diversity.md`).
 ///
 /// "THIRTY — V1 PRODUCTIZATION BATCH 1 / FREE FOUNDATION" (`1.3.0+4`): the
 /// build under which the frozen 21-placement V1 catalogue, the
 /// cross-direction diversity guard, the optional action-report foundation,
 /// the prospective local Circle journal, the read-only history/data
-/// controls, and the `circle_attempt_reported`/`circle_usefulness_reported`
-/// analytics events shipped (see
+/// controls, and the attempt and usefulness analytics events (retired in
+/// I-1) shipped (see
 /// `docs/product/adr/ADR-013-v1-free-foundation-and-journal.md`).
 ///
 /// "THIRTY — V1 PRODUCTIZATION BATCH 2A / CIRCLE PLANS + GUIDED SESSIONS"
@@ -69,7 +69,7 @@
 /// schedules against the device's actual resolved local IANA timezone,
 /// never a fixed/UTC fallback, so the user's chosen wall-clock time
 /// survives a DST transition; and the default-off analytics-consent gate
-/// (`ConsentGatedAnalyticsService`) both shipped in the same build. Live
+/// (retired in I-1) both shipped in the same build. Live
 /// billing proof (a real Play/RevenueCat test purchase) and live
 /// reminder-delivery proof both remain BLOCKED pending a real Android
 /// device — see that ADR's Consequences. A privacy policy and a support
@@ -78,15 +78,13 @@
 ///
 /// `1.7.0+9`: a narrow bootstrap correction only — no product surface
 /// changed. The first Play-delivered release AAB (`1.7.0+8`) shipped
-/// without `--dart-define-from-file=config/supabase.local.json`, so
-/// `main()`'s then-unconditional `SupabaseConfig.assertValid()` threw
-/// before `runApp` ever ran (a white screen on every launch). Fixed by
-/// replacing that fail-fast assertion with `isConfigured` plus
-/// `initializeSupabaseIfConfigured` (`main.dart`), which now treats a
-/// missing/invalid Supabase configuration exactly like a reachability
-/// failure — non-fatal, `runApp` always runs — and by gating
-/// `SupabaseAnalyticsService` on the new `supabaseAvailableProvider` so it
-/// never attempts to touch an uninitialized client in the first place.
+/// without its analytics backend configuration, so `main()`'s then
+/// fail-fast configuration assertion threw before `runApp` ever ran (a
+/// white screen on every launch). Fixed by treating a missing or invalid
+/// analytics backend configuration exactly like a reachability failure —
+/// non-fatal, `runApp` always runs — and by never touching an
+/// uninitialized client. (That legacy analytics integration was removed
+/// entirely in I-1.)
 ///
 /// "THIRTY — STEP 1 / FOUR-DESTINATION NAVIGATION SHELL + REMINDER
 /// RETURN-RITUAL AMENDMENT" (`1.7.0+10`): the build under which the

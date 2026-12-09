@@ -4,9 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thirty/core/analytics/analytics_consent.dart';
-import 'package:thirty/core/analytics/analytics_event_type.dart';
-import 'package:thirty/core/analytics/analytics_service.dart';
 import 'package:thirty/core/premium/entitlement_gateway.dart';
 import 'package:thirty/core/premium/entitlement_status.dart';
 import 'package:thirty/core/premium/premium_access.dart';
@@ -35,11 +32,6 @@ import 'package:thirty/features/settings/application/first_name_provider.dart';
 /// recorded Circle: the journal, today's Circle session, the selection
 /// history drawn from past Circles, and everything learned from them. Today is
 /// re-derived from the empty store. Preferences survive.
-class _SilentAnalytics implements AnalyticsService {
-  @override
-  void track(AnalyticsEventType type, {Map<String, Object?>? metadata}) {}
-}
-
 void main() {
   final today = DateTime(2026, 10, 8, 14);
 
@@ -51,7 +43,6 @@ void main() {
     reminderHourKey: 19,
     reminderMinuteKey: 5,
     themeModeKey: 'dark',
-    analyticsConsentKey: true,
     firstBreathLastPlayedDateKey: '2026-10-08',
   };
 
@@ -65,7 +56,6 @@ void main() {
         sharedPreferencesProvider.overrideWithValue(prefs),
         nowProvider.overrideWithValue(today),
         eventClockProvider.overrideWithValue(() => today),
-        analyticsServiceProvider.overrideWithValue(_SilentAnalytics()),
         entitlementGatewayProvider.overrideWithValue(
           QaEntitlementGateway(
             entitled ? EntitlementStatus.active : EntitlementStatus.inactive,

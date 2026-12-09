@@ -2,8 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_event_type.dart';
-import 'package:thirty/core/analytics/analytics_service.dart';
 import 'package:thirty/core/premium/premium_access.dart';
 import 'package:thirty/core/providers/clock_provider.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
@@ -11,25 +9,6 @@ import 'package:thirty/features/home/application/activity_catalog.dart';
 import 'package:thirty/features/home/application/circle_journal.dart';
 import 'package:thirty/features/home/application/recommendation_provider.dart';
 import 'package:thirty/features/home/domain/recommendation_engine.dart';
-
-/// Records every [track] call instead of reaching Supabase — lets Phase E
-/// instrumentation tests assert exactly which events fired, in which
-/// order, without any network dependency.
-class _RecordingAnalyticsService implements AnalyticsService {
-  final List<AnalyticsEventType> events = [];
-
-  /// Every [track] call's [type] and [metadata] together — [events] alone
-  /// (kept for the existing Batch 1 assertions below) can't tell two same-
-  /// type calls' metadata apart.
-  final List<(AnalyticsEventType type, Map<String, Object?>? metadata)> calls =
-      [];
-
-  @override
-  void track(AnalyticsEventType type, {Map<String, Object?>? metadata}) {
-    events.add(type);
-    calls.add((type, metadata));
-  }
-}
 
 final _today = DateTime(2026, 8, 2, 9);
 final _laterToday = DateTime(2026, 8, 2, 10);
@@ -50,7 +29,6 @@ class _TestClock {
 Future<(ProviderContainer, _TestClock)> _containerWith(
   Map<String, Object> storedPrefs, {
   DateTime? now,
-  AnalyticsService? analytics,
   bool entitled = false,
 }) async {
   SharedPreferences.setMockInitialValues(storedPrefs);
@@ -63,8 +41,6 @@ Future<(ProviderContainer, _TestClock)> _containerWith(
       nowProvider.overrideWithValue(now ?? _today),
       eventClockProvider.overrideWithValue(clock.call),
       premiumEntitlementProvider.overrideWithValue(entitled),
-      if (analytics != null)
-        analyticsServiceProvider.overrideWithValue(analytics),
     ],
   );
   return (container, clock);
@@ -582,155 +558,6 @@ void main() {
       expect(state.closedAt, isNull);
     });
 
-    group('Batch 1 instrumentation (Phase E)', () {
-      test('start() records exactly one circleStarted event', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          _chosenToday(),
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        container.read(recommendationProvider.notifier).start();
-
-        expect(analytics.events, [AnalyticsEventType.circleStarted]);
-      });
-
-      test('close() records exactly one circleClosed event', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          _chosenToday(),
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        container.read(recommendationProvider.notifier).start();
-        container.read(recommendationProvider.notifier).close();
-
-        expect(analytics.events, [
-          AnalyticsEventType.circleStarted,
-          AnalyticsEventType.circleClosed,
-        ]);
-      });
-
-      test(
-        'a no-op start() (already started) records no additional event',
-        () async {
-          final analytics = _RecordingAnalyticsService();
-          final (container, _) = await _containerWith(
-            _chosenToday(),
-            now: _today,
-            analytics: analytics,
-          );
-          addTearDown(container.dispose);
-
-          container.read(recommendationProvider.notifier).start();
-          container.read(recommendationProvider.notifier).start();
-
-          expect(analytics.events, [AnalyticsEventType.circleStarted]);
-        },
-      );
-
-      test('a no-op close() (already closed, or before start()) records no '
-          'additional event', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          _chosenToday(),
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        // Before start(): no-op.
-        container.read(recommendationProvider.notifier).close();
-        expect(analytics.events, isEmpty);
-
-        container.read(recommendationProvider.notifier).start();
-        container.read(recommendationProvider.notifier).close();
-        container.read(recommendationProvider.notifier).close();
-
-        expect(analytics.events, [
-          AnalyticsEventType.circleStarted,
-          AnalyticsEventType.circleClosed,
-        ]);
-      });
-    });
-
-    group('Batch 2 instrumentation (Phase F) — recommendationShown', () {
-      test(
-        'chooseIntention() records exactly one recommendationShown event, '
-        'carrying the stable intention and activity_id, never display copy',
-        () async {
-          final analytics = _RecordingAnalyticsService();
-          final (container, _) = await _containerWith(
-            {},
-            now: _today,
-            analytics: analytics,
-          );
-          addTearDown(container.dispose);
-
-          container
-              .read(recommendationProvider.notifier)
-              .chooseIntention(Intention.moreEnergy);
-          final activityId = container
-              .read(recommendationProvider)
-              .recommendation!
-              .activityId;
-
-          expect(analytics.events, [AnalyticsEventType.recommendationShown]);
-          final (type, metadata) = analytics.calls.single;
-          expect(type, AnalyticsEventType.recommendationShown);
-          expect(metadata, {
-            'intention': Intention.moreEnergy.name,
-            'activity_id': activityId.name,
-          });
-        },
-      );
-
-      test('a no-op chooseIntention() (recommendation already exists today) '
-          'records no additional event', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          _chosenToday(),
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        container
-            .read(recommendationProvider.notifier)
-            .chooseIntention(Intention.clearerHead);
-
-        expect(analytics.events, isEmpty);
-      });
-
-      test('start() and close() still record only their own Batch 1 events — '
-          'unaffected by the new recommendationShown event', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          {},
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        container
-            .read(recommendationProvider.notifier)
-            .chooseIntention(Intention.moreEnergy);
-        container.read(recommendationProvider.notifier).start();
-        await pumpEventQueue();
-        container.read(recommendationProvider.notifier).close();
-
-        expect(analytics.events, [
-          AnalyticsEventType.recommendationShown,
-          AnalyticsEventType.circleStarted,
-          AnalyticsEventType.circleClosed,
-        ]);
-      });
-    });
-
     group('Recommendation content (ADR-013 §3)', () {
       test(
         'carries circleId (== today), the raw intention, and catalogVersion',
@@ -1069,56 +896,6 @@ void main() {
         final state = container.read(recommendationProvider);
         expect(state.attemptResponse, CircleAttemptResponse.notToday);
         expect(state.usefulnessResponse, isNull);
-      });
-
-      test('action-report analytics fire only on a genuine recorded '
-          'response, never on a no-op call', () async {
-        final analytics = _RecordingAnalyticsService();
-        final (container, _) = await _containerWith(
-          _chosenToday(),
-          now: _today,
-          analytics: analytics,
-        );
-        addTearDown(container.dispose);
-
-        // No-op: not closed yet.
-        container
-            .read(recommendationProvider.notifier)
-            .reportAttempt(CircleAttemptResponse.yes);
-        expect(analytics.events, isEmpty);
-
-        container.read(recommendationProvider.notifier).start();
-        container.read(recommendationProvider.notifier).close();
-        // No-op: no affirmative attempt yet.
-        container
-            .read(recommendationProvider.notifier)
-            .reportUsefulness(CircleUsefulnessResponse.veryUseful);
-        expect(analytics.events, [
-          AnalyticsEventType.circleStarted,
-          AnalyticsEventType.circleClosed,
-        ]);
-
-        container
-            .read(recommendationProvider.notifier)
-            .reportAttempt(CircleAttemptResponse.yes);
-        container
-            .read(recommendationProvider.notifier)
-            .reportUsefulness(CircleUsefulnessResponse.veryUseful);
-
-        expect(analytics.events, [
-          AnalyticsEventType.circleStarted,
-          AnalyticsEventType.circleClosed,
-          AnalyticsEventType.circleAttemptReported,
-          AnalyticsEventType.circleUsefulnessReported,
-        ]);
-        final attemptCall = analytics.calls.firstWhere(
-          (call) => call.$1 == AnalyticsEventType.circleAttemptReported,
-        );
-        expect(attemptCall.$2, {'response': 'yes'});
-        final usefulnessCall = analytics.calls.firstWhere(
-          (call) => call.$1 == AnalyticsEventType.circleUsefulnessReported,
-        );
-        expect(usefulnessCall.$2, {'response': 'veryUseful'});
       });
     });
 

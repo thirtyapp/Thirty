@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:thirty/core/branding/thirty_brand_lockup.dart';
 import 'package:thirty/core/routing/app_router.dart';
 import 'package:thirty/core/routing/app_shell.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/core/widgets/thirty_button.dart';
 import 'package:thirty/features/home/application/phase_d_retirement.dart';
 import 'package:thirty/features/home/application/v1_premium_retirement.dart';
@@ -319,6 +320,9 @@ void main() {
           value != PersistedKeyClass.priorUse) {
         continue;
       }
+      // I-1: the retired usage-data choice is removed at start-up, so the
+      // Welcome is recorded instead; its own case follows this loop.
+      if (retiredLegacyTelemetryKeys.contains(key)) continue;
       for (final (shape, stored) in [
         ('corrupt text', '{not json'),
         ('the wrong type', 7),
@@ -340,6 +344,26 @@ void main() {
           }
         });
       }
+    }
+  });
+
+  group('I-1: the retired usage-data choice alone', () {
+    for (final (shape, stored) in [
+      ('corrupt text', '{not json'),
+      ('the wrong type', 7),
+      ('on', true),
+    ]) {
+      testWidgets('($shape): no Welcome; the choice is retired unread and '
+          'the Welcome recorded as passed', (tester) async {
+        final values = {..._bootstrapped, legacyTelemetryConsentKey: stored};
+        final run = await launch(tester, values: values, settle: false);
+        expect(run.welcomeNeeded, isFalse);
+        await tester.pumpAndSettle();
+        _expectNoWelcome();
+        final after = await persisted(run.disk);
+        expect(after.containsKey(legacyTelemetryConsentKey), isFalse);
+        expect(after[onboardingWelcomeSeenKey], isTrue);
+      });
     }
   });
 

@@ -4,15 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'core/app/thirty_app.dart';
-import 'core/config/supabase_config.dart';
 import 'core/premium/premium_access.dart';
 import 'core/providers/shared_preferences_provider.dart';
-import 'core/providers/supabase_availability_provider.dart';
 import 'core/qa/qa_premium_gate.dart';
 import 'core/qa/qa_premium_harness.dart';
+import 'core/storage/legacy_telemetry_retirement.dart';
 import 'features/personal_circle/application/guidance_conductor.dart';
 import 'features/personal_circle/application/guidance_voice.dart';
 import 'features/reminder/application/reminder_provider.dart';
@@ -20,26 +18,6 @@ import 'features/home/application/circle_history_deletion.dart';
 import 'features/home/application/phase_d_retirement.dart';
 import 'features/home/application/v1_premium_retirement.dart';
 import 'features/onboarding/application/onboarding_provider.dart';
-
-/// ADR-013 §8 — optional analytics must never own the local product's own
-/// startup availability. Missing configuration (`!config.isConfigured`)
-/// and a reachability/network failure inside `Supabase.initialize` itself
-/// (e.g. no connectivity at cold start) are both non-fatal for the same
-/// reason: Supabase backs only the one narrow, consent-gated analytics path
-/// (`analytics_service.dart`), never the Free product. Either way this
-/// resolves to `false` and `runApp` still runs — never throws.
-Future<bool> initializeSupabaseIfConfigured(SupabaseConfig config) async {
-  if (!config.isConfigured) return false;
-  try {
-    await Supabase.initialize(
-      url: config.url,
-      publishableKey: config.publishableKey,
-    );
-    return true;
-  } catch (_) {
-    return false;
-  }
-}
 
 /// The local store's start-up sequence, before anything else reads it —
 /// then whether this start opens on the Welcome (G-01, [welcomeNeeded]).
@@ -50,8 +28,13 @@ Future<bool> initializeSupabaseIfConfigured(SupabaseConfig config) async {
 /// records, which the bootstrap retires, and a pending Delete Circle
 /// history, which it finishes, are taken into account first (G01-01,
 /// [keepEvidenceRetiredAtStartup]; G01-02,
-/// [keepEvidenceAcrossPendingDeletion]).
+/// [keepEvidenceAcrossPendingDeletion]). So is the retired telemetry's
+/// usage-data choice, which the bootstrap removes last, and only once the
+/// earlier use it shows is safe without it (I-1, I1-W1,
+/// [retireLegacyTelemetryChoiceKeepingEvidence]).
 Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
+  // I1-W1: what the store held before anything below runs.
+  final priorUse = PriorUseAtStartup.of(sharedPreferences);
   final retiredEvidence = await keepEvidenceRetiredAtStartup(sharedPreferences);
   final deletionRecorded = await keepEvidenceAcrossPendingDeletion(
     sharedPreferences,
@@ -63,6 +46,10 @@ Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
   // ADR-024: Phase D's Paths, routines and maintenance are retired before
   // public release — kept Circles stay exactly as kept (once; idempotent).
   await retirePhaseDPremium(sharedPreferences);
+  // I-1: the retired telemetry's identifier and label are removed locally,
+  // never read or sent (idempotent; nothing writes them any more) — always,
+  // whatever else this start manages to write (I1-W1).
+  await retireLegacyTelemetryHousekeeping(sharedPreferences);
   // Audit remediation R3: a Delete Circle history the app stopped in the
   // middle of is finished before anything reads the store. If it still
   // can't be, its intent stays recorded: no new Circle begins until it is
@@ -75,17 +62,18 @@ Future<bool> bootstrapLocalStore(SharedPreferences sharedPreferences) async {
   if (evidenceBeforeBootstrap) {
     await keepEvidenceRetiredAtStartupAfter(sharedPreferences);
   }
+  // I1-W1: the retired usage-data choice goes last — after every other
+  // retirement and deletion above — and only once the earlier use it shows
+  // survives without it; otherwise it stays, unread, for the next start.
+  await retireLegacyTelemetryChoiceKeepingEvidence(sharedPreferences, priorUse);
   return welcomeNeeded(
     sharedPreferences,
-    evidenceBeforeBootstrap: evidenceBeforeBootstrap,
+    evidenceBeforeBootstrap: evidenceBeforeBootstrap || priorUse.retiredChoice,
   );
 }
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  const config = SupabaseConfig.fromEnvironment;
-  final supabaseAvailable = await initializeSupabaseIfConfigured(config);
 
   final sharedPreferences = await SharedPreferences.getInstance();
   final showWelcome = await bootstrapLocalStore(sharedPreferences);
@@ -98,7 +86,6 @@ Future<void> main() async {
     runApp(
       QaPremiumHarnessApp(
         genuinePreferences: sharedPreferences,
-        supabaseAvailable: supabaseAvailable,
         guidanceVoices: guidanceVoices,
       ),
     );
@@ -108,7 +95,6 @@ Future<void> main() async {
   final container = ProviderContainer(
     overrides: [
       sharedPreferencesProvider.overrideWithValue(sharedPreferences),
-      supabaseAvailableProvider.overrideWithValue(supabaseAvailable),
       bundledGuidanceVoicesProvider.overrideWithValue(guidanceVoices),
       welcomeNeededAtStartupProvider.overrideWithValue(showWelcome),
     ],

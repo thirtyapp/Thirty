@@ -5,8 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 // The platform store is the test's disk; it ships with shared_preferences.
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
-import 'package:thirty/core/analytics/tester_identity_provider.dart';
 import 'package:thirty/core/providers/theme_mode_provider.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/features/home/application/circle_history_deletion.dart';
 import 'package:thirty/features/home/application/circle_journal.dart';
 import 'package:thirty/features/home/application/phase_d_retirement.dart';
@@ -72,6 +72,7 @@ Future<FaultDisk> _migrationsOnly(Map<String, Object> values) async {
   final prefs = await _over(disk);
   await retireV1Premium(prefs);
   await retirePhaseDPremium(prefs);
+  await retireLegacyTelemetryHousekeeping(prefs);
   try {
     await completeInterruptedHistoryDeletion(prefs);
   } catch (_) {}
@@ -265,6 +266,9 @@ void main() {
 
   group('4. other evidence that survives the deletion', () {
     for (final key in evidenceSurvivingHistoryDeletionKeys) {
+      // I-1: the retired usage-data choice is itself retired at start-up;
+      // its own case follows this loop.
+      if (retiredLegacyTelemetryKeys.contains(key)) continue;
       test('$key beside a pending deletion: recognised, no onboarding '
           'write, $key as the deletion leaves it', () async {
         final values = {..._pending, key: 7, circleJournalKey: '[]'};
@@ -277,6 +281,36 @@ void main() {
       });
     }
 
+    test('I-1: the retired usage-data choice beside a pending deletion: '
+        'recognised; the choice is retired and the Welcome recorded once, '
+        'and everything else is as the migrations leave it', () async {
+      final values = {
+        ..._pending,
+        legacyTelemetryConsentKey: 7,
+        circleJournalKey: '[]',
+      };
+      final (welcome, disk) = await _bootstrap(values);
+      final reference = await _migrationsOnly(values);
+      expect(welcome, isFalse);
+      expect(
+        disk.attempts.where((w) => w == 'set $onboardingWelcomeSeenKey'),
+        hasLength(1),
+      );
+      final after = await persisted(disk);
+      expect(after.containsKey(legacyTelemetryConsentKey), isFalse);
+      expect(after[onboardingWelcomeSeenKey], isTrue);
+      // I1-W1: the choice is not a migration; it goes last, once the
+      // Welcome is confirmed.
+      expect(
+        {...after}..remove(onboardingWelcomeSeenKey),
+        {...await persisted(reference)}..remove(legacyTelemetryConsentKey),
+      );
+      expect(
+        disk.attempts.indexOf('set $onboardingWelcomeSeenKey'),
+        lessThan(disk.attempts.indexOf('remove $legacyTelemetryConsentKey')),
+      );
+    });
+
     test('13. a full store: everything the deletion is not authorised to '
         'remove is byte-identical; class C and unknown keys too', () async {
       final values = <String, Object>{
@@ -288,7 +322,7 @@ void main() {
         keptCirclesKey: '{not json',
         circlePlansKey: '{not json',
         themeModeKey: 'dark',
-        analyticsTesterIdKey: 'tester-1',
+        legacyTelemetryIdentifierKey: 'tester-1',
         'some_future_sdk_key': 3,
         v1PremiumRetiredKey: true,
         phaseDPremiumRetiredKey: true,
@@ -304,11 +338,13 @@ void main() {
         firstNameKey,
         keptCirclesKey,
         themeModeKey,
-        analyticsTesterIdKey,
         'some_future_sdk_key',
       ]) {
         expect(after[key], values[key], reason: key);
       }
+      // I-1: the retired telemetry identifier is removed by the bootstrap's
+      // own retirement, never read.
+      expect(after.containsKey(legacyTelemetryIdentifierKey), isFalse);
       expect(after.containsKey(onboardingWelcomeSeenKey), isFalse);
     });
 
@@ -456,6 +492,8 @@ void main() {
     for (final key in _evidenceKeys) {
       if (key == historyDeletionPendingKey) continue;
       if (evidenceRetiredAtStartupKeys.contains(key)) continue;
+      // I-1: the retired usage-data choice: its own case below.
+      if (retiredLegacyTelemetryKeys.contains(key)) continue;
       test('11. $key alone, no deletion pending: recognised, nothing '
           'written by onboarding', () async {
         final values = {key: 7};
@@ -466,6 +504,23 @@ void main() {
         expect((await persisted(disk))[key], 7);
       });
     }
+
+    test('11. I-1: the retired usage-data choice alone — still recognised, '
+        'the flag recorded once, before the choice goes (I1-W1)', () async {
+      final values = {legacyTelemetryConsentKey: 7};
+      final (welcome, disk) = await _bootstrap(values);
+      final reference = await _migrationsOnly(values);
+      expect(welcome, isFalse);
+      expect(disk.attempts, [
+        ...reference.attempts,
+        'set $onboardingWelcomeSeenKey',
+        'remove $legacyTelemetryConsentKey',
+      ]);
+      expect(
+        (await persisted(disk)).containsKey(legacyTelemetryConsentKey),
+        isFalse,
+      );
+    });
 
     for (final key in evidenceRetiredAtStartupKeys) {
       test('12. G01-01: $key alone, retirement due — still recognised, the '

@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_consent.dart';
 import 'package:thirty/core/config/release_info.dart';
 import 'package:thirty/core/l10n/thirty_locales.dart';
 import 'package:thirty/core/premium/entitlement_gateway.dart';
@@ -17,6 +16,7 @@ import 'package:thirty/core/premium/premium_access.dart';
 import 'package:thirty/core/providers/clock_provider.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/reminder/reminder_gateway.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/core/theme/design_tokens.dart';
 import 'package:thirty/features/premium/presentation/widgets/premium_restore_footer.dart';
 import 'package:thirty/features/settings/presentation/settings_page.dart';
@@ -111,14 +111,14 @@ Future<void> _pumpYou(
   double textScale = 1.0,
   (Size, double) view = _s25,
   EntitlementStatus entitlement = EntitlementStatus.inactive,
-  bool? analyticsConsent,
+  bool? retiredUsageChoice,
 }) async {
   tester.view.physicalSize = view.$1;
   tester.view.devicePixelRatio = view.$2;
   addTearDown(tester.view.reset);
 
   SharedPreferences.setMockInitialValues({
-    analyticsConsentKey: ?analyticsConsent,
+    legacyTelemetryConsentKey: ?retiredUsageChoice,
   });
   final prefs = await SharedPreferences.getInstance();
   final container = ProviderContainer(
@@ -154,9 +154,6 @@ Future<void> _pumpYou(
   );
   await tester.pumpAndSettle();
   expect(container.read(entitlementStatusProvider), entitlement);
-  if (analyticsConsent != null) {
-    expect(container.read(analyticsConsentProvider), analyticsConsent);
-  }
 }
 
 final _page = find.byType(Scrollable).first;
@@ -454,15 +451,15 @@ void main() {
       EntitlementStatus.active,
     ]) {
       for (final consent in [null, false, true]) {
-        testWidgets('Premium ${entitlement.name}, analytics consent '
-            '${consent ?? 'never asked'}: the same disclaimer, in full', (
+        testWidgets('Premium ${entitlement.name}, retired usage-data choice '
+            '${consent ?? 'never made'}: the same disclaimer, in full', (
           tester,
         ) async {
           final semantics = tester.ensureSemantics();
           await _pumpYou(
             tester,
             entitlement: entitlement,
-            analyticsConsent: consent,
+            retiredUsageChoice: consent,
           );
           await _scrollTo(tester, find.text(_consult));
           for (final text in ['THIRTY', _version, _title, _body, _consult]) {

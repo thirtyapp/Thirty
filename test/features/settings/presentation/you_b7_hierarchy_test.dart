@@ -3,12 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_consent.dart';
 import 'package:thirty/core/app/thirty_app.dart';
 import 'package:thirty/core/premium/entitlement_status.dart';
 import 'package:thirty/core/premium/premium_access.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/routing/app_router.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/features/personal_circle/application/guidance_voice.dart';
 import 'package:thirty/features/personal_circle/domain/spoken_cues.dart';
 import 'package:thirty/features/personal_circle/presentation/yours_page.dart';
@@ -92,7 +92,6 @@ void main() {
         'Appearance',
         if (paid) SpokenGuidanceCopy.title,
         'Data & privacy',
-        'Share usage data',
         'Copy as text',
         'Delete Circle history',
         'About',
@@ -109,21 +108,14 @@ void main() {
         find.text(SpokenGuidanceCopy.title),
         paid ? findsOneWidget : findsNothing,
       );
-      // Founder decision (B7): usage-data consent sits in Data & privacy,
-      // once; Reset suggestion preferences stays in What THIRTY remembers.
-      const usage = 'Share usage data';
-      expect(find.text(usage), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(YouDataCard),
-          matching: find.text(usage),
-        ),
-        findsOneWidget,
-      );
+      // I-1 / COPY-1a: the legacy usage-data row is gone from every group;
+      // Reset suggestion preferences stays in What THIRTY remembers.
+      expect(find.text('Share usage data'), findsNothing);
+      expect(find.byKey(const ValueKey('you.analytics')), findsNothing);
       expect(
         find.descendant(
           of: find.byType(YouPreferencesCard),
-          matching: find.text(usage),
+          matching: find.text('Copy as text'),
         ),
         findsNothing,
       );
@@ -162,27 +154,25 @@ void main() {
     });
   }
 
-  testWidgets('the move keeps consent exactly as it was: a stored "on" '
-      'shows on, and the switch still sets it', (tester) async {
+  testWidgets('I-1: a retired usage-data "on" left in the store shows no '
+      'row and no switch in Data & privacy, and You never reads it', (
+    tester,
+  ) async {
     await pumpYou(
       tester,
       EntitlementStatus.inactive,
-      stored: const {analyticsConsentKey: true},
+      stored: const {legacyTelemetryConsentKey: true},
     );
-    final toggle = find.descendant(
-      of: find.byKey(const ValueKey('you.analytics')),
-      matching: find.byType(Switch),
-    );
+    expect(find.text('Share usage data'), findsNothing);
+    expect(find.byKey(const ValueKey('you.analytics')), findsNothing);
     expect(
-      find.descendant(of: find.byType(YouDataCard), matching: toggle),
-      findsOneWidget,
+      find.descendant(
+        of: find.byType(YouDataCard),
+        matching: find.byType(Switch),
+      ),
+      findsNothing,
     );
-    expect(tester.widget<Switch>(toggle).value, isTrue);
-    await tester.tap(toggle);
-    await tester.pumpAndSettle();
-    final container = ProviderScope.containerOf(
-      tester.element(find.byType(YouDataCard)),
-    );
-    expect(container.read(analyticsConsentProvider), isFalse);
+    expect(find.text('Copy as text'), findsOneWidget);
+    expect(find.text('Delete Circle history'), findsOneWidget);
   });
 }

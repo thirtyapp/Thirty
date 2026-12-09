@@ -14,9 +14,9 @@ import 'you_group_card.dart';
 
 /// You's "Preferences" group (Phase C1): the daily reminder, appearance
 /// and spoken guidance (V2 Phase D2 — only in a build that bundles it) as
-/// rows of one grouped card. Analytics consent is a privacy control and
-/// lives in Data & privacy ([YouDataCard]; founder decision, B7). Each row's behaviour
-/// is unchanged from before C1 — only the surface around them changed.
+/// rows of one grouped card. Privacy controls live in Data & privacy
+/// ([YouDataCard]; founder decision, B7). Each row's behaviour is unchanged
+/// from before C1 — only the surface around them changed.
 ///
 /// North Star convergence: each row gains a quiet decorative icon and a
 /// title / detail hierarchy, and each switch row is announced as one

@@ -158,13 +158,6 @@ const allowlist = [
     'treatment',
     'the journal\'s wire keys for the lighter/fuller treatment used',
   ),
-  (
-    'unsupported health claim',
-    'lib/features/settings/presentation/widgets/you_data_card.dart',
-    'improve',
-    'usage data "helps us understand what to improve" — the app, not the '
-        'user',
-  ),
 ];
 
 void main() {

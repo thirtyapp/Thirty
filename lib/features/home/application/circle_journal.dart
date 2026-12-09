@@ -7,9 +7,9 @@
 /// analytics: it is a bounded, versioned, on-device history of what
 /// actually happened on each local day's Circle, recorded prospectively
 /// (from the day this shipped forward) rather than reconstructed from
-/// Batch 2's short per-intention anti-repetition history or from Supabase
-/// analytics events — see [CircleJournalRepository]'s own doc comment for
-/// why neither of those sources is a legitimate substitute.
+/// Batch 2's short per-intention anti-repetition history — see
+/// [CircleJournalRepository]'s own doc comment for why that is not a
+/// legitimate substitute.
 ///
 /// Device-local only: this is `SharedPreferences`, like every other piece
 /// of THIRTY's state (AGENTS.md §5), and is never sent anywhere. See
@@ -674,13 +674,8 @@ const circleJournalMaxRecords = 366;
 
 /// Reads, writes, and bounds THIRTY's prospective local Circle journal.
 ///
-/// **Not analytics.** The existing Supabase `analytics_events` table
-/// (`analytics_service.dart`) remains a narrow, pseudonymous, append-only
-/// behavioural-measurement sink with no per-user read path in the app
-/// itself — it was never designed to be queried back as a personal
-/// record, and doing so would also silently turn Supabase into exactly
-/// the "general application backend" AGENTS.md §5 and this batch's own
-/// authority both rule out.
+/// **Not analytics.** The journal is a personal on-device record; it is
+/// never a measurement sink, and nothing in it is sent anywhere.
 ///
 /// **Not derived from Batch 2's anti-repetition history.**
 /// `recommendation_provider.dart`'s per-[Intention]

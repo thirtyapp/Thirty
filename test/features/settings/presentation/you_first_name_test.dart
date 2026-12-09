@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,16 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_event_type.dart';
-import 'package:thirty/core/analytics/analytics_service.dart';
-import 'package:thirty/core/app/thirty_app.dart';
 import 'package:thirty/core/l10n/thirty_locales.dart';
 import 'package:thirty/core/premium/entitlement_gateway.dart';
 import 'package:thirty/core/premium/entitlement_status.dart';
 import 'package:thirty/core/premium/premium_access.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/reminder/reminder_gateway.dart';
-import 'package:thirty/core/routing/app_router.dart';
 import 'package:thirty/core/theme/design_tokens.dart';
 import 'package:thirty/features/home/application/activity_catalog.dart';
 import 'package:thirty/features/home/application/circle_journal.dart';
@@ -67,15 +62,6 @@ class _FakeEntitlementGateway implements EntitlementGateway {
   Future<RestoreOutcome> restore() async => RestoreOutcome.notFound;
   @override
   Future<String?> managementUrl() async => null;
-}
-
-class _RecordingAnalyticsService implements AnalyticsService {
-  final List<(AnalyticsEventType, Map<String, Object?>?)> events = [];
-
-  @override
-  void track(AnalyticsEventType type, {Map<String, Object?>? metadata}) {
-    events.add((type, metadata));
-  }
 }
 
 Future<void> _loadFont(String family, List<String> files) async {
@@ -481,52 +467,6 @@ void main() {
       expect(copied, hasLength(1));
       expect(copied.single, contains('entries'));
       expect(copied.single, isNot(contains('Thomas')));
-    });
-
-    testWidgets('no analytics event carries the name — through app start, '
-        'opening You and saving a name', (tester) async {
-      tester.view.physicalSize = const Size(412, 915);
-      tester.view.devicePixelRatio = 1.0;
-      addTearDown(tester.view.reset);
-      SharedPreferences.setMockInitialValues({
-        firstNameKey: 'Thomas',
-        firstNamePromptSeenKey: true,
-        'analytics_consent_v1': true,
-      });
-      final prefs = await SharedPreferences.getInstance();
-      final analytics = _RecordingAnalyticsService();
-      final container = ProviderContainer(
-        overrides: [
-          sharedPreferencesProvider.overrideWithValue(prefs),
-          analyticsServiceProvider.overrideWithValue(analytics),
-          entitlementGatewayProvider.overrideWithValue(
-            _FakeEntitlementGateway(),
-          ),
-          reminderGatewayProvider.overrideWithValue(_FakeReminderGateway()),
-        ],
-      );
-      addTearDown(container.dispose);
-      addTearDown(() => appRouter.go('/'));
-      await container.read(entitlementStatusProvider.notifier).initialize();
-      await tester.pumpWidget(
-        UncontrolledProviderScope(
-          container: container,
-          child: const ThirtyApp(),
-        ),
-      );
-      await tester.pumpAndSettle();
-      appRouter.go('/settings');
-      await tester.pumpAndSettle();
-      await _openEditor(tester);
-      await tester.enterText(_field, 'Thomasina');
-      await tester.tap(find.text('Save'));
-      await tester.pumpAndSettle();
-
-      expect(analytics.events, isNotEmpty, reason: 'app start is tracked');
-      for (final (type, metadata) in analytics.events) {
-        final payload = jsonEncode({'type': type.wireName, 'meta': metadata});
-        expect(payload, isNot(contains('Thomas')), reason: type.wireName);
-      }
     });
 
     testWidgets('"Delete Circle history" keeps the name', (tester) async {

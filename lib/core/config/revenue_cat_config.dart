@@ -1,7 +1,7 @@
 /// THIRTY's RevenueCat billing configuration, read from compile-time
-/// environment values (see `--dart-define-from-file`) — same pattern as
-/// `supabase_config.dart`, deliberately kept free of any dependency on
-/// `purchases_flutter` so this stays plain, fast unit-testable Dart.
+/// environment values (see `--dart-define-from-file`), deliberately kept
+/// free of any dependency on `purchases_flutter` so this stays plain, fast
+/// unit-testable Dart.
 ///
 /// **No real identifier is ever committed here or anywhere else in this
 /// repository.** [androidApiKey] and [entitlementId] are supplied only at
@@ -10,8 +10,7 @@
 /// and `docs/product/adr/ADR-017-v1-step5-revenuecat-billing.md` for the
 /// exact external setup this depends on.
 ///
-/// Unlike [SupabaseConfig.assertValid], missing RevenueCat configuration
-/// deliberately never throws — frozen architecture §7/§24 requires Free to
+/// Missing RevenueCat configuration deliberately never throws — frozen architecture §7/§24 requires Free to
 /// stay completely independent of billing, so a missing or malformed key
 /// must fail closed for Premium only, never crash startup. See
 /// [isConfigured] and `entitlement_gateway.dart`'s `UnavailableEntitlementGateway`.

@@ -5,7 +5,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:thirty/core/analytics/analytics_consent.dart';
 import 'package:thirty/core/l10n/thirty_locales.dart';
 import 'package:thirty/core/premium/entitlement_gateway.dart';
 import 'package:thirty/core/premium/entitlement_status.dart';
@@ -318,9 +317,8 @@ void main() {
   );
 
   testWidgets(
-    'exposes an analytics consent toggle, defaulting to off and updating '
-    'the real analyticsConsentProvider the app reads before transmitting '
-    'anything',
+    'I-1 / COPY-1a: the legacy usage-data row is gone from Data & privacy; '
+    'Copy as text and Delete Circle history remain',
     (tester) async {
       final gateway = _FakeEntitlementGateway();
       final (widget, container) = await _wrap(gateway: gateway);
@@ -329,15 +327,10 @@ void main() {
       await tester.pumpWidget(widget);
       await tester.pumpAndSettle();
 
-      expect(container.read(analyticsConsentProvider), isFalse);
-      expect(find.text('Share usage data'), findsOneWidget);
-
-      await tester.ensureVisible(_switchIn('you.analytics'));
-      await tester.pumpAndSettle();
-      await tester.tap(_switchIn('you.analytics'));
-      await tester.pumpAndSettle();
-
-      expect(container.read(analyticsConsentProvider), isTrue);
+      expect(find.text('Share usage data'), findsNothing);
+      expect(find.byKey(const ValueKey('you.analytics')), findsNothing);
+      expect(find.text('Copy as text'), findsOneWidget);
+      expect(find.text('Delete Circle history'), findsOneWidget);
     },
   );
 

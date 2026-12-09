@@ -24,7 +24,6 @@ import '../../features/plans/application/circle_plans_provider.dart';
 import '../../features/plans/domain/circle_plan.dart';
 import '../../features/plans/domain/plan_stage_provenance.dart';
 import '../../features/settings/application/first_name_provider.dart';
-import '../analytics/analytics_service.dart';
 import '../dev_preview/paced_qa_bench_page.dart';
 import '../premium/premium_access.dart';
 import '../providers/clock_provider.dart';
@@ -32,7 +31,6 @@ import '../providers/shared_preferences_provider.dart';
 import '../providers/theme_mode_provider.dart';
 import '../utils/date_key.dart';
 import 'qa_entitlement_gateway.dart';
-import 'qa_inert_services.dart';
 import 'qa_shared_preferences.dart';
 
 /// QA-1 — the synthetic histories the harness can load. Each one is built
@@ -1361,9 +1359,6 @@ Future<void> simulateQaDay(
       eventClockProvider.overrideWithValue(() => clock),
       premiumEntitlementProvider.overrideWithValue(day.entitled),
       safetyPendingAllowedProvider.overrideWithValue(false),
-      analyticsServiceProvider.overrideWithValue(
-        const QaSilentAnalyticsService(),
-      ),
       // R8.3.3: a kept Circle's id has a random part (Astra R832-A02);
       // seeded here, so the same inputs still build the same store.
       keptIdRandomProvider.overrideWithValue(Random(0)),

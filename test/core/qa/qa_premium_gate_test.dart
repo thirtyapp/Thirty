@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:thirty/core/analytics/analytics_service.dart';
 import 'package:thirty/core/premium/entitlement_gateway.dart';
 import 'package:thirty/core/providers/shared_preferences_provider.dart';
 import 'package:thirty/core/qa/qa_container.dart';
@@ -61,12 +60,9 @@ void main() {
     });
 
     test('with no QA session the container is production\'s: the genuine '
-        'store, the unchanged gateway selection, real analytics', () {
+        'store and the unchanged gateway selection', () {
       final container = ProviderContainer(
-        overrides: qaContainerOverrides(
-          genuinePreferences: genuine,
-          supabaseAvailable: false,
-        ),
+        overrides: qaContainerOverrides(genuinePreferences: genuine),
       );
       addTearDown(container.dispose);
 
@@ -77,19 +73,14 @@ void main() {
         container.read(entitlementGatewayProvider),
         isA<UnavailableEntitlementGateway>(),
       );
-      expect(
-        container.read(analyticsServiceProvider),
-        isA<ConsentGatedAnalyticsService>(),
-      );
     });
 
     test('with a QA session every substitution happens together: isolated '
-        'store, QA gateway, silent analytics, inert reminders', () {
+        'store, QA gateway, inert reminders', () {
       final store = QaSharedPreferences();
       final container = ProviderContainer(
         overrides: qaContainerOverrides(
           genuinePreferences: genuine,
-          supabaseAvailable: true,
           session: QaSession(
             entitlement: QaEntitlement.active,
             scenario: QaScenario.newUser,
@@ -103,10 +94,6 @@ void main() {
       expect(
         container.read(entitlementGatewayProvider),
         isA<QaEntitlementGateway>(),
-      );
-      expect(
-        container.read(analyticsServiceProvider),
-        isA<QaSilentAnalyticsService>(),
       );
       expect(
         container.read(reminderGatewayProvider),

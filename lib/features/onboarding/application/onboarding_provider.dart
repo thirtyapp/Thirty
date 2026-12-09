@@ -1,10 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../core/analytics/analytics_consent.dart';
 import '../../../core/providers/shared_preferences_provider.dart';
 import '../../../core/providers/theme_mode_provider.dart';
 import '../../../core/storage/confirmed_write.dart';
+import '../../../core/storage/legacy_telemetry_retirement.dart';
 import '../../home/application/circle_history_deletion.dart';
 import '../../home/application/recommendation_provider.dart';
 import '../../home/application/v1_premium_retirement.dart';
@@ -128,6 +128,78 @@ final welcomeProvider = NotifierProvider<WelcomeNotifier, bool>(
   WelcomeNotifier.new,
 );
 
+/// I1-W1: what the store held when `main.dart`'s start-up began — read once,
+/// before anything in it runs, by key presence alone (no value is read).
+/// The retired telemetry's usage-data choice is judged against it, never
+/// against what the start-up's own writes left in memory.
+class PriorUseAtStartup {
+  PriorUseAtStartup.of(SharedPreferences prefs)
+    : _keys = Set.of(prefs.getKeys());
+
+  final Set<String> _keys;
+
+  /// The Welcome was already passed on this store.
+  bool get welcomePassed => _keys.contains(onboardingWelcomeSeenKey);
+
+  /// The retired telemetry's usage-data choice is stored (its value unread).
+  bool get retiredChoice => _keys.contains(legacyTelemetryConsentKey);
+
+  /// Whether another class A or B record was stored that nothing in this
+  /// start-up can remove. Never one of V1's retired records
+  /// ([evidenceRetiredAtStartupKeys]), nor a Delete Circle history's own
+  /// marker; and while that marker is stored, only a record the deletion
+  /// never removes ([evidenceSurvivingHistoryDeletionKeys]). By presence
+  /// alone, so whatever might go on this start is never what keeps an
+  /// earlier user recognised.
+  bool get survivingEvidence {
+    final deletionRecorded = _keys.contains(historyDeletionPendingKey);
+    for (final MapEntry(:key, :value) in persistedKeyRegistry.entries) {
+      if (value != PersistedKeyClass.userRecord &&
+          value != PersistedKeyClass.priorUse) {
+        continue;
+      }
+      if (key == legacyTelemetryConsentKey || !_keys.contains(key)) continue;
+      if (evidenceRetiredAtStartupKeys.contains(key)) continue;
+      if (key == historyDeletionPendingKey) continue;
+      if (deletionRecorded &&
+          !evidenceSurvivingHistoryDeletionKeys.contains(key)) {
+        continue;
+      }
+      return true;
+    }
+    return false;
+  }
+}
+
+/// I1-W1: retires the retired telemetry's usage-data choice
+/// ([legacyTelemetryConsentKey], class B: a choice the user made) only once
+/// this device's earlier use no longer depends on it. Run by `main.dart`
+/// last, after every other retirement and a pending Delete Circle history's
+/// completion, judged on [start] — what the store held before any of them.
+///
+/// The choice is removed when the Welcome was already passed, or when
+/// another record shows the earlier user and survives this start-up
+/// ([PriorUseAtStartup.survivingEvidence]). Otherwise the Welcome is first
+/// recorded as passed with its own existing flag, by the confirmed-write
+/// discipline ([writeConfirmed]); only once that write is confirmed is the
+/// choice removed. If it isn't, the choice stays — never read, never taken
+/// as consent — so this start and the next still recognise the user, and
+/// the next start tries again. By key presence alone; nothing new is stored.
+Future<void> retireLegacyTelemetryChoiceKeepingEvidence(
+  SharedPreferences prefs,
+  PriorUseAtStartup start,
+) async {
+  if (!start.retiredChoice) return;
+  if (!start.welcomePassed && !start.survivingEvidence) {
+    try {
+      await writeConfirmed(prefs, onboardingWelcomeSeenKey, true);
+    } on StorageWriteFailed {
+      return; // Kept for the next start; see above.
+    }
+  }
+  await retireLegacyTelemetryChoice(prefs);
+}
+
 /// The class A and B records that finishing an interrupted Delete Circle
 /// history (`completeInterruptedHistoryDeletion`) never removes:
 /// preferences, first-use choices and kept Circles are not Circle history,
@@ -149,7 +221,7 @@ const evidenceSurvivingHistoryDeletionKeys = [
   themeModeKey,
   spokenGuidanceEnabledKey,
   thirtyVoiceKey,
-  analyticsConsentKey,
+  legacyTelemetryConsentKey,
 ];
 
 /// G01-02: keeps a pending Delete Circle history counting as evidence of an

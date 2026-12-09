@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 // The platform store is the test's disk; it ships with shared_preferences.
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
+import 'package:thirty/core/storage/legacy_telemetry_retirement.dart';
 import 'package:thirty/features/home/application/circle_history_deletion.dart';
 import 'package:thirty/features/home/application/circle_journal.dart';
 import 'package:thirty/features/home/application/phase_d_retirement.dart';
@@ -58,6 +59,7 @@ Future<FaultDisk> _migrationsOnly(Map<String, Object> values) async {
   final prefs = await _over(disk);
   await retireV1Premium(prefs);
   await retirePhaseDPremium(prefs);
+  await retireLegacyTelemetryHousekeeping(prefs);
   try {
     await completeInterruptedHistoryDeletion(prefs);
   } catch (_) {}
@@ -303,6 +305,9 @@ void main() {
         continue;
       }
       if (evidenceRetiredAtStartupKeys.contains(key)) continue;
+      // I-1: the retired usage-data choice is itself retired at start-up;
+      // its own case follows this loop.
+      if (retiredLegacyTelemetryKeys.contains(key)) continue;
       test(
         '$key beside a retired V1 record, markers absent: recognised, '
         'no onboarding write, $key exactly as the migrations leave it',
@@ -319,6 +324,28 @@ void main() {
         },
       );
     }
+
+    test('I-1: the retired usage-data choice beside a retired V1 record, '
+        'markers absent: both are retired, the user is recognised, and the '
+        'Welcome is recorded as passed once, last', () async {
+      final values = <String, Object>{
+        'plans_state_v1': 'v1',
+        legacyTelemetryConsentKey: 7,
+      };
+      final (welcome, disk) = await _bootstrap(values);
+      final reference = await _migrationsOnly(values);
+      expect(welcome, isFalse);
+      // I1-W1: the choice goes last, only after the Welcome is confirmed.
+      expect(disk.attempts, [
+        ...reference.attempts,
+        'set $onboardingWelcomeSeenKey',
+        'remove $legacyTelemetryConsentKey',
+      ]);
+      final after = await persisted(disk);
+      expect(after.containsKey(legacyTelemetryConsentKey), isFalse);
+      expect(after.containsKey('plans_state_v1'), isFalse);
+      expect(after[onboardingWelcomeSeenKey], isTrue);
+    });
 
     test('several surviving records, of every shape, are byte-identical '
         'after the start', () async {

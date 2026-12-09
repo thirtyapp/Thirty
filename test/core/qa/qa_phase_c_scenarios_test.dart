@@ -33,7 +33,6 @@ void main() {
       overrides: [
         ...qaContainerOverrides(
           genuinePreferences: genuine,
-          supabaseAvailable: false,
           session: QaSession(
             entitlement: QaEntitlement.inactive,
             scenario: scenario,

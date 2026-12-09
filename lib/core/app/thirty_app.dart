@@ -6,8 +6,6 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/home/application/recommendation_provider.dart';
 import '../../features/reminder/application/reminder_provider.dart';
-import '../analytics/analytics_event_type.dart';
-import '../analytics/analytics_service.dart';
 import '../l10n/thirty_locales.dart';
 import '../premium/premium_access.dart';
 import '../providers/clock_provider.dart';
@@ -53,7 +51,6 @@ class _ThirtyAppState extends ConsumerState<ThirtyApp>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _trackAppOpened();
   }
 
   @override
@@ -70,7 +67,6 @@ class _ThirtyAppState extends ConsumerState<ThirtyApp>
     // (`RecommendationState.carriesOverMidnightAt`), so the day is re-read
     // here whatever is on screen.
     ref.invalidate(nowProvider);
-    _trackAppOpened();
     // Step 5: re-resolve verified entitlement state on every foreground
     // resume (frozen architecture §17's "app restart, lifecycle refresh")
     // — a cancellation, expiry or recovery that happened while THIRTY was
@@ -85,14 +81,6 @@ class _ThirtyAppState extends ConsumerState<ThirtyApp>
     // own doc comment and `LocalNotificationsReminderGateway`'s "known
     // limitation" note on why this specific resume hook matters for DST.
     unawaited(ref.read(reminderProvider.notifier).initialize());
-  }
-
-  /// "First observed app use" (never "install" — this app cannot observe
-  /// an actual install) is derived later as the earliest `app_opened` row
-  /// per tester; every later distinct calendar day this fires on is what
-  /// lets a second-distinct-day return be derived too (Phase E).
-  void _trackAppOpened() {
-    ref.read(analyticsServiceProvider).track(AnalyticsEventType.appOpened);
   }
 
   /// Audit remediation R6b (A2-11): an app kept in the foreground across
