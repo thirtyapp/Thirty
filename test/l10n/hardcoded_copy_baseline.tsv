@@ -76,14 +76,11 @@ android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Dai
 android	android/app/src/main/kotlin/com/thirty/app/thirty/DailyReminder.kt	1	Your optional daily THIRTY reminder.
 copy	lib/core/branding/thirty_brand_lockup.dart	1	A BRIGHTER YOU IN SMALL STEPS
 copy	lib/core/branding/thirty_brand_lockup.dart	1	A brighter you in small steps
-copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY is missing.
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY is not a RevenueCat Google Play public SDK key (expected the "$googlePlayKeyPrefix" prefix).
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ANDROID_API_KEY is still the example placeholder.
-copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID is missing.
 copy	lib/core/config/revenue_cat_config.dart	1	REVENUECAT_ENTITLEMENT_ID is still the example placeholder.
-copy	lib/core/routing/app_router.dart	1	THIRTY_DEBUG_ROUTE
 copy	lib/core/storage/confirmed_write.dart	1	not confirmed
 copy	lib/core/theme/app_typography.dart	1	Inter
 copy	lib/core/theme/app_typography.dart	1	Newsreader

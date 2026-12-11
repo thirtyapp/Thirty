@@ -146,6 +146,13 @@ const allowlist = [
     'a posture instruction ("clasp your hands behind")',
   ),
   (
+    'streak / guilt',
+    'lib/core/analytics/usage_state_store.dart',
+    'failed',
+    'the native usage-state store\'s commit-status protocol value (P1 '
+        'Option A, I-2), never shown to anyone',
+  ),
+  (
     'hidden inference',
     'lib/features/home/application/activity_catalog.dart',
     'you need',

@@ -14,6 +14,9 @@ class LiveString {
     this.text,
     this.context, {
     this.statement = '',
+    this.offset = -1,
+    this.end = -1,
+    this.pieces = 1,
   });
 
   final String file;
@@ -27,6 +30,14 @@ class LiveString {
   /// Up to six lines before the literal: whether it is the message of an
   /// `assert(…)` or a thrown error whose condition spans lines.
   final String statement;
+
+  /// This occurrence's exact span in [scannedSource] of its file: the offset
+  /// of its first literal's opening quote (or `r` prefix) and the offset just
+  /// past its last literal's closing quote. [pieces] adjacent literals were
+  /// joined into it (I2-W2-C).
+  final int offset;
+  final int end;
+  final int pieces;
 
   String get where => '$file:$line';
 }
@@ -43,21 +54,28 @@ final _literal = RegExp(
   r'r?"(?:[^"\\\n]|\\.)*"',
 );
 
+/// [file]'s lines as the extractor scans them: comment, import, export and
+/// part lines blanked, line numbers kept.
+List<String> _scannedLines(String file) => [
+  for (final line in File(file).readAsLinesSync())
+    switch (line.trim()) {
+      final t
+          when t.startsWith('//') ||
+              t.startsWith('import ') ||
+              t.startsWith('export ') ||
+              t.startsWith('part ') =>
+        '',
+      _ => line,
+    },
+];
+
+/// The text [literalsIn] scans: the offsets of [LiveString.offset] and
+/// [LiveString.end] index it.
+String scannedSource(String file) => _scannedLines(file).join('\n');
+
 /// [file]'s literals, adjacent ones joined.
 List<LiveString> literalsIn(String file) {
-  final lines = File(file).readAsLinesSync();
-  final kept = [
-    for (final line in lines)
-      switch (line.trim()) {
-        final t
-            when t.startsWith('//') ||
-                t.startsWith('import ') ||
-                t.startsWith('export ') ||
-                t.startsWith('part ') =>
-          '',
-        _ => line,
-      },
-  ];
+  final kept = _scannedLines(file);
   final text = kept.join('\n');
   final out = <LiveString>[];
   int? startLine;
@@ -65,6 +83,8 @@ List<LiveString> literalsIn(String file) {
   String? statement;
   final buffer = StringBuffer();
   var end = -1;
+  var start = -1;
+  var pieces = 0;
   void flush() {
     if (startLine != null) {
       out.add(
@@ -74,10 +94,14 @@ List<LiveString> literalsIn(String file) {
           buffer.toString(),
           context!,
           statement: statement!,
+          offset: start,
+          end: end,
+          pieces: pieces,
         ),
       );
     }
     startLine = null;
+    pieces = 0;
     buffer.clear();
   }
 
@@ -90,6 +114,7 @@ List<LiveString> literalsIn(String file) {
         ? raw.substring(2, raw.length - 1)
         : raw.substring(1, raw.length - 1);
     if (startLine == null) {
+      start = m.start;
       startLine = text.substring(0, m.start).split('\n').length;
       // The line it starts on and the one before: a diagnostic's message
       // often starts on the line after `throw StateError(`.
@@ -104,6 +129,7 @@ List<LiveString> literalsIn(String file) {
       statement = before.sublist(last + 1).join(' ');
     }
     buffer.write(body.replaceAll(r"\'", "'").replaceAll(r'\n', ' '));
+    pieces++;
     end = m.end;
   }
   flush();

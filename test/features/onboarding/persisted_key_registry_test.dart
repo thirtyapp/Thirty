@@ -138,8 +138,8 @@ void main() {
 
   test('class C is the bootstrap markers, the retired telemetry\'s '
       'housekeeping (removed at start-up, I-1), '
-      'the first-breath date and debug QA keys; onboarding\'s flag is its own '
-      'class', () {
+      'the first-breath date, debug QA keys and the usage-data outbox (I-2); '
+      'onboarding\'s flag is its own class', () {
     Set<String> keysOf(PersistedKeyClass c) => {
       for (final MapEntry(:key, :value) in persistedKeyRegistry.entries)
         if (value == c) key,
@@ -153,6 +153,8 @@ void main() {
       'qa_paced_started_at',
       'qa_paced_paused_at',
       'qa_paced_paused_ms',
+      // I-2: never existence evidence.
+      'usage_outbox_v2',
     });
     expect(keysOf(PersistedKeyClass.onboardingProgress), {
       'onboarding_welcome_seen',

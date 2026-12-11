@@ -1,0 +1,177 @@
+[
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "sharing_started",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "app_opened",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "circle_offered",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "time_window": "upTo30",
+    "circle_kind": "stage"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "circle_replaced",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "circle_started",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "circle_kind": "kept"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "circle_closed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "circle_kind": "composed"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "reflection_answered",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "premium_offer_viewed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "offer_entry": "insights"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "purchase_result",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "purchase_outcome": "user_cancelled"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "restore_result",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "restore_outcome": "not_found"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "plan_started",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "insights_viewed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "insight_applied",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "voice_previewed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "voice_id": "voice_heather_v1"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "voice_selected",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "voice_id": "voice_locke_v1"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "voice_changed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "from_voice_id": "voice_milo_v1",
+    "to_voice_id": "voice_brittney_v1"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "guided_circle_started",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "voice_id": "none"
+  },
+  {
+    "event_id": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "event_name": "guided_circle_completed",
+    "schema_version": 1,
+    "local_date": "2027-01-10",
+    "app_version": "1.7.0+14",
+    "build_channel": "closed_test",
+    "premium_state": "unknown",
+    "voice_id": "voice_milo_v1"
+  }
+]

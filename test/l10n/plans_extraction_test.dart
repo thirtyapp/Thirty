@@ -370,7 +370,7 @@ void main() {
       expect(carried, contains('brandName'));
     });
 
-    test('no mapped record is still in the baseline, which keeps 855 copy, '
+    test('no mapped record is still in the baseline, which keeps 852 copy, '
         '66 a11y and 3 Android records and nothing under Plans', () {
       final baseline = readBaseline(_baselinePath);
       for (final r in mapping) {
@@ -384,7 +384,9 @@ void main() {
           baseline.keys.where((e) => e.startsWith('$k\t')).length;
       // I-1: 862 less the 7 copy records of the removed legacy telemetry
       // (cohort labels, identifier format, Supabase defines, usage-data row).
-      expect(kind('copy'), 855);
+      // I-2: less the 3 compile-time define names (two RevenueCat, one debug
+      // route) that S-8 no longer reads as copy (`.fromEnvironment(`).
+      expect(kind('copy'), 852);
       expect(kind('a11y'), 66);
       expect(kind('android'), 3);
       expect(

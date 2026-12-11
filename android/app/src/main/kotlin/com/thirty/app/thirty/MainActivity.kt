@@ -81,6 +81,9 @@ class MainActivity : FlutterActivity() {
         }
         // The notification's controls reach the Circle through Flutter.
         GuidanceService.onAction = { action -> session.invokeMethod("action", action) }
+        // Usage-data critical state (P1 Option A, I-2). Registering reads and
+        // writes nothing; no Dart code calls it in this build.
+        UsageStateChannel.register(flutterEngine.dartExecutor.binaryMessenger, applicationContext)
     }
 
     /**

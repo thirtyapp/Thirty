@@ -126,6 +126,9 @@ const persistedKeyRegistry = <String, PersistedKeyClass>{
   'qa_paced_started_at': PersistedKeyClass.internal,
   'qa_paced_paused_at': PersistedKeyClass.internal,
   'qa_paced_paused_ms': PersistedKeyClass.internal,
+  // The usage-data outbox (P1 Option A, I-2): non-critical, and inactive
+  // until sharing exists. Never existence evidence.
+  'usage_outbox_v2': PersistedKeyClass.internal,
 
   // Onboarding's own progress.
   onboardingWelcomeSeenKey: PersistedKeyClass.onboardingProgress,

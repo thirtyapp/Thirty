@@ -1,0 +1,37 @@
+{
+  "source": "04_EXACT_EVENT_CONTRACT_AND_KPI_SPEC.md Revision 2 (design ZIP f5452c8e…), transcribed by hand; frozen (E-24)",
+  "envelope": ["event_id", "event_name", "schema_version", "local_date", "app_version", "build_channel", "premium_state"],
+  "events": {
+    "sharing_started": [],
+    "app_opened": [],
+    "circle_offered": ["time_window", "circle_kind"],
+    "circle_replaced": [],
+    "circle_started": ["circle_kind"],
+    "circle_closed": ["circle_kind"],
+    "reflection_answered": [],
+    "premium_offer_viewed": ["offer_entry"],
+    "purchase_result": ["purchase_outcome"],
+    "restore_result": ["restore_outcome"],
+    "plan_started": [],
+    "insights_viewed": [],
+    "insight_applied": [],
+    "voice_previewed": ["voice_id"],
+    "voice_selected": ["voice_id"],
+    "voice_changed": ["from_voice_id", "to_voice_id"],
+    "guided_circle_started": ["voice_id"],
+    "guided_circle_completed": ["voice_id"]
+  },
+  "values": {
+    "time_window": ["about10", "about20", "upTo30"],
+    "circle_kind": ["composed", "free", "kept", "stage"],
+    "offer_entry": ["insights", "other", "plans", "today", "you"],
+    "purchase_outcome": ["confirming", "error", "pending", "purchased", "unavailable", "user_cancelled"],
+    "restore_outcome": ["error", "not_found", "restored", "unavailable"],
+    "voice_id": ["voice_brittney_v1", "voice_heather_v1", "voice_locke_v1", "voice_milo_v1"],
+    "from_voice_id": ["voice_brittney_v1", "voice_heather_v1", "voice_locke_v1", "voice_milo_v1"],
+    "to_voice_id": ["voice_brittney_v1", "voice_heather_v1", "voice_locke_v1", "voice_milo_v1"],
+    "voice_id (guided)": ["none", "voice_brittney_v1", "voice_heather_v1", "voice_locke_v1", "voice_milo_v1"],
+    "premium_state": ["active", "inactive", "unknown"],
+    "build_channel": ["closed_test", "production"]
+  }
+}

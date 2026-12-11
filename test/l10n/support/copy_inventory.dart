@@ -34,6 +34,57 @@ final _technical = RegExp(
   r'FlutterError|UnsupportedError|developer\.log|toString\(\)|Error\(|'
   r'Exception\(',
 );
+
+/// A compile-time define's name: upper case, digits and underscores.
+final _defineName = RegExp(r'^[A-Z][A-Z0-9_]*$');
+
+/// A `String`/`bool`/`int.fromEnvironment(` call opened right at the end of
+/// the text before a literal (whitespace already skipped).
+final _callOpen = RegExp(r'(?<![\w$.])(?:String|bool|int)\.fromEnvironment\($');
+
+bool _isBlank(int c) => c == 0x20 || c == 0x09 || c == 0x0a || c == 0x0d;
+
+/// I2-W2-C: whether [s] — this exact occurrence, located by its span in
+/// [source] (the file's [scannedSource]) — is the **first argument** of
+/// `String`/`bool`/`int.fromEnvironment(`, as a single literal shaped like a
+/// define name: a build parameter's name, never shown to anyone.
+///
+/// Only that occurrence is excluded. Nothing is decided by value, line or
+/// statement: another literal with the same text on the same line — a
+/// `Text`, a label, a tooltip, a `defaultValue:` — is still read as copy.
+bool isDefineNameOccurrence(String source, LiveString s) {
+  if (s.pieces != 1 || s.offset < 0 || s.end > source.length) return false;
+  if (!_defineName.hasMatch(s.text)) return false;
+  var before = s.offset;
+  while (before > 0 && _isBlank(source.codeUnitAt(before - 1))) {
+    before--;
+  }
+  final head = source.substring(before < 32 ? 0 : before - 32, before);
+  if (!_callOpen.hasMatch(head)) return false;
+  var after = s.end;
+  while (after < source.length && _isBlank(source.codeUnitAt(after))) {
+    after++;
+  }
+  return after < source.length &&
+      (source[after] == ',' || source[after] == ')');
+}
+
+List<CopyCandidate> _candidatesIn(String file) {
+  final source = scannedSource(file);
+  return [
+    for (final s in literalsIn(file))
+      if (readsAsWords(s.text) &&
+          !_technical.hasMatch(s.context) &&
+          !_technical.hasMatch(s.statement) &&
+          !isDefineNameOccurrence(source, s))
+        CopyCandidate(
+          _a11y.hasMatch(s.context) ? 'a11y' : 'copy',
+          s.file,
+          s.text,
+        ),
+  ];
+}
+
 final _a11y = RegExp(
   r'semanticsLabel|semanticLabel|Semantics\(|label:|hint:|tooltip|'
   r'liveRegion|announce|onTapHint|onLongPressHint',
@@ -59,16 +110,7 @@ bool readsAsWords(String t) {
 
 /// The candidates in the Dart [files].
 List<CopyCandidate> dartCandidates(List<String> files) => [
-  for (final f in files)
-    for (final s in literalsIn(f))
-      if (readsAsWords(s.text) &&
-          !_technical.hasMatch(s.context) &&
-          !_technical.hasMatch(s.statement))
-        CopyCandidate(
-          _a11y.hasMatch(s.context) ? 'a11y' : 'copy',
-          s.file,
-          s.text,
-        ),
+  for (final f in files) ..._candidatesIn(f),
 ];
 
 final _kotlinLiteral = RegExp(r'"((?:[^"\\\n]|\\.)*)"');
